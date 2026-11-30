@@ -27,20 +27,36 @@
   function render(){
     btn.textContent = user ? 'Mon compte' : 'Se connecter';
     $('#compteOut').hidden = !!user; $('#compteIn').hidden = !user;
-    if (user) $('#cQui').textContent = user.email;
+    if (user) $('#cQui').textContent = user.email + ({google:' (compte Google)', apple:' (compte Apple)'}[user.app_metadata && user.app_metadata.provider] || '');
     const note = document.querySelector('#carnet > .note');
     if (note) note.textContent = user ? 'Votre carnet est sauvegardé dans votre compte. Les rendements notés servent, de façon anonyme, à améliorer le modèle pour tous.'
                                       : 'Vos notes restent sur cet appareil. Créez un compte gratuit pour les sauvegarder et les retrouver sur tous vos appareils.';
   }
   const lire = () => ({email: $('#cEmail').value.trim(), password: $('#cMdp').value});
   $('#compteForm').addEventListener('submit', async e => {
-    e.preventDefault(); const {email, password} = lire();
+    e.preventDefault(); garderChoix(); const {email, password} = lire();
     if (!password) return msg('Entrez votre mot de passe.', true);
     msg('Connexion…');
     const {error} = await sb.auth.signInWithPassword({email, password});
     if (error) msg(error.message.includes('Invalid') ? 'E-mail ou mot de passe incorrect.' : 'Connexion impossible : ' + error.message, true); else { msg(''); box.hidden = true; }
   });
+  /* Connexion en un clic avec Google ou Apple. Le choix « nouvelles » est gardé le temps de l'aller-retour chez Google ou Apple. */
+  const garderChoix = () => { try { localStorage.setItem('sg-nouvelles', $('#cNews').checked ? '1' : '0'); } catch(e){} };
+  const oauth = async (provider) => {
+    garderChoix(); msg(`Ouverture de ${provider==='google' ? 'Google' : 'Apple'}, un instant.`);
+    const {error} = await sb.auth.signInWithOAuth({provider, options:{redirectTo: location.origin + location.pathname}});
+    if (error) msg('Connexion impossible : ' + error.message, true);
+  };
+  $('#cGoogle').addEventListener('click', () => oauth('google'));
+  $('#cApple').addEventListener('click', () => oauth('apple'));
+  async function choixNouvelles(v){
+    if (!user) return;
+    const {error} = await sb.from('profils').upsert({user_id: user.id, nouvelles: v, nouvelles_maj: new Date().toISOString()});
+    if (!error) $('#cNews2').checked = v;
+  }
+  $('#cNews2').addEventListener('change', e => choixNouvelles(e.target.checked));
   $('#cSignup').addEventListener('click', async () => {
+    garderChoix();
     const {email, password} = lire();
     if (!email || password.length < 8) return msg('Entrez votre e-mail et un mot de passe de 8 caractères minimum.', true);
     msg('Création du compte…');
@@ -79,13 +95,16 @@
   const mergeById = (local, distant) => { const m = new Map((local||[]).map(x => [x.id, x])); (distant||[]).forEach(r => m.set(r.id, r.data)); return [...m.values()]; };
   async function tirer(){
     const [p, pa, pl] = await Promise.all([
-      sb.from('profils').select('reglages').eq('user_id', user.id).maybeSingle(),
+      sb.from('profils').select('reglages, nouvelles').eq('user_id', user.id).maybeSingle(),
       sb.from('parcelles').select('id, data'),
       sb.from('plantations').select('id, data')
     ]);
     if (p.error || pa.error || pl.error) { $('#cSave').textContent = 'Lecture du compte impossible pour le moment.'; return; }
     const local = window.CMG.etat(), suite = {};
     if (p.data && p.data.reglages) Object.assign(suite, p.data.reglages);
+    $('#cNews2').checked = !!(p.data && p.data.nouvelles);
+    let choix = null; try { choix = localStorage.getItem('sg-nouvelles'); localStorage.removeItem('sg-nouvelles'); } catch(e){}
+    if (choix === '1' && !(p.data && p.data.nouvelles)) choixNouvelles(true);
     suite.parcelles = mergeById(local.parcelles, pa.data);
     suite.plantations = mergeById(local.plantations, pl.data);
     applying = true; window.CMG.appliquer(suite); applying = false;

@@ -72,6 +72,3123 @@
  },
  "releves": [
   {
+   "date": "2026-02-28",
+   "produit": "ananas",
+   "prix": 4.7,
+   "daaf": "Ananas"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "aubergine",
+   "prix": 3.3,
+   "daaf": "Aubergines"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "avocat",
+   "prix": 6.4,
+   "daaf": "Avocats (gros)"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "bacove_beurre",
+   "prix": 3.1,
+   "daaf": "Bacoves beurres"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "bacove_pomme",
+   "prix": 2.9,
+   "daaf": "Bacoves pommes"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "bacove_vert",
+   "prix": 2.7,
+   "daaf": "Bacoves verts"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "banane_cuire",
+   "prix": 3.7,
+   "daaf": "Bananes à cuire"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "bredes",
+   "prix": 6.3,
+   "daaf": "Epinards"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "chadeque",
+   "prix": 2.9,
+   "daaf": "Chadèques"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "chou",
+   "prix": 4.4,
+   "daaf": "Choux pommes"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "chou_chinois",
+   "prix": 4.5,
+   "daaf": "Choux chinois"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "christophine",
+   "prix": 4.8,
+   "daaf": "Christophines"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "citron",
+   "prix": 4.2,
+   "daaf": "Citrons verts"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "cive",
+   "prix": 10.1,
+   "daaf": "Ciboule (Kg)"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "coco",
+   "prix": 1.8,
+   "daaf": "Cocos secs (pièce)"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "concombre",
+   "prix": 2.4,
+   "daaf": "Concombres salades"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "concombre_long",
+   "prix": 2.2,
+   "daaf": "Concombres longes"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "concombre_piquant",
+   "prix": 3.8,
+   "daaf": "Concombres piquants"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "concombre_torchon",
+   "prix": 3.2,
+   "daaf": "Concombres torchons"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "courgette",
+   "prix": 3.8,
+   "daaf": "Courgettes"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "dachine",
+   "prix": 4.5,
+   "daaf": "Dachines"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "gingembre",
+   "prix": 10.0,
+   "daaf": "Gingembre"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "giraumon",
+   "prix": 2.8,
+   "daaf": "Citrouille (Giraumon)"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "gombo",
+   "prix": 6.0,
+   "daaf": "Calous"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "haricot",
+   "prix": 3.8,
+   "daaf": "Haricots chinois"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "haricot_vert",
+   "prix": 5.6,
+   "daaf": "Haricots verts"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "igname",
+   "prix": 4.4,
+   "daaf": "Ignames blancs"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "laitue",
+   "prix": 8.9,
+   "daaf": "Salades - laitues"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "mais",
+   "prix": 5.1,
+   "daaf": "Maïs (en épis ; 1kg)"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "mandarine",
+   "prix": 4.4,
+   "daaf": "Mandarines"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "mangue",
+   "prix": 3.7,
+   "daaf": "Mangues"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "manioc",
+   "prix": 2.5,
+   "daaf": "Cramanioc"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "maracudja",
+   "prix": 5.2,
+   "daaf": "Maracudjas"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "navet",
+   "prix": 2.6,
+   "daaf": "Navet"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "orange",
+   "prix": 3.8,
+   "daaf": "Oranges"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "papaye",
+   "prix": 3.7,
+   "daaf": "Papayes"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "parepou",
+   "prix": 4.8,
+   "daaf": "Parepous"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "pasteque",
+   "prix": 2.0,
+   "daaf": "Pastèques"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "patate",
+   "prix": 3.8,
+   "daaf": "Patates douces"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "persil",
+   "prix": 18.9,
+   "daaf": "Persil"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "pitaya",
+   "prix": 5.5,
+   "daaf": "Pitaya"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "poivron",
+   "prix": 9.4,
+   "daaf": "Poivrons"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "prune_cythere",
+   "prix": 3.2,
+   "daaf": "Prunes de cythère"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "ramboutan",
+   "prix": 6.1,
+   "daaf": "Ramboutans"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "sorossi",
+   "prix": 4.4,
+   "daaf": "Sorossis"
+  },
+  {
+   "date": "2026-02-28",
+   "produit": "tomate",
+   "prix": 6.2,
+   "daaf": "Tomates"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "ananas",
+   "prix": 4.5,
+   "daaf": "Ananas"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "aubergine",
+   "prix": 3.2,
+   "daaf": "Aubergines"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "avocat",
+   "prix": 6.1,
+   "daaf": "Avocats (gros)"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "bacove_beurre",
+   "prix": 3.2,
+   "daaf": "Bacoves beurres"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "bacove_pomme",
+   "prix": 3.0,
+   "daaf": "Bacoves pommes"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "bacove_vert",
+   "prix": 2.5,
+   "daaf": "Bacoves verts"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "banane_cuire",
+   "prix": 3.7,
+   "daaf": "Bananes à cuire"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "bredes",
+   "prix": 6.2,
+   "daaf": "Epinards"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "chadeque",
+   "prix": 3.0,
+   "daaf": "Chadèques"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "chou",
+   "prix": 4.4,
+   "daaf": "Choux pommes"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "chou_chinois",
+   "prix": 4.2,
+   "daaf": "Choux chinois"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "christophine",
+   "prix": 4.0,
+   "daaf": "Christophines"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "citron",
+   "prix": 3.8,
+   "daaf": "Citrons verts"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "cive",
+   "prix": 8.8,
+   "daaf": "Ciboule (Kg)"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "coco",
+   "prix": 1.8,
+   "daaf": "Cocos secs (pièce)"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "concombre",
+   "prix": 2.2,
+   "daaf": "Concombres salades"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "concombre_long",
+   "prix": 2.2,
+   "daaf": "Concombres longes"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "concombre_piquant",
+   "prix": 3.4,
+   "daaf": "Concombres piquants"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "concombre_torchon",
+   "prix": 3.2,
+   "daaf": "Concombres torchons"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "courgette",
+   "prix": 8.0,
+   "daaf": "Courgettes"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "dachine",
+   "prix": 4.3,
+   "daaf": "Dachines"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "gingembre",
+   "prix": 10.0,
+   "daaf": "Gingembre"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "giraumon",
+   "prix": 2.7,
+   "daaf": "Citrouille (Giraumon)"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "gombo",
+   "prix": 5.7,
+   "daaf": "Calous"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "haricot",
+   "prix": 3.2,
+   "daaf": "Haricots chinois"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "haricot_vert",
+   "prix": 5.9,
+   "daaf": "Haricots verts"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "igname",
+   "prix": 4.5,
+   "daaf": "Ignames blancs"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "laitue",
+   "prix": 6.8,
+   "daaf": "Salades - laitues"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "mais",
+   "prix": 5.0,
+   "daaf": "Maïs (en épis ; 1kg)"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "mandarine",
+   "prix": 4.6,
+   "daaf": "Mandarines"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "mangue",
+   "prix": 3.6,
+   "daaf": "Mangues"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "manioc",
+   "prix": 2.5,
+   "daaf": "Cramanioc"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "maracudja",
+   "prix": 5.0,
+   "daaf": "Maracudjas"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "navet",
+   "prix": 2.6,
+   "daaf": "Navet"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "orange",
+   "prix": 3.7,
+   "daaf": "Oranges"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "papaye",
+   "prix": 3.7,
+   "daaf": "Papayes"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "parepou",
+   "prix": 4.4,
+   "daaf": "Parepous"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "pasteque",
+   "prix": 1.9,
+   "daaf": "Pastèques"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "patate",
+   "prix": 3.8,
+   "daaf": "Patates douces"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "persil",
+   "prix": 18.2,
+   "daaf": "Persil"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "pitaya",
+   "prix": 5.8,
+   "daaf": "Pitaya"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "poivron",
+   "prix": 9.5,
+   "daaf": "Poivrons"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "prune_cythere",
+   "prix": 3.4,
+   "daaf": "Prunes de cythère"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "ramboutan",
+   "prix": 6.3,
+   "daaf": "Ramboutans"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "sorossi",
+   "prix": 4.4,
+   "daaf": "Sorossis"
+  },
+  {
+   "date": "2026-03-07",
+   "produit": "tomate",
+   "prix": 5.8,
+   "daaf": "Tomates"
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "ananas",
+   "prix": 4.9,
+   "daaf": "Ananas",
+   "min": 4.0,
+   "max": 6.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "aubergine",
+   "prix": 3.0,
+   "daaf": "Aubergines",
+   "min": 1.8,
+   "max": 5.0,
+   "obs": 3.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "avocat",
+   "prix": 5.9,
+   "daaf": "Avocats (gros)",
+   "min": 5.0,
+   "max": 8.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "bacove_beurre",
+   "prix": 3.1,
+   "daaf": "Bacoves beurres",
+   "min": 2.5,
+   "max": 4.0,
+   "obs": 3.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "bacove_pomme",
+   "prix": 2.9,
+   "daaf": "Bacoves pommes",
+   "min": 2.0,
+   "max": 4.5,
+   "obs": 3.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "bacove_vert",
+   "prix": 2.0,
+   "daaf": "Bacoves verts",
+   "min": 2.0,
+   "max": 2.0,
+   "obs": 2.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "banane_cuire",
+   "prix": 3.8,
+   "daaf": "Bananes à cuire",
+   "min": 2.8,
+   "max": 6.0,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "bredes",
+   "prix": 6.1,
+   "daaf": "Epinards",
+   "min": 5.0,
+   "max": 8.0,
+   "obs": 6.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "chadeque",
+   "prix": 3.0,
+   "daaf": "Chadèques",
+   "min": 2.5,
+   "max": 3.5,
+   "obs": 3.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "chou",
+   "prix": 4.1,
+   "daaf": "Choux pommes",
+   "min": 3.0,
+   "max": 6.0,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "chou_chinois",
+   "prix": 4.1,
+   "daaf": "Choux chinois",
+   "min": 3.0,
+   "max": 5.5,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "christophine",
+   "prix": 4.6,
+   "daaf": "Christophines",
+   "min": 4.0,
+   "max": 5.5,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "citron",
+   "prix": 3.6,
+   "daaf": "Citrons verts",
+   "min": 2.5,
+   "max": 4.8,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "cive",
+   "prix": 7.9,
+   "daaf": "Ciboule (Kg)",
+   "min": 5.0,
+   "max": 11.0,
+   "obs": 8.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "coco",
+   "prix": 1.9,
+   "daaf": "Cocos secs (pièce)",
+   "min": 1.5,
+   "max": 2.0,
+   "obs": 2.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "concombre",
+   "prix": 2.1,
+   "daaf": "Concombres salades",
+   "min": 1.0,
+   "max": 3.5,
+   "obs": 2.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "concombre_long",
+   "prix": 2.0,
+   "daaf": "Concombres longes",
+   "min": 1.3,
+   "max": 3.5,
+   "obs": 2.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "concombre_piquant",
+   "prix": 3.3,
+   "daaf": "Concombres piquants",
+   "min": 1.8,
+   "max": 5.0,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "concombre_torchon",
+   "prix": 2.9,
+   "daaf": "Concombres torchons",
+   "min": 2.0,
+   "max": 4.0,
+   "obs": 3.5
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "courgette",
+   "prix": 6.3,
+   "daaf": "Courgettes",
+   "min": 5.0,
+   "max": 8.0,
+   "obs": 6.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "dachine",
+   "prix": 4.3,
+   "daaf": "Dachines",
+   "min": 3.0,
+   "max": 6.0,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "gingembre",
+   "prix": 10.6,
+   "daaf": "Gingembre",
+   "min": 7.0,
+   "max": 18.0,
+   "obs": 10.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "giraumon",
+   "prix": 2.5,
+   "daaf": "Citrouille (Giraumon)",
+   "min": 1.8,
+   "max": 3.5,
+   "obs": 3.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "gombo",
+   "prix": 5.6,
+   "daaf": "Calous",
+   "min": 4.0,
+   "max": 8.0,
+   "obs": 6.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "goyave",
+   "prix": 5.0,
+   "daaf": "Goyave",
+   "min": 5.0,
+   "max": 5.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "haricot",
+   "prix": 3.2,
+   "daaf": "Haricots chinois",
+   "min": 2.5,
+   "max": 4.0,
+   "obs": 3.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "haricot_vert",
+   "prix": 6.0,
+   "daaf": "Haricots verts",
+   "min": 5.0,
+   "max": 7.0,
+   "obs": 6.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "igname",
+   "prix": 4.2,
+   "daaf": "Ignames blancs",
+   "min": 3.5,
+   "max": 5.0,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "laitue",
+   "prix": 5.7,
+   "daaf": "Salades - laitues",
+   "min": 3.0,
+   "max": 12.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "mais",
+   "prix": 5.0,
+   "daaf": "Maïs (en épis ; 1kg)",
+   "min": 4.0,
+   "max": 6.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "mandarine",
+   "prix": 4.8,
+   "daaf": "Mandarines",
+   "min": 3.5,
+   "max": 6.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "mangue",
+   "prix": 4.1,
+   "daaf": "Mangues",
+   "min": 3.0,
+   "max": 5.5,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "manioc",
+   "prix": 2.3,
+   "daaf": "Cramanioc",
+   "min": 1.8,
+   "max": 3.0,
+   "obs": 2.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "maracudja",
+   "prix": 5.2,
+   "daaf": "Maracudjas",
+   "min": 3.5,
+   "max": 7.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "navet",
+   "prix": 2.4,
+   "daaf": "Navet",
+   "min": 1.5,
+   "max": 3.5,
+   "obs": 2.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "orange",
+   "prix": 3.9,
+   "daaf": "Oranges",
+   "min": 3.0,
+   "max": 4.0,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "oseille",
+   "prix": 3.4,
+   "daaf": "Oseille",
+   "min": 2.5,
+   "max": 6.0,
+   "obs": 2.5
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "packchoi",
+   "prix": 4.0,
+   "daaf": "Packchoi",
+   "min": 3.0,
+   "max": 5.0,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "papaye",
+   "prix": 3.9,
+   "daaf": "Papayes",
+   "min": 3.0,
+   "max": 5.0,
+   "obs": 3.5
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "parepou",
+   "prix": 4.2,
+   "daaf": "Parepous",
+   "min": 3.0,
+   "max": 5.0,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "pasteque",
+   "prix": 2.0,
+   "daaf": "Pastèques",
+   "min": 1.5,
+   "max": 2.8,
+   "obs": 2.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "patate",
+   "prix": 3.8,
+   "daaf": "Patates douces",
+   "min": 2.5,
+   "max": 4.5,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "persil",
+   "prix": 18.0,
+   "daaf": "Persil",
+   "min": 13.3,
+   "max": 25.0,
+   "obs": 20.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "piment",
+   "prix": 9.8,
+   "daaf": "Piments forts",
+   "min": 7.0,
+   "max": 12.0,
+   "obs": 10.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "piment_veg",
+   "prix": 9.4,
+   "daaf": "Piments végétariens",
+   "min": 6.0,
+   "max": 13.0,
+   "obs": 10.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "pitaya",
+   "prix": 6.6,
+   "daaf": "Pitaya",
+   "min": 5.0,
+   "max": 9.0,
+   "obs": 6.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "poivron",
+   "prix": 9.1,
+   "daaf": "Poivrons",
+   "min": 6.0,
+   "max": 10.0,
+   "obs": 10.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "prune_cythere",
+   "prix": 3.2,
+   "daaf": "Prunes de cythère",
+   "min": 2.5,
+   "max": 4.0,
+   "obs": 3.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "ramboutan",
+   "prix": 5.7,
+   "daaf": "Ramboutans",
+   "min": 4.0,
+   "max": 7.0,
+   "obs": 6.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "sorossi",
+   "prix": 4.2,
+   "daaf": "Sorossis",
+   "min": 3.0,
+   "max": 5.5,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-03-14",
+   "produit": "tomate",
+   "prix": 5.9,
+   "daaf": "Tomates",
+   "min": 4.0,
+   "max": 9.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "ananas",
+   "prix": 4.8,
+   "daaf": "Ananas"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "aubergine",
+   "prix": 2.9,
+   "daaf": "Aubergines"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "avocat",
+   "prix": 5.6,
+   "daaf": "Avocats (gros)"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "bacove_beurre",
+   "prix": 3.1,
+   "daaf": "Bacoves beurres"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "bacove_pomme",
+   "prix": 2.8,
+   "daaf": "Bacoves pommes"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "bacove_vert",
+   "prix": 2.0,
+   "daaf": "Bacoves verts"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "banane_cuire",
+   "prix": 3.8,
+   "daaf": "Bananes à cuire"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "bredes",
+   "prix": 6.5,
+   "daaf": "Epinards"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "chadeque",
+   "prix": 2.9,
+   "daaf": "Chadèques"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "chou",
+   "prix": 3.9,
+   "daaf": "Choux pommes"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "chou_chinois",
+   "prix": 4.2,
+   "daaf": "Choux chinois"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "christophine",
+   "prix": 4.4,
+   "daaf": "Christophines"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "citron",
+   "prix": 3.5,
+   "daaf": "Citrons verts"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "cive",
+   "prix": 7.9,
+   "daaf": "Ciboule (Kg)"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "coco",
+   "prix": 1.9,
+   "daaf": "Cocos secs (pièce)"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "concombre",
+   "prix": 2.1,
+   "daaf": "Concombres salades"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "concombre_long",
+   "prix": 1.8,
+   "daaf": "Concombres longes"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "concombre_piquant",
+   "prix": 4.0,
+   "daaf": "Concombres piquants"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "concombre_torchon",
+   "prix": 2.7,
+   "daaf": "Concombres torchons"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "courgette",
+   "prix": 5.5,
+   "daaf": "Courgettes"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "dachine",
+   "prix": 4.4,
+   "daaf": "Dachines"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "gingembre",
+   "prix": 11.8,
+   "daaf": "Gingembre"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "giraumon",
+   "prix": 2.5,
+   "daaf": "Citrouille (Giraumon)"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "gombo",
+   "prix": 5.4,
+   "daaf": "Calous"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "goyave",
+   "prix": 5.0,
+   "daaf": "Goyave"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "haricot",
+   "prix": 3.2,
+   "daaf": "Haricots chinois"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "haricot_vert",
+   "prix": 6.1,
+   "daaf": "Haricots verts"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "igname",
+   "prix": 4.6,
+   "daaf": "Ignames blancs"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "igname_jaune",
+   "prix": 7.0,
+   "daaf": "Ignames jaunes"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "igname_violet",
+   "prix": 4.5,
+   "daaf": "Ignames violets"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "laitue",
+   "prix": 6.5,
+   "daaf": "Salades - laitues"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "mais",
+   "prix": 5.0,
+   "daaf": "Maïs (en épis ; 1kg)"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "mandarine",
+   "prix": 4.5,
+   "daaf": "Mandarines"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "mangue",
+   "prix": 3.8,
+   "daaf": "Mangues"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "manioc",
+   "prix": 2.3,
+   "daaf": "Cramanioc"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "maracudja",
+   "prix": 5.0,
+   "daaf": "Maracudjas"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "navet",
+   "prix": 2.6,
+   "daaf": "Navet"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "orange",
+   "prix": 3.6,
+   "daaf": "Oranges"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "papaye",
+   "prix": 3.6,
+   "daaf": "Papayes"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "parepou",
+   "prix": 4.0,
+   "daaf": "Parepous"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "pasteque",
+   "prix": 1.9,
+   "daaf": "Pastèques"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "patate",
+   "prix": 3.8,
+   "daaf": "Patates douces"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "persil",
+   "prix": 18.5,
+   "daaf": "Persil"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "pitaya",
+   "prix": 6.5,
+   "daaf": "Pitaya"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "poivron",
+   "prix": 9.0,
+   "daaf": "Poivrons"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "prune_cythere",
+   "prix": 3.4,
+   "daaf": "Prunes de cythère"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "ramboutan",
+   "prix": 5.3,
+   "daaf": "Ramboutans"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "sorossi",
+   "prix": 4.1,
+   "daaf": "Sorossis"
+  },
+  {
+   "date": "2026-03-21",
+   "produit": "tomate",
+   "prix": 5.7,
+   "daaf": "Tomates"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "ananas",
+   "prix": 4.8,
+   "daaf": "Ananas"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "aubergine",
+   "prix": 2.8,
+   "daaf": "Aubergines"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "avocat",
+   "prix": 6.2,
+   "daaf": "Avocats (gros)"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "bacove_beurre",
+   "prix": 3.1,
+   "daaf": "Bacoves beurres"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "bacove_pomme",
+   "prix": 3.0,
+   "daaf": "Bacoves pommes"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "bacove_vert",
+   "prix": 2.8,
+   "daaf": "Bacoves verts"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "banane_cuire",
+   "prix": 3.9,
+   "daaf": "Bananes à cuire"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "bredes",
+   "prix": 6.7,
+   "daaf": "Epinards"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "chadeque",
+   "prix": 3.0,
+   "daaf": "Chadèques"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "chou",
+   "prix": 3.7,
+   "daaf": "Choux pommes"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "chou_chinois",
+   "prix": 4.2,
+   "daaf": "Choux chinois"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "christophine",
+   "prix": 4.2,
+   "daaf": "Christophines"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "citron",
+   "prix": 3.4,
+   "daaf": "Citrons verts"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "cive",
+   "prix": 8.0,
+   "daaf": "Ciboule (Kg)"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "coco",
+   "prix": 1.9,
+   "daaf": "Cocos secs (pièce)"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "concombre",
+   "prix": 2.2,
+   "daaf": "Concombres salades"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "concombre_long",
+   "prix": 3.9,
+   "daaf": "Concombres longes"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "concombre_piquant",
+   "prix": 8.2,
+   "daaf": "Concombres piquants"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "concombre_torchon",
+   "prix": 3.8,
+   "daaf": "Concombres torchons"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "courgette",
+   "prix": 5.5,
+   "daaf": "Courgettes"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "dachine",
+   "prix": 4.5,
+   "daaf": "Dachines"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "gingembre",
+   "prix": 11.6,
+   "daaf": "Gingembre"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "giraumon",
+   "prix": 2.1,
+   "daaf": "Citrouille (Giraumon)"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "gombo",
+   "prix": 5.2,
+   "daaf": "Calous"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "goyave",
+   "prix": 4.7,
+   "daaf": "Goyave"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "haricot",
+   "prix": 3.4,
+   "daaf": "Haricots chinois"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "haricot_vert",
+   "prix": 6.5,
+   "daaf": "Haricots verts"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "igname",
+   "prix": 4.4,
+   "daaf": "Ignames blancs"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "igname_jaune",
+   "prix": 7.3,
+   "daaf": "Ignames jaunes"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "igname_violet",
+   "prix": 3.7,
+   "daaf": "Ignames violets"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "laitue",
+   "prix": 8.8,
+   "daaf": "Salades - laitues"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "mais",
+   "prix": 5.0,
+   "daaf": "Maïs (en épis ; 1kg)"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "mandarine",
+   "prix": 4.6,
+   "daaf": "Mandarines"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "mangue",
+   "prix": 3.8,
+   "daaf": "Mangues"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "manioc",
+   "prix": 2.3,
+   "daaf": "Cramanioc"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "maracudja",
+   "prix": 5.0,
+   "daaf": "Maracudjas"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "navet",
+   "prix": 2.3,
+   "daaf": "Navet"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "orange",
+   "prix": 3.9,
+   "daaf": "Oranges"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "papaye",
+   "prix": 3.6,
+   "daaf": "Papayes"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "parepou",
+   "prix": 4.0,
+   "daaf": "Parepous"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "pasteque",
+   "prix": 1.9,
+   "daaf": "Pastèques"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "patate",
+   "prix": 3.8,
+   "daaf": "Patates douces"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "persil",
+   "prix": 17.9,
+   "daaf": "Persil"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "pitaya",
+   "prix": 7.3,
+   "daaf": "Pitaya"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "poivron",
+   "prix": 8.8,
+   "daaf": "Poivrons"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "prune_cythere",
+   "prix": 3.3,
+   "daaf": "Prunes de cythère"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "ramboutan",
+   "prix": 5.1,
+   "daaf": "Ramboutans"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "sorossi",
+   "prix": 4.3,
+   "daaf": "Sorossis"
+  },
+  {
+   "date": "2026-03-28",
+   "produit": "tomate",
+   "prix": 5.9,
+   "daaf": "Tomates"
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "ananas",
+   "prix": 4.8,
+   "daaf": "Ananas",
+   "min": 4.0,
+   "max": 6.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "aubergine",
+   "prix": 2.9,
+   "daaf": "Aubergines",
+   "min": 1.8,
+   "max": 4.0,
+   "obs": 3.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "avocat",
+   "prix": 6.1,
+   "daaf": "Avocats (gros)",
+   "min": 5.0,
+   "max": 8.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "bacove_beurre",
+   "prix": 3.3,
+   "daaf": "Bacoves beurres",
+   "min": 2.5,
+   "max": 6.0,
+   "obs": 3.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "bacove_pomme",
+   "prix": 3.1,
+   "daaf": "Bacoves pommes",
+   "min": 2.0,
+   "max": 5.0,
+   "obs": 3.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "bacove_vert",
+   "prix": 2.4,
+   "daaf": "Bacoves verts",
+   "min": 2.0,
+   "max": 3.0,
+   "obs": 2.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "banane_cuire",
+   "prix": 3.8,
+   "daaf": "Bananes à cuire",
+   "min": 2.5,
+   "max": 6.0,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "bredes",
+   "prix": 7.5,
+   "daaf": "Epinards",
+   "min": 5.0,
+   "max": 10.0,
+   "obs": 6.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "chadeque",
+   "prix": 3.0,
+   "daaf": "Chadèques",
+   "min": 2.5,
+   "max": 3.5,
+   "obs": 3.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "chou",
+   "prix": 3.7,
+   "daaf": "Choux pommes",
+   "min": 2.5,
+   "max": 6.0,
+   "obs": 3.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "chou_chinois",
+   "prix": 4.4,
+   "daaf": "Choux chinois",
+   "min": 4.0,
+   "max": 5.5,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "christophine",
+   "prix": 5.0,
+   "daaf": "Christophines",
+   "min": 5.0,
+   "max": 5.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "citron",
+   "prix": 3.4,
+   "daaf": "Citrons verts",
+   "min": 2.5,
+   "max": 4.5,
+   "obs": 3.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "cive",
+   "prix": 10.2,
+   "daaf": "Ciboule (Kg)",
+   "min": 8.0,
+   "max": 15.0,
+   "obs": 10.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "coco",
+   "prix": 1.9,
+   "daaf": "Cocos secs (pièce)",
+   "min": 1.5,
+   "max": 2.0,
+   "obs": 2.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "concombre",
+   "prix": 2.3,
+   "daaf": "Concombres salades",
+   "min": 1.5,
+   "max": 3.5,
+   "obs": 2.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "concombre_long",
+   "prix": 3.8,
+   "daaf": "Concombres longes",
+   "min": 2.0,
+   "max": 5.0,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "concombre_piquant",
+   "prix": 8.7,
+   "daaf": "Concombres piquants",
+   "min": 3.0,
+   "max": 15.0,
+   "obs": 10.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "concombre_torchon",
+   "prix": 3.2,
+   "daaf": "Concombres torchons",
+   "min": 2.5,
+   "max": 4.0,
+   "obs": 3.5
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "courgette",
+   "prix": 5.3,
+   "daaf": "Courgettes",
+   "min": 5.0,
+   "max": 6.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "dachine",
+   "prix": 4.5,
+   "daaf": "Dachines",
+   "min": 4.0,
+   "max": 6.0,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "gingembre",
+   "prix": 11.5,
+   "daaf": "Gingembre",
+   "min": 8.0,
+   "max": 15.0,
+   "obs": 10.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "giraumon",
+   "prix": 2.2,
+   "daaf": "Citrouille (Giraumon)",
+   "min": 1.3,
+   "max": 3.5,
+   "obs": 2.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "gombo",
+   "prix": 5.2,
+   "daaf": "Calous",
+   "min": 4.0,
+   "max": 8.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "goyave",
+   "prix": 5.0,
+   "daaf": "Goyave",
+   "min": 5.0,
+   "max": 5.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "haricot",
+   "prix": 3.4,
+   "daaf": "Haricots chinois",
+   "min": 3.0,
+   "max": 4.0,
+   "obs": 3.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "haricot_vert",
+   "prix": 6.8,
+   "daaf": "Haricots verts",
+   "min": 5.0,
+   "max": 8.0,
+   "obs": 6.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "igname",
+   "prix": 4.5,
+   "daaf": "Ignames blancs",
+   "min": 3.5,
+   "max": 5.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "igname_jaune",
+   "prix": 7.0,
+   "daaf": "Ignames jaunes",
+   "min": 7.0,
+   "max": 7.0,
+   "obs": 7.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "igname_violet",
+   "prix": 4.2,
+   "daaf": "Ignames violets",
+   "min": 3.5,
+   "max": 5.0,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "laitue",
+   "prix": 9.4,
+   "daaf": "Salades - laitues",
+   "min": 5.0,
+   "max": 12.0,
+   "obs": 10.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "mais",
+   "prix": 5.0,
+   "daaf": "Maïs (en épis ; 1kg)",
+   "min": 5.0,
+   "max": 5.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "mandarine",
+   "prix": 4.8,
+   "daaf": "Mandarines",
+   "min": 3.5,
+   "max": 6.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "mangue",
+   "prix": 3.5,
+   "daaf": "Mangues",
+   "min": 3.0,
+   "max": 4.0,
+   "obs": 3.5
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "manioc",
+   "prix": 2.3,
+   "daaf": "Cramanioc",
+   "min": 2.0,
+   "max": 3.0,
+   "obs": 2.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "maracudja",
+   "prix": 4.8,
+   "daaf": "Maracudjas",
+   "min": 4.0,
+   "max": 7.0,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "navet",
+   "prix": 2.3,
+   "daaf": "Navet",
+   "min": 1.5,
+   "max": 3.0,
+   "obs": 2.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "orange",
+   "prix": 3.9,
+   "daaf": "Oranges",
+   "min": 3.0,
+   "max": 5.0,
+   "obs": 3.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "oseille",
+   "prix": 3.7,
+   "daaf": "Oseille",
+   "min": 2.5,
+   "max": 7.0,
+   "obs": 3.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "packchoi",
+   "prix": 4.4,
+   "daaf": "Packchoi",
+   "min": 3.0,
+   "max": 5.0,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "papaye",
+   "prix": 3.5,
+   "daaf": "Papayes",
+   "min": 2.5,
+   "max": 5.0,
+   "obs": 3.5
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "parepou",
+   "prix": 3.7,
+   "daaf": "Parepous",
+   "min": 2.5,
+   "max": 5.5,
+   "obs": 3.5
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "pasteque",
+   "prix": 1.9,
+   "daaf": "Pastèques",
+   "min": 1.3,
+   "max": 2.0,
+   "obs": 2.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "patate",
+   "prix": 3.9,
+   "daaf": "Patates douces",
+   "min": 3.0,
+   "max": 5.0,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "persil",
+   "prix": 18.9,
+   "daaf": "Persil",
+   "min": 12.5,
+   "max": 25.0,
+   "obs": 20.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "piment",
+   "prix": 9.6,
+   "daaf": "Piments forts",
+   "min": 6.0,
+   "max": 12.0,
+   "obs": 10.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "piment_veg",
+   "prix": 8.5,
+   "daaf": "Piments végétariens",
+   "min": 5.0,
+   "max": 12.0,
+   "obs": 10.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "pitaya",
+   "prix": 7.1,
+   "daaf": "Pitaya",
+   "min": 6.0,
+   "max": 8.0,
+   "obs": 7.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "poivron",
+   "prix": 8.9,
+   "daaf": "Poivrons",
+   "min": 7.0,
+   "max": 10.0,
+   "obs": 10.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "prune_cythere",
+   "prix": 3.3,
+   "daaf": "Prunes de cythère",
+   "min": 3.0,
+   "max": 3.5,
+   "obs": 3.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "ramboutan",
+   "prix": 5.0,
+   "daaf": "Ramboutans",
+   "min": 3.0,
+   "max": 6.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "sorossi",
+   "prix": 4.2,
+   "daaf": "Sorossis",
+   "min": 3.5,
+   "max": 5.0,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-04-04",
+   "produit": "tomate",
+   "prix": 6.0,
+   "daaf": "Tomates",
+   "min": 4.0,
+   "max": 10.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "ananas",
+   "prix": 4.7,
+   "daaf": "Ananas"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "aubergine",
+   "prix": 3.1,
+   "daaf": "Aubergines"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "avocat",
+   "prix": 5.7,
+   "daaf": "Avocats (gros)"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "bacove_beurre",
+   "prix": 3.1,
+   "daaf": "Bacoves beurres"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "bacove_pomme",
+   "prix": 3.0,
+   "daaf": "Bacoves pommes"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "bacove_vert",
+   "prix": 2.4,
+   "daaf": "Bacoves verts"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "banane_cuire",
+   "prix": 3.9,
+   "daaf": "Bananes à cuire"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "bredes",
+   "prix": 6.0,
+   "daaf": "Epinards"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "chadeque",
+   "prix": 2.9,
+   "daaf": "Chadèques"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "chou",
+   "prix": 3.8,
+   "daaf": "Choux pommes"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "chou_chinois",
+   "prix": 4.4,
+   "daaf": "Choux chinois"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "christophine",
+   "prix": 4.6,
+   "daaf": "Christophines"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "citron",
+   "prix": 3.4,
+   "daaf": "Citrons verts"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "cive",
+   "prix": 10.1,
+   "daaf": "Ciboule (Kg)"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "coco",
+   "prix": 1.9,
+   "daaf": "Cocos secs (pièce)"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "concombre",
+   "prix": 2.3,
+   "daaf": "Concombres salades"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "concombre_long",
+   "prix": 2.5,
+   "daaf": "Concombres longes"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "concombre_piquant",
+   "prix": 4.0,
+   "daaf": "Concombres piquants"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "concombre_torchon",
+   "prix": 4.0,
+   "daaf": "Concombres torchons"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "courgette",
+   "prix": 5.3,
+   "daaf": "Courgettes"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "dachine",
+   "prix": 4.6,
+   "daaf": "Dachines"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "gingembre",
+   "prix": 11.6,
+   "daaf": "Gingembre"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "giraumon",
+   "prix": 2.3,
+   "daaf": "Citrouille (Giraumon)"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "gombo",
+   "prix": 6.2,
+   "daaf": "Calous"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "haricot",
+   "prix": 3.5,
+   "daaf": "Haricots chinois"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "haricot_vert",
+   "prix": 6.3,
+   "daaf": "Haricots verts"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "igname",
+   "prix": 4.5,
+   "daaf": "Ignames blancs"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "igname_jaune",
+   "prix": 7.4,
+   "daaf": "Ignames jaunes"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "igname_violet",
+   "prix": 4.2,
+   "daaf": "Ignames violets"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "laitue",
+   "prix": 8.7,
+   "daaf": "Salades - laitues"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "mais",
+   "prix": 5.1,
+   "daaf": "Maïs (en épis ; 1kg)"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "mandarine",
+   "prix": 4.6,
+   "daaf": "Mandarines"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "mangue",
+   "prix": 3.7,
+   "daaf": "Mangues"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "manioc",
+   "prix": 2.3,
+   "daaf": "Cramanioc"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "maracudja",
+   "prix": 5.2,
+   "daaf": "Maracudjas"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "navet",
+   "prix": 2.4,
+   "daaf": "Navet"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "orange",
+   "prix": 3.8,
+   "daaf": "Oranges"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "papaye",
+   "prix": 3.5,
+   "daaf": "Papayes"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "parepou",
+   "prix": 4.0,
+   "daaf": "Parepous"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "pasteque",
+   "prix": 1.9,
+   "daaf": "Pastèques"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "patate",
+   "prix": 3.9,
+   "daaf": "Patates douces"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "persil",
+   "prix": 19.2,
+   "daaf": "Persil"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "pitaya",
+   "prix": 6.3,
+   "daaf": "Pitaya"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "poivron",
+   "prix": 8.3,
+   "daaf": "Poivrons"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "prune_cythere",
+   "prix": 3.4,
+   "daaf": "Prunes de cythère"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "ramboutan",
+   "prix": 5.2,
+   "daaf": "Ramboutans"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "sorossi",
+   "prix": 4.3,
+   "daaf": "Sorossis"
+  },
+  {
+   "date": "2026-04-11",
+   "produit": "tomate",
+   "prix": 5.9,
+   "daaf": "Tomates"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "ananas",
+   "prix": 4.6,
+   "daaf": "Ananas"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "aubergine",
+   "prix": 3.1,
+   "daaf": "Aubergines"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "avocat",
+   "prix": 5.5,
+   "daaf": "Avocats (gros)"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "bacove_beurre",
+   "prix": 3.1,
+   "daaf": "Bacoves beurres"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "bacove_pomme",
+   "prix": 2.9,
+   "daaf": "Bacoves pommes"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "bacove_vert",
+   "prix": 2.1,
+   "daaf": "Bacoves verts"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "banane_cuire",
+   "prix": 3.8,
+   "daaf": "Bananes à cuire"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "bredes",
+   "prix": 6.1,
+   "daaf": "Epinards"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "chadeque",
+   "prix": 2.8,
+   "daaf": "Chadèques"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "chou",
+   "prix": 3.7,
+   "daaf": "Choux pommes"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "chou_chinois",
+   "prix": 4.2,
+   "daaf": "Choux chinois"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "christophine",
+   "prix": 4.7,
+   "daaf": "Christophines"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "citron",
+   "prix": 3.4,
+   "daaf": "Citrons verts"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "cive",
+   "prix": 9.7,
+   "daaf": "Ciboule (Kg)"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "coco",
+   "prix": 1.9,
+   "daaf": "Cocos secs (pièce)"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "concombre",
+   "prix": 2.3,
+   "daaf": "Concombres salades"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "concombre_long",
+   "prix": 1.8,
+   "daaf": "Concombres longes"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "concombre_piquant",
+   "prix": 3.0,
+   "daaf": "Concombres piquants"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "concombre_torchon",
+   "prix": 4.0,
+   "daaf": "Concombres torchons"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "courgette",
+   "prix": 4.4,
+   "daaf": "Courgettes"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "dachine",
+   "prix": 4.3,
+   "daaf": "Dachines"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "gingembre",
+   "prix": 10.4,
+   "daaf": "Gingembre"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "giraumon",
+   "prix": 2.6,
+   "daaf": "Citrouille (Giraumon)"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "gombo",
+   "prix": 5.9,
+   "daaf": "Calous"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "haricot",
+   "prix": 3.5,
+   "daaf": "Haricots chinois"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "haricot_vert",
+   "prix": 6.4,
+   "daaf": "Haricots verts"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "igname",
+   "prix": 4.7,
+   "daaf": "Ignames blancs"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "igname_jaune",
+   "prix": 7.7,
+   "daaf": "Ignames jaunes"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "igname_violet",
+   "prix": 4.3,
+   "daaf": "Ignames violets"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "laitue",
+   "prix": 8.5,
+   "daaf": "Salades - laitues"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "mais",
+   "prix": 5.1,
+   "daaf": "Maïs (en épis ; 1kg)"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "mandarine",
+   "prix": 4.8,
+   "daaf": "Mandarines"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "mangue",
+   "prix": 3.8,
+   "daaf": "Mangues"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "manioc",
+   "prix": 2.4,
+   "daaf": "Cramanioc"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "maracudja",
+   "prix": 4.9,
+   "daaf": "Maracudjas"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "navet",
+   "prix": 2.4,
+   "daaf": "Navet"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "orange",
+   "prix": 3.8,
+   "daaf": "Oranges"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "papaye",
+   "prix": 3.5,
+   "daaf": "Papayes"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "parepou",
+   "prix": 4.1,
+   "daaf": "Parepous"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "pasteque",
+   "prix": 2.0,
+   "daaf": "Pastèques"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "patate",
+   "prix": 3.8,
+   "daaf": "Patates douces"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "persil",
+   "prix": 19.9,
+   "daaf": "Persil"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "pitaya",
+   "prix": 6.1,
+   "daaf": "Pitaya"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "poivron",
+   "prix": 8.7,
+   "daaf": "Poivrons"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "prune_cythere",
+   "prix": 3.5,
+   "daaf": "Prunes de cythère"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "ramboutan",
+   "prix": 5.3,
+   "daaf": "Ramboutans"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "sorossi",
+   "prix": 4.3,
+   "daaf": "Sorossis"
+  },
+  {
+   "date": "2026-04-18",
+   "produit": "tomate",
+   "prix": 5.7,
+   "daaf": "Tomates"
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "ananas",
+   "prix": 4.3,
+   "daaf": "Ananas",
+   "min": 3.5,
+   "max": 5.5,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "aubergine",
+   "prix": 3.2,
+   "daaf": "Aubergines",
+   "min": 2.0,
+   "max": 4.5,
+   "obs": 3.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "avocat",
+   "prix": 5.6,
+   "daaf": "Avocats (gros)",
+   "min": 4.5,
+   "max": 8.0,
+   "obs": 6.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "bacove_beurre",
+   "prix": 3.1,
+   "daaf": "Bacoves beurres",
+   "min": 2.5,
+   "max": 3.5,
+   "obs": 3.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "bacove_pomme",
+   "prix": 3.0,
+   "daaf": "Bacoves pommes",
+   "min": 2.0,
+   "max": 4.5,
+   "obs": 3.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "bacove_vert",
+   "prix": 2.5,
+   "daaf": "Bacoves verts",
+   "min": 2.0,
+   "max": 2.8,
+   "obs": 2.8
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "banane_cuire",
+   "prix": 3.9,
+   "daaf": "Bananes à cuire",
+   "min": 3.0,
+   "max": 6.0,
+   "obs": 3.5
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "bredes",
+   "prix": 5.6,
+   "daaf": "Epinards",
+   "min": 5.0,
+   "max": 8.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "chadeque",
+   "prix": 2.8,
+   "daaf": "Chadèques",
+   "min": 2.0,
+   "max": 3.5,
+   "obs": 2.5
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "chou",
+   "prix": 3.7,
+   "daaf": "Choux pommes",
+   "min": 2.5,
+   "max": 6.0,
+   "obs": 3.5
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "chou_chinois",
+   "prix": 4.2,
+   "daaf": "Choux chinois",
+   "min": 4.0,
+   "max": 5.5,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "christophine",
+   "prix": 4.8,
+   "daaf": "Christophines",
+   "min": 4.0,
+   "max": 5.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "citron",
+   "prix": 3.7,
+   "daaf": "Citrons verts",
+   "min": 2.0,
+   "max": 4.5,
+   "obs": 2.5
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "cive",
+   "prix": 8.9,
+   "daaf": "Ciboule (Kg)",
+   "min": 7.0,
+   "max": 14.0,
+   "obs": 7.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "coco",
+   "prix": 1.9,
+   "daaf": "Cocos secs (pièce)",
+   "min": 1.5,
+   "max": 2.0,
+   "obs": 2.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "concombre",
+   "prix": 2.3,
+   "daaf": "Concombres salades",
+   "min": 1.3,
+   "max": 3.0,
+   "obs": 2.5
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "concombre_long",
+   "prix": 1.6,
+   "daaf": "Concombres longes",
+   "min": 1.0,
+   "max": 2.0,
+   "obs": 1.5
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "concombre_piquant",
+   "prix": 2.8,
+   "daaf": "Concombres piquants",
+   "min": 1.5,
+   "max": 5.0,
+   "obs": 3.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "concombre_torchon",
+   "prix": 4.0,
+   "daaf": "Concombres torchons"
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "courgette",
+   "prix": 4.3,
+   "daaf": "Courgettes",
+   "min": 4.0,
+   "max": 5.0,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "dachine",
+   "prix": 4.3,
+   "daaf": "Dachines",
+   "min": 3.0,
+   "max": 6.0,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "gingembre",
+   "prix": 10.9,
+   "daaf": "Gingembre",
+   "min": 7.5,
+   "max": 15.0,
+   "obs": 10.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "giraumon",
+   "prix": 2.3,
+   "daaf": "Citrouille (Giraumon)",
+   "min": 1.5,
+   "max": 3.0,
+   "obs": 2.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "gombo",
+   "prix": 5.7,
+   "daaf": "Calous",
+   "min": 4.0,
+   "max": 8.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "haricot",
+   "prix": 3.4,
+   "daaf": "Haricots chinois",
+   "min": 2.5,
+   "max": 4.0,
+   "obs": 3.7
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "haricot_vert",
+   "prix": 6.1,
+   "daaf": "Haricots verts",
+   "min": 6.0,
+   "max": 7.0,
+   "obs": 6.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "igname",
+   "prix": 4.4,
+   "daaf": "Ignames blancs",
+   "min": 3.3,
+   "max": 6.0,
+   "obs": 3.5
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "igname_jaune",
+   "prix": 7.9,
+   "daaf": "Ignames jaunes",
+   "min": 7.0,
+   "max": 8.5,
+   "obs": 7.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "igname_violet",
+   "prix": 3.5,
+   "daaf": "Ignames violets",
+   "min": 3.5,
+   "max": 3.5,
+   "obs": 3.5
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "laitue",
+   "prix": 8.9,
+   "daaf": "Salades - laitues",
+   "min": 6.0,
+   "max": 12.0,
+   "obs": 8.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "mais",
+   "prix": 5.0,
+   "daaf": "Maïs (en épis ; 1kg)",
+   "min": 5.0,
+   "max": 5.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "mandarine",
+   "prix": 4.6,
+   "daaf": "Mandarines",
+   "min": 3.5,
+   "max": 5.0,
+   "obs": 4.5
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "mangue",
+   "prix": 3.5,
+   "daaf": "Mangues",
+   "min": 2.5,
+   "max": 4.0,
+   "obs": 3.5
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "manioc",
+   "prix": 2.3,
+   "daaf": "Cramanioc",
+   "min": 1.8,
+   "max": 3.0,
+   "obs": 2.5
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "maracudja",
+   "prix": 5.0,
+   "daaf": "Maracudjas",
+   "min": 3.5,
+   "max": 7.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "navet",
+   "prix": 2.8,
+   "daaf": "Navet",
+   "min": 2.0,
+   "max": 4.0,
+   "obs": 3.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "orange",
+   "prix": 3.7,
+   "daaf": "Oranges",
+   "min": 3.0,
+   "max": 4.5,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "oseille",
+   "prix": 3.3,
+   "daaf": "Oseille",
+   "min": 2.5,
+   "max": 6.0,
+   "obs": 3.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "packchoi",
+   "prix": 4.3,
+   "daaf": "Packchoi",
+   "min": 4.0,
+   "max": 5.5,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "papaye",
+   "prix": 3.5,
+   "daaf": "Papayes",
+   "min": 2.5,
+   "max": 5.0,
+   "obs": 3.5
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "parepou",
+   "prix": 4.0,
+   "daaf": "Parepous",
+   "min": 3.0,
+   "max": 4.0,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "pasteque",
+   "prix": 2.0,
+   "daaf": "Pastèques",
+   "min": 2.0,
+   "max": 2.0,
+   "obs": 2.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "patate",
+   "prix": 3.7,
+   "daaf": "Patates douces",
+   "min": 3.0,
+   "max": 5.0,
+   "obs": 3.5
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "persil",
+   "prix": 19.5,
+   "daaf": "Persil",
+   "min": 14.3,
+   "max": 25.0,
+   "obs": 20.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "piment",
+   "prix": 8.7,
+   "daaf": "Piments forts",
+   "min": 5.0,
+   "max": 12.0,
+   "obs": 10.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "piment_veg",
+   "prix": 8.0,
+   "daaf": "Piments végétariens",
+   "min": 5.0,
+   "max": 12.0,
+   "obs": 10.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "pitaya",
+   "prix": 5.7,
+   "daaf": "Pitaya",
+   "min": 4.5,
+   "max": 8.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "poivron",
+   "prix": 8.8,
+   "daaf": "Poivrons",
+   "min": 8.0,
+   "max": 10.0,
+   "obs": 8.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "prune_cythere",
+   "prix": 3.3,
+   "daaf": "Prunes de cythère",
+   "min": 3.0,
+   "max": 3.5,
+   "obs": 3.5
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "ramboutan",
+   "prix": 5.4,
+   "daaf": "Ramboutans",
+   "min": 3.5,
+   "max": 7.0,
+   "obs": 5.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "sorossi",
+   "prix": 4.3,
+   "daaf": "Sorossis",
+   "min": 2.5,
+   "max": 6.0,
+   "obs": 4.0
+  },
+  {
+   "date": "2026-04-25",
+   "produit": "tomate",
+   "prix": 6.0,
+   "daaf": "Tomates",
+   "min": 4.8,
+   "max": 10.0,
+   "obs": 5.0
+  },
+  {
    "date": "2026-08-29",
    "produit": "ananas",
    "prix": 4.9,

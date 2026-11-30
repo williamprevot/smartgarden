@@ -46,7 +46,7 @@ Les chiffres donnent un ordre d'idée pour comparer les dates et les marchés. I
 |---|---|---|
 | Icône de l'appli | `img/icon-512.png` | 512 × 512 |
 | Image de présentation | `stores/banniere-1024x500.png` | 1 024 × 500 |
-| Captures téléphone (2 à 8) | `img/captures/telephone-1.png` à `telephone-3.png` | 1 080 × 2 340 |
+| Captures téléphone (2 à 8) | `img/captures/telephone-1.png` à `telephone-4.png` | 1 080 × 2 340 |
 
 Conseil : refaites les captures sur votre propre téléphone avant la publication (les polices de l'appli y sont exactes).
 
@@ -72,7 +72,9 @@ Conseil : refaites les captures sur votre propre téléphone avant la publicatio
 | L'appli collecte-t-elle ou partage-t-elle des données ? | Oui (seulement si l'utilisateur crée un compte) |
 | Données chiffrées en transit ? | Oui (HTTPS) |
 | L'utilisateur peut-il demander la suppression ? | Oui |
-| Informations personnelles > Adresse e-mail | Collectée, non partagée. Obligatoire pour créer un compte. Finalités : fonctionnement de l'appli, gestion du compte |
+| Informations personnelles > Adresse e-mail | Collectée, non partagée. Obligatoire pour créer un compte. Finalités : fonctionnement de l'appli, gestion du compte, communications du développeur (nouvelles, seulement si l'utilisateur coche la case) |
+| Informations personnelles > Nom | Collectée, non partagée. Facultative (reçue avec la connexion Google ou Apple). Finalités : fonctionnement de l'appli, gestion du compte |
+| Identifiants de l'appareil ou autres > Identifiant de l'utilisateur | Collecté, non partagé. Obligatoire pour un compte. Finalité : gestion du compte |
 | Position > Position exacte | Collectée, non partagée. Facultative (bouton « Me localiser »). Finalité : fonctionnement de l'appli |
 | Activité dans l'appli > Autres contenus générés par l'utilisateur | Collectée, non partagée. Facultative (parcelles, plantations, récoltes, ventes). Finalité : fonctionnement de l'appli |
 | Données traitées de façon éphémère ? | Non |

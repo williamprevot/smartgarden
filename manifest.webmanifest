@@ -2,7 +2,7 @@
   "id": "./",
   "name": "SmartGarden : quoi planter en Guyane",
   "short_name": "SmartGarden",
-  "description": "Aide à la décision pour les maraîchers de Guyane : quoi planter, quand, et où vendre la récolte, selon la météo réelle, El Niño, le carburant et les prix des marchés.",
+  "description": "Aide à la décision pour les maraîchers et les producteurs de fruits de Guyane : quoi planter, quand, à côté de quoi, et où vendre chaque légume ou fruit, selon la météo, les prix des marchés et le prix du carburant.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./?source=appli",
@@ -54,14 +54,21 @@
       "sizes": "1080x2340",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Le calendrier de l'année : la meilleure semaine pour chaque légume"
+      "label": "Où vendre chaque légume ou fruit"
     },
     {
       "src": "img/captures/telephone-3.png",
       "sizes": "1080x2340",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Quand planter un légume et où le vendre"
+      "label": "Le plan de l'année, planche par planche"
+    },
+    {
+      "src": "img/captures/telephone-4.png",
+      "sizes": "1080x2340",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Quand planter, avec quoi, et la carte Pâques"
     },
     {
       "src": "img/captures/ordinateur-1.png",

@@ -88,3 +88,23 @@ $$;
 revoke all on function public.supprimer_mon_compte() from public, anon;
 grant execute on function public.supprimer_mon_compte() to authenticated;
 
+-- 6. Abonnés : qui s'est inscrit, avec quoi (Google, Apple ou e-mail), et qui accepte de recevoir les nouvelles.
+--    Si votre base existe déjà, collez seulement cette partie dans SQL Editor puis « Run ».
+alter table public.profils add column if not exists nouvelles boolean not null default false;
+alter table public.profils add column if not exists nouvelles_maj timestamptz;
+alter table public.profils add column if not exists cree timestamptz not null default now();
+--    Liste réservée à l'administrateur (Table Editor ou SQL Editor de Supabase) : l'appli ne peut pas la lire.
+create or replace view public.abonnes with (security_invoker = true) as
+  select u.email,
+         coalesce(u.raw_app_meta_data->>'provider', 'email') as inscrit_avec,
+         u.raw_user_meta_data->>'full_name' as nom,
+         u.created_at as inscrit_le,
+         u.last_sign_in_at as derniere_visite,
+         coalesce(p.nouvelles, false) as accepte_les_nouvelles,
+         p.reglages->'lieu'->>'id' as commune,
+         p.reglages->>'surface' as surface_m2,
+         p.reglages->>'conduite' as facon_de_cultiver
+  from auth.users u
+  left join public.profils p on p.user_id = u.id;
+revoke all on public.abonnes from public, anon, authenticated;
+
