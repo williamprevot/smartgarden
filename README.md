@@ -10,15 +10,11 @@ des mercuriales DAAF, seuls les œufs, le couac, le radis et les petits avocats 
 Elle s'installe sur le téléphone comme une application et fonctionne hors connexion au champ.
 Les comptes (gratuits) sauvegardent les réglages et le carnet de chaque agriculteur.
 
-## Publier sur le Play Store et l'App Store
+## Publier sur le Play Store
 
-L'appli s'installe déjà depuis le navigateur (bouton « Installer l'appli »). Pour la proposer aussi dans les magasins :
-
-1. `stores/GUIDE-CONNEXION.md` : connexion en un clic avec Google ou Apple, et liste des abonnés ;
-2. `stores/GUIDE-PLAY-STORE.md` : Google Play ;
-3. `stores/GUIDE-APP-STORE.md` : App Store d'Apple.
-
-Les textes des fiches, la bannière, les icônes et les captures d'écran sont prêts dans `stores/` et `img/captures/`.
+L'appli s'installe déjà depuis le navigateur (bouton « Installer l'appli »). Pour la proposer aussi sur le
+Google Play Store, suivez `stores/GUIDE-PLAY-STORE.md` : les textes de la fiche, la bannière et les captures
+d'écran sont prêts dans `stores/` et `img/captures/`.
 
 ## Choix techniques
 
@@ -46,7 +42,7 @@ sw.js                    — fonctionnement hors connexion
 manifest.webmanifest     — installation sur téléphone
 js/installer.js          — bouton « Installer l'appli »
 img/                     — icônes et captures d'écran
-stores/                  — fiches, captures, icônes et guides : Play Store, App Store, connexion Google et Apple
+stores/                  — fiche, bannière et guide pour le Play Store
 confidentialite.html     — politique de confidentialité (à compléter : contact)
 supabase/schema.sql      — tables et règles de sécurité
 supabase/archives_initiales.sql — chargement des archives dans la base

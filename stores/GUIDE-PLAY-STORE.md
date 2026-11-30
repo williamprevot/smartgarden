@@ -9,10 +9,9 @@ Comptez une heure de travail, puis **au moins 14 jours** de test fermé (règle 
 ## 0. Avant de commencer
 
 1. Ouvrez `confidentialite.html` et remplacez les deux `CONTACT_A_COMPLETER` par votre adresse e-mail de contact.
-2. Si les comptes Supabase sont activés : dans Supabase > *SQL Editor*, collez les parties
-   **« 5. Suppression du compte »** et **« 6. Abonnés »** de `supabase/schema.sql`, puis *Run*. Sans la partie 5, le bouton
+2. Si les comptes Supabase sont activés : dans Supabase > *SQL Editor*, collez la partie
+   **« 5. Suppression du compte »** de `supabase/schema.sql`, puis *Run*. Sans elle, le bouton
    « Supprimer mon compte » ne marche pas, et Google exige ce bouton quand une appli permet de créer un compte.
-   Réglez aussi la connexion avec Google et Apple : suivez `stores/GUIDE-CONNEXION.md`.
 3. Mettez cette version en ligne (`git add .`, `git commit`, `git push`).
 4. Vérifiez sur votre téléphone, dans Chrome :
    - l'adresse `https://VOTRE-SITE/manifest.webmanifest` s'ouvre ;
@@ -83,5 +82,6 @@ Quand Google a accordé l'accès à la production : *Production* > *Créer une v
 
 ## Et l'App Store d'Apple ?
 
-Suivez `stores/GUIDE-APP-STORE.md`. En attendant, les utilisateurs d'iPhone peuvent déjà installer SmartGarden
-depuis Safari : le bouton « Installer l'appli » leur explique comment.
+C'est plus exigeant : compte Apple Developer à **99 $ par an**, un Mac (ou un service de compilation en ligne),
+et Apple refuse en général les applis qui ne sont qu'un site web. En attendant, les utilisateurs d'iPhone peuvent
+déjà installer SmartGarden depuis Safari : le bouton « Installer l'appli » leur explique comment.
