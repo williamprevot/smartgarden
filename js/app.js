@@ -984,7 +984,12 @@ function syncControls(){
   $('#scenInfo').textContent = state.scenario==='prudent'
     ? 'Les sommes affichées sont celles d’une mauvaise année. 4 années sur 5 font mieux.'
     : 'Les sommes affichées sont celles d’une année normale.';
-  $('#profil').textContent = `${LOC.label}, ${CONDUITE_TXT[state.conduite]}, ${nf0.format(state.surface)} m², véhicule ${state.fuel==='gazole'?'diesel':'essence'} à ${nf1.format(state.conso)} L aux 100 km`;
+  const cell = (k, v, sub) => `<span class="pf"><span class="pf-k">${k}</span><span class="pf-v">${esc(v)}</span>${sub ? `<span class="pf-s">${esc(sub)}</span>` : ''}</span>`;
+  const parc = state.parcelles.find(q=>q.id===state.parcelle), CT = CONDUITE_TXT[state.conduite];
+  $('#profil').innerHTML = cell('Lieu', LOC.label, zone().nom !== LOC.label ? 'zone ' + zone().nom : '')
+    + cell('Façon de cultiver', CT.charAt(0).toUpperCase() + CT.slice(1), '')
+    + cell('Surface', `${nf0.format(state.surface)} m²`, parc ? 'parcelle « ' + parc.nom + ' »' : '')
+    + cell('Véhicule', `${state.fuel==='gazole'?'Diesel':'Essence'}, ${nfD(state.conso)} L aux 100 km`, `${nf2.format(FUEL[state.fuel].last.v)} € le litre en ce moment`);
   $('#metricInfo').textContent = state.metric==='mois'
     ? 'Ce que rapporte chaque mois où la terre est occupée. Pratique pour comparer une laitue (2 mois) et une igname (10 mois).'
     : 'Ce que rapporte une récolte entière, quelle que soit sa durée. Utile si la place ne manque pas.';
@@ -1341,7 +1346,7 @@ function renderDetail(){
   if (s.rot.note) f.push(`<li><span>Rotation : ${esc(s.rot.note)}</span><span class="${s.rot.f>=1?'pos':'neg'}">${s.rot.f>=1?'+':'−'}${pct(Math.abs(s.rot.f-1))}</span></li>`);
   else if (state.parcelle) f.push(`<li><span>Rotation : rien de la même famille (${esc(FAM[c.fam]||c.fam)}) ni avec les mêmes ennemis sur cette parcelle ces derniers mois</span><span class="pos">bien</span></li>`);
   if (s.perso && s.perso.n) f.push(`<li><span>${s.perso.n>1?'Vos '+s.perso.n+' récoltes notées':'Votre récolte notée'} : rendement ajusté à votre ferme</span><span class="${s.perso.f>=1?'pos':'neg'}">${s.perso.f>=1?'+':'−'}${pct(Math.abs(s.perso.f-1))}</span></li>`);
-  if (s.ensoA > .1) f.push(`<li><span>Saison annoncée (${esc(ENSO.prevision.libelle)}) : le calcul s’appuie surtout sur les saisons qui lui ressemblent (${esc(s.ensoTop)})</span><span class="muted">${pct(s.ensoA)}</span></li>`);
+  if (s.ensoA > .1) f.push(`<li><span>Saison annoncée (${esc(ENSO.prevision.libelle)}) : le calcul s’appuie surtout sur les années qui lui ressemblent (${esc(s.ensoTop)})</span><span class="muted">${pct(s.ensoA)}</span></li>`);
   if (s.noAbri) f.push(`<li><span>Ce légume pousse mal sous abri : calcul fait en plein champ arrosé</span><span class="muted"></span></li>`);
   const lag = s.dureeJ - Math.ceil(eff(c,'cycle')/7)*7; if (lag >= 4) f.push(`<li><span>Pousse plus lente (ciel couvert, température)</span><span class="neg">+${lag} j</span></li>`);
   const sp = s.si - 1; f.push(`<li><span>Prix au moment de la récolte, comparé au reste de l’année</span><span class="${sp>=0?'pos':'neg'}">${sp>=0?'+':'−'}${pct(Math.abs(sp))}</span></li>`);
@@ -1377,16 +1382,19 @@ function renderClimate(){
   const wet = [3,4].reduce((a,m)=>a+s.mp[m],0), wetN = [3,4].reduce((a,m)=>a+s.np[m],0);
   const solR = s.ms.reduce((a,b)=>a+b,0), solN = s.ns.reduce((a,b)=>a+b,0), solMin = s.ms.indexOf(Math.min(...s.ms));
   $('#cTitle').textContent = 'Climat récent : ' + z.nom;
-  $('#cSrc').textContent = `Relevés de ${s.label}, station${z.st.length>1?'s':''} ${stn}${z.st.length>1?' (moyenne)':''}, comparés à la normale 1991-2020.`;
+  let d0 = 0; for (let i=1;i<12;i++) if (s.mp[i] < s.mp[d0]) d0 = i;
+  let a = d0, b = d0; while (s.mp[(a+11)%12] < 170 && (a+11)%12 !== d0) a = (a+11)%12; while (s.mp[(b+1)%12] < 170 && (b+1)%12 !== a) b = (b+1)%12;
+  const SEC = new Set(); for (let i=a; ; i=(i+1)%12){ SEC.add(i); if (i===b) break; }
+  $('#cSrc').textContent = `Relevés de ${s.label} (11 ans), station${z.st.length>1?'s':''} ${stn}${z.st.length>1?' (moyenne)':''}, comparés à la normale 1991-2020. En Guyane, il y a deux saisons. Dans votre zone, la saison sèche va ${/^[aeiou]/.test(MOISL[a]) ? 'd’' : 'de '}${MOISL[a]} à ${MOISL[b]}, et la saison des pluies le reste de l’année, souvent avec une courte accalmie en février ou mars (le petit été de mars).`;
   $('#climSum').innerHTML = `
-    <div><span class="k">Pluie par an, 11 dernières saisons</span><span class="v">${nf0.format(annR)} mm</span><span class="s">${sgn((annR/annN-1)*100)} % par rapport à 1991-2020. De ${nf0.format(Math.min(...s.ann))} à ${nf0.format(Math.max(...s.ann))} mm selon l’année</span></div>
+    <div><span class="k">Pluie par an, 11 dernières années</span><span class="v">${nf0.format(annR)} mm</span><span class="s">${sgn((annR/annN-1)*100)} % par rapport à 1991-2020. De ${nf0.format(Math.min(...s.ann))} à ${nf0.format(Math.max(...s.ann))} mm selon l’année</span></div>
     <div><span class="k">Avril + mai</span><span class="v">${nf0.format(wet)} mm</span><span class="s">${sgn((wet/wetN-1)*100)} % : le cœur de la saison des pluies ${wet>wetN*1.05?'est plus arrosé qu’avant':'reste proche de la normale'}</span></div>
     <div><span class="k">Température moyenne</span><span class="v">${nf1.format(tR)} °C</span><span class="s">${tN!=null ? (tR>=tN?'+':'−')+nf1.format(Math.abs(tR-tN))+' °C par rapport à 1991-2020' : 'pas de normale publiée pour comparer'}${s.hot?'. Année la plus chaude : '+s.hot.y:''}</span></div>
     <div><span class="k">Soleil par an</span><span class="v">${nf0.format(solR)} h</span><span class="s">${sgn((solR/solN-1)*100)} % par rapport à 1991-2020. Le moins de soleil : ${MOIS[solMin]} (${nf0.format(s.ms[solMin])} h), mesuré à Cayenne-Rochambeau</span></div>`;
   const mx = Math.max(...s.maxp);
-  $('#climTable').innerHTML = `<thead><tr><th>Mois</th><th class="r">Pluie (11 saisons)</th><th style="width:34%">mm</th><th class="r">Écart 1991-2020</th><th class="r">Année sèche à humide</th><th class="r">T° moy.</th><th class="r">T° max</th><th class="r">Soleil</th><th class="r">Humidité (est.)</th><th class="r">Attendu ${esc(ENSO.prevision ? ENSO.prevision.libelle : '')}</th></tr></thead><tbody>` +
+  $('#climTable').innerHTML = `<thead><tr><th>Mois</th><th class="r">Pluie (moyenne sur 11 ans)</th><th style="width:34%">mm</th><th class="r">Écart 1991-2020</th><th class="r">Année sèche à humide</th><th class="r">T° moy.</th><th class="r">T° max</th><th class="r">Soleil</th><th class="r">Humidité (est.)</th><th class="r">Attendu ${esc(ENSO.prevision ? ENSO.prevision.libelle : '')}</th></tr></thead><tbody>` +
     s.mp.map((p,i)=>{ const dv = (p/s.np[i]-1)*100, ex = expectedMonth(((i - START.getMonth()) % 12 + 12) % 12);
-      return `<tr class="${p<120?'dry':''}"><td>${MOIS[i]}</td><td class="r num">${nf0.format(p)}</td>
+      return `<tr class="${SEC.has(i)?'dry':''}"><td>${MOIS[i]}</td><td class="r num">${nf0.format(p)}</td>
       <td><div class="cbwrap"><div class="rng" style="left:${(s.minp[i]/mx*100).toFixed(1)}%;width:${((s.maxp[i]-s.minp[i])/mx*100).toFixed(1)}%"></div><div class="cb" style="width:${(p/mx*100).toFixed(1)}%;background:var(--rain)"></div><div class="cn" style="left:calc(${(s.np[i]/mx*100).toFixed(1)}% - 1px)"></div></div></td>
       <td class="r num ${dv>10?'delta-up':(dv<-10?'delta-hot':'')}">${sgn(dv)} %</td><td class="r num">${nf0.format(s.minp[i])} à ${nf0.format(s.maxp[i])}</td>
       <td class="r num">${nf1.format(s.mt[i])}</td><td class="r num">${nf1.format(s.mx[i])}</td><td class="r num">${nf0.format(s.ms[i])} h${(()=>{ const d = (s.ms[i]/s.ns[i]-1)*100; return Math.abs(d)>10 ? ` <span class="small ${d>0?'delta-up':'delta-hot'}">(${sgn(d)} %)</span>` : ''; })()}</td><td class="r num">${nf0.format(72+.6*joursPluie(p))} %</td><td class="r num">${ex.alpha>.15 ? `${nf0.format(ex.v)} <span class="small ${ex.v<p*.9?'delta-hot':(ex.v>p*1.1?'delta-up':'muted')}">(${sgn((ex.v/p-1)*100)} %)</span>` : '<span class="muted">comme d’habitude</span>'}</td></tr>`; }).join('') + '</tbody>';
@@ -1470,7 +1478,17 @@ function renderStatus(){
   $('#archive').innerHTML = `<li>Climat : ${nf0.format(nm)} mois-stations archivés, dernier mois complet : ${moisAbs(sc.E)}${CLIMAT.maj?' (mise à jour du '+fdy(new Date(CLIMAT.maj+'T12:00:00'))+')':''}.</li>` +
     `<li>Mercuriales : ${n ? `${nf0.format(n)} relevés du ${fdy(new Date(ds[0]+'T12:00:00'))} au ${fdy(new Date(ds[ds.length-1]+'T12:00:00'))}` : 'aucune pour l’instant. Elles seront ajoutées dès que le site de la DAAF répondra'}${OFFICIEL.maj?' (mise à jour du '+fdy(new Date(OFFICIEL.maj+'T12:00:00'))+')':''}.</li>` +
     `<li>Carburant : ${nc} mois de prix préfectoraux archivés, dernier : ${moisCle(lastC)}.</li>`;
-  renderFuel();
+  renderFuel(); renderFoot();
+}
+function renderFoot(){ // pied de page : dates des dernières données et prochaine mise à jour des prix
+  const ds = (OFFICIEL.releves||[]).map(r=>r.date).sort(), sc = series(state.zone), lastC = Object.keys(CARBU.mois).sort().pop();
+  const majs = [OFFICIEL.maj, CLIMAT.maj, CARBU.maj, ENSO.maj].filter(Boolean).sort(), maj = majs.length ? new Date(majs[majs.length-1]+'T12:00:00') : null;
+  const t = new Date(), mardi = new Date(t); do { mardi.setDate(mardi.getDate()+1); } while (mardi.getDay() !== 2);
+  const item = (k, v) => v ? `<span class="fm"><span class="fm-k">${k}</span><span class="fm-v">${esc(v)}</span></span>` : '';
+  $('#footMaj').innerHTML = item('Prix des marchés', ds.length ? fdy(new Date(ds[ds.length-1]+'T12:00:00')) : 'estimés')
+    + item('Météo', moisAbs(sc.E)) + item('Carburant', lastC ? moisCle(lastC) : '') + item('Saison annoncée', ENSO && ENSO.prevision ? moisCle(ENSO.prevision.emission) : '');
+  $('#footUp').textContent = `Édition ${t.getFullYear()}.${maj ? ' Mise à jour le ' + fdy(maj) + '.' : ''} ` + pt(`Prochains prix le mardi ${fd(mardi)}`);
+  $('#footCopy').textContent = `© ${t.getFullYear()} SmartGarden Guyane`;
 }
 
 function renderFuel(){
@@ -1504,11 +1522,11 @@ $('#bars').addEventListener('pointermove', e=>{ const el = e.target.closest('.co
 $('#bars').addEventListener('pointerleave', hideTip);
 $('#bars').addEventListener('click', e=>{ const el = e.target.closest('.col'); if (!el) return; state.week = +el.dataset.week; renderDetail(); markHeatSel(); });
 $('#rain').addEventListener('pointermove', e=>{ const el = e.target.closest('.rb'); if (!el){ hideTip(); return; } const w = +el.dataset.rain; let p=0, t=0, so=0, lo=1e9, hi=0; for (let k=0;k<NY;k++){ const cl = clim(w,k); p += cl.pluieSem; t += cl.tmoy; so += cl.soleil; lo = Math.min(lo, cl.pluieSem); hi = Math.max(hi, cl.pluieSem); }
-  showTip(`Semaine du ${fd(weekDate(w))}<br>Pluie moyenne (11 saisons) : <b>${nf0.format(p/NY)} mm</b><br>selon l’année : ${nf0.format(lo)} à ${nf0.format(hi)} mm<br>Température moyenne ${nf1.format(t/NY)} °C<br>Soleil : environ ${nf1.format(so/NY/30.44)} h par jour`, e.clientX, e.clientY); });
+  showTip(`Semaine du ${fd(weekDate(w))}<br>Pluie moyenne sur 11 ans : <b>${nf0.format(p/NY)} mm</b><br>selon l’année : ${nf0.format(lo)} à ${nf0.format(hi)} mm<br>Température moyenne ${nf1.format(t/NY)} °C<br>Soleil : environ ${nf1.format(so/NY/30.44)} h par jour`, e.clientX, e.clientY); });
 $('#rain').addEventListener('pointerleave', hideTip);
 $('#sun').addEventListener('pointermove', e=>{ const el = e.target.closest('.rb'); if (!el){ hideTip(); return; } const w = +el.dataset.sun; let so=0, lo=1e9, hi=0;
   for (let k=0;k<NY;k++){ const h = clim(w,k).soleil/30.44; so += h; lo = Math.min(lo, h); hi = Math.max(hi, h); }
-  showTip(`Semaine du ${fd(weekDate(w))}<br>Soleil moyen (11 saisons) : <b>${nf1.format(so/NY)} h par jour</b><br>selon l’année : ${nf1.format(lo)} à ${nf1.format(hi)} h`, e.clientX, e.clientY); });
+  showTip(`Semaine du ${fd(weekDate(w))}<br>Soleil moyen sur 11 ans : <b>${nf1.format(so/NY)} h par jour</b><br>selon l’année : ${nf1.format(lo)} à ${nf1.format(hi)} h`, e.clientX, e.clientY); });
 $('#sun').addEventListener('pointerleave', hideTip);
 document.addEventListener('pointermove', e=>{ if (!tip.hidden && !e.target.closest('#heat, #bars, #rain, #sun')) hideTip(); }, {passive:true});
 document.addEventListener('pointerdown', e=>{ if (!e.target.closest('#heat, #bars, #rain, #sun')) hideTip(); }, {passive:true});
