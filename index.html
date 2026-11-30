@@ -4,11 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SmartGarden</title>
-<meta name="description" content="Quoi planter, quand, et où vendre la récolte en Guyane : climat réel, El Niño, sols, carburant et prix des marchés. Gratuit.">
-<meta name="theme-color" content="#0D1310">
+<meta name="description" content="Quoi planter, quand, avec quoi l’associer et où vendre chaque légume ou fruit en Guyane : climat réel, El Niño, sols, carburant et prix des marchés DAAF. Gratuit.">
+<meta name="theme-color" content="#EEF2EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1310" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SmartGarden">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -18,15 +22,17 @@
 <div class="wrap">
   <header class="top">
     <div>
-      <div class="eyebrow">Aide à la décision · maraîchage en Guyane</div>
+      <div class="eyebrow">Pour les maraîchers et les producteurs de fruits de Guyane</div>
       <h1>SmartGarden</h1>
-      <p class="lede">Quoi planter, quand, et où vendre la récolte. L'appli tient compte de votre terrain, de la météo réelle et des prix.</p>
+      <p class="lede">Que planter cette semaine, à côté de quoi, et sur quel marché vendre pour gagner le plus. L'appli suit pour vous la pluie, les prix des marchés et le prix du carburant.</p>
     </div>
     <div class="status">
       <span class="pill" id="pillPrix"><span class="dot"></span><span id="pillPrixTxt">Prix : estimations</span></span>
       <span class="pill clim"><span class="dot"></span><span id="pillClim">Climat : relevés récents</span></span>
       <span class="small muted" id="semaineTxt"></span>
       <button type="button" class="btn ghost" id="compteBtn" hidden>Se connecter</button>
+      <button type="button" class="btn" id="installBtn" hidden>Installer l’appli</button>
+      <p class="small install-aide" id="installAide" hidden></p>
     </div>
   </header>
 
@@ -54,12 +60,21 @@
       <p>Connecté avec <b id="cQui"></b>. Vos réglages et votre carnet sont sauvegardés automatiquement.</p>
       <p class="save-state" id="cSave"></p>
       <div class="row-btns"><button type="button" class="btn ghost" id="cLogout">Se déconnecter</button></div>
+      <details class="suppr" id="cSuppr">
+        <summary>Supprimer mon compte</summary>
+        <p class="small">Votre compte et tout ce qu’il contient (réglages, parcelles, plantations, récoltes et ventes notées) seront effacés définitivement de nos serveurs. Ce qui est enregistré sur cet appareil y reste.</p>
+        <div class="row-btns"><button type="button" class="btn danger" id="cSupprBtn">Supprimer définitivement</button></div>
+        <div class="msg" id="cMsg3" role="status"></div>
+      </details>
     </div>
   </section>
 
+
+
+
   <section class="block onboard" id="onboard" hidden aria-labelledby="obTitle">
     <div class="ob-top">
-      <div class="eyebrow">Bienvenue · 3 questions pour commencer</div>
+      <div class="eyebrow">Bienvenue ! 3 questions pour commencer</div>
       <div class="ob-steps" aria-hidden="true"><span data-s="1"></span><span data-s="2"></span><span data-s="3"></span></div>
     </div>
     <div class="ob-step" data-step="1">
@@ -193,6 +208,10 @@
   </div>
   </details>
 
+  <nav class="quick" aria-label="Aller à">
+    <a href="#now">Quoi planter</a><a href="#vendre">Où vendre</a><a href="#planAn">Mon plan</a><a href="#plus" class="more">En savoir plus</a>
+  </nav>
+
   <div class="enso" id="enso" role="note"></div>
 
   <section class="block" id="now">
@@ -201,194 +220,305 @@
       <p id="nowSub"></p>
     </div>
     <div class="reco-grid" id="recoList"></div>
+    <details class="pa-more" id="recoMore" hidden><summary id="recoMoreSum"></summary><div class="reco-grid" id="recoList2"></div></details>
     <div class="avoid-wrap">
       <h3 id="avoidTitle">À éviter cette semaine</h3>
       <ul class="avoid-grid" id="avoidList"></ul>
     </div>
   </section>
 
-  <section class="block" id="carnet">
+  <section class="block" id="vendre">
     <div class="block-head">
-      <h2>Mon carnet</h2>
-      <p>Notez vos parcelles, ce que vous plantez, récoltez et vendez. L'appli s'en sert pour la rotation, vous rappelle la date de récolte et s'ajuste à votre ferme.</p>
+      <h2>Où vendre</h2>
+      <p>Ce qu’il vous reste par kilo dans chaque marché, une fois le carburant, l’usure du véhicule et la place payés.</p>
     </div>
-    <div class="carnet-grid">
-      <div class="carnet-col">
-        <h3>Mes parcelles</h3>
-        <ul class="plist" id="parcList"></ul>
-        <form id="parcForm" class="miniform">
-          <div class="locrow"><input id="pNom" placeholder="Nom, ex. Parcelle du bas" aria-label="Nom de la parcelle" required><input id="pSurf" type="number" min="10" step="10" placeholder="Surface en m²" aria-label="Surface en m²" required></div>
-          <label class="small" for="pBasse">Part en terre basse : <span id="pBasseV" class="num">30 %</span></label>
-          <input id="pBasse" type="range" min="0" max="100" step="10" value="30">
-          <button class="btn ghost" type="submit">Ajouter la parcelle</button>
-        </form>
-      </div>
-      <div class="carnet-col">
-        <h3>Mes plantations</h3>
-        <form id="plForm" class="miniform">
-          <div class="locrow"><select id="plCult" aria-label="Culture"></select><select id="plParc" aria-label="Parcelle"></select></div>
-          <div class="locrow"><input id="plDate" type="date" aria-label="Date de plantation"><input id="plSurf" type="number" min="1" placeholder="Surface en m²" aria-label="Surface plantée en m²"><button class="btn" type="submit">J'ai planté</button></div>
-          <div class="msg" id="plMsg" role="status"></div>
-        </form>
-        <ul class="plist" id="plList"></ul>
-        <h3>Ce que l'appli a appris de votre ferme</h3>
-        <ul class="small" id="carnetRes"></ul>
-      </div>
+    <div class="v-head">
+      <div class="field"><label for="vCrop">Légume ou fruit</label><select id="vCrop"></select></div>
+      <p class="v-when" id="vWhen"></p>
     </div>
-    <p class="note">Vos notes restent sur cet appareil pour l'instant. Avec les comptes de la future web app, elles seront sauvegardées et mises en commun de façon anonyme pour améliorer le modèle de tous.</p>
+    <ul class="mlist" id="vList"></ul>
+    <details class="pa-more" id="vMore" hidden><summary id="vMoreSum"></summary><ul class="mlist" id="vList2"></ul></details>
+    <div id="vSat"></div>
+    <p class="small muted" id="vNote"></p>
   </section>
 
-  <section class="block" id="annee">
+  <section class="block" id="planAn">
     <div class="block-head">
-      <h2>Calendrier de l'année</h2>
-      <p>Une ligne par légume, une case par semaine de plantation. Vert : ça rapporte. Orange : ça fait perdre de l'argent. Le point : la meilleure semaine. Touchez une case pour voir le détail.</p>
+      <h2>Mon plan de l’année</h2>
+      <p id="paSub"></p>
     </div>
-    <div class="legend" id="heatLegend"></div>
-    <div class="scroll-x"><div class="heat" id="heat" role="group" aria-label="Marge attendue par culture et semaine de plantation"></div></div>
-  </section>
-
-  <section class="block" id="detail">
-    <div class="detail-head">
-      <div>
-        <div class="eyebrow" id="dCat"></div>
-        <h2 id="dTitle"></h2>
-        <div class="sowday" id="dSow"></div>
-      </div>
-      <div class="detail-pick">
-        <div class="field">
-          <label for="dCrop">Culture</label>
-          <select id="dCrop"></select>
-        </div>
-        <div class="field" style="min-width:240px">
-          <label for="dWeek">Semaine de plantation : <span id="dWeekTxt" class="num"></span></label>
-          <input type="range" id="dWeek" min="0" max="51" step="1">
-        </div>
-        <button type="button" class="btn ghost" id="goBest">Meilleure semaine</button>
-        <button type="button" class="btn" id="jePlante">Je plante</button>
-      </div>
-    </div>
-    <div class="kpis" id="kpis"></div>
-    <div>
-      <div class="chart-title">Ce que vous gagnez selon la semaine où vous plantez <span id="chartUnit"></span></div>
-      <div class="scroll-x">
-        <div class="bars" id="bars"></div>
-        <div class="xaxis" id="xaxis"></div>
-        <div class="rainstrip" id="rain"></div>
-      </div>
-      <div class="chart-legend"><span><i class="lb"></i>gain, année normale</span><span><i class="ln"></i>perte, année normale</span><span><i class="lp"></i>année difficile (4 années sur 5 font mieux)</span><span><i class="lbest"></i>meilleure semaine</span><span><i class="lr"></i>pluie moyenne de la semaine, 11 dernières saisons</span></div>
-    </div>
-    <div class="two">
-      <div>
-        <div class="chart-title">Où vendre <span id="mktSub"></span></div>
-        <div class="scroll-x"><table id="mkt"></table></div>
-        <p class="small muted" id="mktDaaf" style="margin:8px 0 0"></p>
-        <p class="note" id="mktNote"></p>
-      </div>
-      <div>
-        <div class="chart-title">Pourquoi ce chiffre <span>en moyenne sur les années simulées</span></div>
-        <ul class="factors" id="factors"></ul>
-      </div>
+    <div class="pa-ctrl"><span class="pa-grp"><span id="lblBeds">Diviser ma surface en</span><div class="seg" id="paBeds" role="group" aria-labelledby="lblBeds"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="6">6</button></div><span>planches</span></span><span class="pa-grp"><span id="lblMode">Objectif</span><div class="seg" id="paMode" role="group" aria-labelledby="lblMode"><button type="button" data-v="max">Gagner le plus</button><button type="button" data-v="mix">Varier les cultures</button></div></span></div>
+    <div class="pa-sum" id="paSum"></div>
+    <div class="scroll-x"><div class="gantt" id="paGantt" role="group" aria-label="Plan de culture de l’année"></div></div>
+    <div class="pa-leg">
+      <div class="pa-leg-bar"><span class="gb-demo"><i class="g1">le légume pousse</i><i class="g2">récolte et vente</i></span><span class="small muted">une barre = un légume sur la planche, de la plantation à la fin de la récolte</span></div>
+      <div class="chart-legend"><span><i class="yl" style="background:var(--c-feuille)"></i>légumes-feuilles</span><span><i class="yl" style="background:var(--c-fruit)"></i>légumes-fruits</span><span><i class="yl" style="background:var(--c-courge)"></i>courges, haricots, maïs</span><span><i class="yl" style="background:var(--c-racine)"></i>racines et tubercules</span></div>
     </div>
     <div>
-      <div class="chart-title">Lune autour de la plantation <span id="moonSub"></span></div>
-      <div class="scroll-x"><div class="moonrow" id="moonrow"></div></div>
+      <h3>Les prochaines étapes</h3>
+      <ol class="pa-steps" id="paSteps"></ol>
+      <details class="pa-more" id="paMore"><summary id="paMoreSum"></summary><ol class="pa-steps" id="paSteps2"></ol></details>
     </div>
-    <details id="adjustBox">
-      <summary>Ajuster à ma ferme</summary>
+    <details class="pa-info" id="paInfo">
+      <summary>Pourquoi ce plan, les légumes les plus rentables et les bonnes associations</summary>
       <div class="inner">
-        <p class="note">Remplacez les valeurs de référence par vos propres chiffres. Ils restent enregistrés dans ce navigateur.</p>
-        <div class="adjust">
-          <div class="field"><label for="aRdt">Rendement (kg/m²)</label><input type="number" id="aRdt" step="0.1" min="0"></div>
-          <div class="field"><label for="aPrix">Prix moyen à Cayenne (€/kg)</label><input type="number" id="aPrix" step="0.1" min="0"></div>
-          <div class="field"><label for="aCout">Intrants hors main-d'œuvre (€/m²)</label><input type="number" id="aCout" step="0.1" min="0"></div>
-          <div class="field"><label for="aH">Heures de travail pour 100 m²</label><input type="number" id="aH" step="1" min="0"></div>
-          <div class="field"><label for="aCycle">Plantation à 1re récolte (jours)</label><input type="number" id="aCycle" step="1" min="10"></div>
-          <div class="field"><label for="aAnim">Pertes animaux et ravageurs (%)</label><input type="number" id="aAnim" step="1" min="0" max="90"></div>
+        <p class="pa-why" id="paWhy"></p>
+        <p class="small" id="paCmp" style="margin:0"></p>
+        <div class="two">
+          <div>
+            <h3>Les plus rentables de l’année</h3>
+            <div class="scroll-x"><table class="pa-top" id="paTop"></table></div>
+          </div>
+          <div>
+            <h3>À cultiver ensemble</h3>
+            <ul class="pa-assoc" id="paAssoc"></ul>
+          </div>
         </div>
-        <div class="row-btns"><button type="button" class="btn ghost" id="aReset">Revenir aux valeurs de référence</button></div>
       </div>
     </details>
   </section>
 
-  <section class="block" id="climat">
-    <div class="block-head">
-      <h2 id="cTitle">Climat de la zone</h2>
-      <p id="cSrc"></p>
-    </div>
-    <div class="climsum" id="climSum"></div>
-    <div class="scroll-x"><table class="clim" id="climTable"></table></div>
-    <p class="note">Barre bleue : moyenne des 11 dernières saisons. Colonne « Attendu » : pluie prévue selon la saison annoncée. Trait noir : normale 1991-2020. Trait clair : de l'année la plus sèche à la plus humide.</p>
-  </section>
-
-  <section class="block" id="hypotheses">
-    <div class="block-head">
-      <h2>Comment la marge est calculée</h2>
-      <p>Valeurs de départ pour chaque culture, en plein champ, sol moyen, pression moyenne des animaux. Ce sont des estimations d'ordre de grandeur, pas des références officielles : remplacez-les par vos chiffres dans « Ajuster à ma ferme ». Les lignes surlignées utilisent déjà vos valeurs.</p>
-    </div>
-    <div class="scroll-x"><table class="hyp" id="hypTable"></table></div>
-    <p class="note" id="hypNote"></p>
-  </section>
-
-  <section class="block" id="donnees">
-    <div class="block-head">
-      <h2>Données et méthode</h2>
-      <p id="dataStatus"></p>
-    </div>
-    <div class="data-grid">
-      <div class="prose">
-        <h3>Étapes du calcul</h3>
-        <ol>
-          <li><b>Climat et saison annoncée.</b> Chaque semaine de plantation est simulée avec la pluie et les températures réellement mesurées pendant chacune des onze dernières saisons dans votre zone (depuis septembre 2015). Quand la NOAA annonce un épisode El Niño ou La Niña, les saisons passées qui lui ressemblent comptent davantage pour les récoltes des mois concernés. Chaque saison est combinée à trois situations de marché (prix bas, normal, haut) : l'appli affiche la moyenne, l'année difficile (seulement 1 année sur 5 fait moins bien) et le nombre d'années rentables sur 10.</li>
-          <li><b>Durée de culture.</b> Durée de référence en bonnes conditions, allongée quand le ciel est couvert ou quand la température sort de la plage idéale.</li>
-          <li><b>Sol.</b> D'après la géologie du BRGM, chaque lieu a un sol de terre haute (socle ferrallitique ou sable blanc de savane) et un sol de terre basse (argile marine, pégasse ou alluvions). La part de la parcelle en terre basse mélange les deux : un sol mal drainé aggrave l'excès de pluie, un sable sèche plus vite et demande plus d'eau.</li>
-          <li><b>Rendement.</b> Rendement de référence, réduit semaine par semaine par l'excès de pluie, l'humidité (maladies), le manque d'eau sans irrigation et la chaleur, puis par les animaux et ravageurs et par la rotation : une solanacée replantée moins de deux ans après une autre au même endroit risque le flétrissement bactérien.</li>
-          <li><b>Prix.</b> Prix de référence multiplié par la saisonnalité : rareté en grande saison des pluies, abondance en saison sèche, hausse avant Pâques et Pentecôte pour les légumes du bouillon d'awara. Le prix réagit aussi à la production : quand la météo fait chuter les récoltes de tous, il monte, et il baisse quand tout le monde récolte bien (élasticité 0,4). S'y ajoute un aléa de marché de ±15 % (surproduction, arrivages d'importation). Les mercuriales hebdomadaires de la DAAF remplacent ces estimations : prix moyen de chaque légume en Guyane, puis écart de prix relevé entre Cayenne centre, les marchés producteurs de l'île de Cayenne, Kourou et Saint-Laurent. Dès qu'il y a assez de semaines, l'aléa est mesuré sur les relevés.</li>
-          <li><b>Marché et transport.</b> Distance par la route entre votre exploitation et chaque marché, allers-retours pendant la récolte, consommation de votre véhicule, prix du carburant prévu à la date de récolte (prix préfectoral du mois + tendance des cinq dernières années), usure du véhicule et frais de place. L'appli retient le marché qui vous laisse le plus d'argent.</li>
-          <li><b>Marge.</b> Récolte vendue × prix − transport − intrants (semences et plants au prix prévu à la plantation, selon leur hausse récente) − pompage de l'eau au gazole − abri − main-d'œuvre (heures de culture et de vente, au SMIC ou non comptées). Le prix de revient est le prix de vente minimum pour tout couvrir ; l'appli indique aussi ce que rapporte une heure de votre travail.</li>
-          <li><b>Votre carnet.</b> Chaque récolte que vous notez est comparée à la prévision : l'appli recale le rendement de cette culture pour votre ferme. Vos ventes s'ajoutent aux prix du marché.</li>
-          <li><b>Lune.</b> Les phases sont calculées automatiquement pour les dates réelles de chaque année. Entre deux semaines de marge proche, l'appli préfère celle où la lune est favorable, et elle indique le jour de plantation conseillé : feuilles et fruits en lune croissante, racines en lune décroissante, hors jours de nouvelle et de pleine lune.</li>
-        </ol>
-        <h3>Limites</h3>
-        <ul>
-          <li>Rendements, coûts et pertes animales sont des estimations : ajustez-les avec vos chiffres. Les prix viennent des mercuriales DAAF pour chaque légume relevé.</li>
-          <li>Vérifiez que vos débouchés peuvent absorber les volumes, surtout pour les légumes-feuilles, et réglez la part de la récolte vendue.</li>
-          <li>Si beaucoup d'agriculteurs plantent la même culture la même semaine, le prix à la récolte baissera. Étalez vos semis et variez les cultures.</li>
-          <li>Distances routières calculées sur les grands axes (RN1, RN2 et routes départementales) : comptez ±10 %. La piste jusqu'à la route est estimée à vol d'oiseau + 30 %.</li>
-          <li>L'effet de la lune sur le rendement n'a pas été mesuré scientifiquement : elle sert à choisir le jour, pas à calculer l'argent.</li>
-        </ul>
+  <div class="plus" id="plus">
+    <h2>En savoir plus</h2>
+    <details class="acc" id="accDetail">
+      <summary><span><b>Un légume ou un fruit en détail</b><span class="s">Quand le planter, ce qu’il rapporte, où le vendre, avec quoi l’associer</span></span></summary>
+    <section class="block" id="detail">
+      <div class="detail-head">
+        <div>
+          <div class="eyebrow" id="dCat"></div>
+          <h2 id="dTitle"></h2>
+        </div>
+        <div class="detail-pick">
+          <div class="field">
+            <label for="dCrop">Légume ou fruit</label>
+            <select id="dCrop"></select>
+          </div>
+        </div>
       </div>
-      <div class="prose">
-        <h3>Mise à jour automatique</h3>
-        <p>L'appli se recalcule seule à partir de ses archives. Chaque mercredi et samedi matin, une tâche planifiée :</p>
-        <ul>
-          <li>ajoute aux archives les nouvelles mercuriales de la DAAF Guyane et récupère les semaines passées qui manquent ;</li>
-          <li>ajoute chaque mois terminé de pluie et de température des cinq stations ; le calcul garde toujours les 132 derniers mois (11 saisons) ;</li>
-          <li>ajoute le prix maximum du carburant fixé chaque mois par la préfecture ;</li>
-          <li>recalcule les prix de chaque légume sur chaque marché et leur saisonnalité, en donnant plus de poids aux relevés récents.</li>
-        </ul>
-        <ul class="small" id="archive"></ul>
-        <h3>Carburant</h3>
-        <div id="fuelBox"></div>
-        <h3>Sources</h3>
-        <ul class="small">
-          <li>Climat récent : les 132 derniers mois de relevés des stations Météo-France de Cayenne-Rochambeau, Kourou-CSG, Saint-Laurent-du-Maroni, Saint-Georges-de-l'Oyapock et Maripasoula, via Infoclimat. Macouria et Cacao : moyenne des deux stations voisines. Jours de pluie et humidité estimés d'après la pluie.</li>
-          <li>Comparaison : normales Météo-France 1991-2020.</li>
-          <li>El Niño / La Niña : NOAA Climate Prediction Center et IRI (prévision mensuelle) ; effets en Guyane : Météo-France Guyane.</li>
-          <li>Sols : grands domaines géologiques du BRGM (socle, plaine côtière ancienne Coswine, plaine côtière récente Demerara, alluvions).</li>
-          <li>Semences et plants : indice IPAMPA (Agreste). Main-d'œuvre : SMIC horaire brut au 1er juin 2026 (12,31 €).</li>
-          <li>Prix : mercuriales hebdomadaires de la DAAF Guyane (prix moyen par légume, écart entre marchés) ; estimation de départ pour un légume sans relevé.</li>
-        </ul>
+      <div id="dVerger" hidden></div>
+      <div id="dAnn">
+      <div class="plan" id="plan"></div>
+      <div>
+        <div class="chart-title">Calendrier de plantation <span>touchez une semaine pour voir ce qu’elle donne</span></div>
+        <div class="scroll-x"><div class="ycal" id="ycal" role="group" aria-label="Semaines de plantation"></div></div>
+        <div class="chart-legend"><span><i class="yl bon"></i>bon moment</span><span><i class="yl pos"></i>possible</span><span><i class="yl evit"></i>à éviter</span><span><i class="lbest"></i>meilleure semaine</span><span><i class="yl rec"></i>récolte de la semaine choisie</span></div>
       </div>
-    </div>
-  </section>
+      <div class="choice">
+        <div class="choice-main">
+          <div class="k" id="chK"></div>
+          <div class="choice-row"><span class="verdict" id="chV"></span><span class="rc-big" id="chVal"></span><span class="rc-unit" id="chUnit"></span></div>
+          <div class="choice-txt" id="chTxt"></div>
+          <div class="sowday" id="dSow"></div>
+        </div>
+        <div class="choice-btns"><button type="button" class="btn ghost" id="goBest">Voir la meilleure semaine</button><button type="button" class="btn" id="jePlante">Je plante cette semaine-là</button></div>
+      </div>
+      <div>
+        <div class="chart-title">Voisins et rotation <span>pour éviter les insectes et les maladies, et profiter de ce que la culture d’avant laisse dans la terre</span></div>
+        <div id="dVois"></div>
+      </div>
+      <details class="more" id="moreBox">
+        <summary id="moreSum">Tous les chiffres de cette semaine</summary>
+        <div class="inner">
+        <div class="field more-week">
+          <label for="dWeek">Semaine de plantation : <span id="dWeekTxt" class="num"></span></label>
+          <input type="range" id="dWeek" min="0" max="51" step="1">
+        </div>
+      <div class="kpis" id="kpis"></div>
+      <div>
+        <div class="chart-title">Ce que vous gagnez selon la semaine où vous plantez <span id="chartUnit"></span></div>
+        <div class="scroll-x">
+          <div class="bars" id="bars"></div>
+          <div class="xaxis" id="xaxis"></div>
+          <div class="rainstrip" id="rain"></div>
+          <div class="rainstrip sunstrip" id="sun"></div>
+        </div>
+        <div class="chart-legend"><span><i class="lb"></i>gain, année normale</span><span><i class="ln"></i>perte, année normale</span><span><i class="lp"></i>année difficile (4 années sur 5 font mieux)</span><span><i class="lbest"></i>meilleure semaine</span><span><i class="lr"></i>pluie moyenne de la semaine, 11 dernières saisons</span><span><i class="ls"></i>soleil moyen par jour (Cayenne-Rochambeau)</span></div>
+      </div>
+      <div class="two">
+        <div>
+          <div class="chart-title">Où vendre <span id="mktSub"></span></div>
+          <div class="scroll-x"><table id="mkt"></table></div>
+          <p class="small muted" id="mktDaaf" style="margin:8px 0 0"></p>
+          <p class="note" id="mktNote"></p>
+        </div>
+        <div>
+          <div class="chart-title">Pourquoi ce chiffre <span>en moyenne sur les années simulées</span></div>
+          <ul class="factors" id="factors"></ul>
+        </div>
+      </div>
+      <div>
+        <div class="chart-title">Lune autour de la plantation <span id="moonSub"></span></div>
+        <div class="scroll-x"><div class="moonrow" id="moonrow"></div></div>
+      </div>
+        </div>
+      </details>
+      <details id="adjustBox">
+        <summary>Ajuster à ma ferme</summary>
+        <div class="inner">
+          <p class="note">Remplacez les valeurs de référence par vos propres chiffres. Ils restent enregistrés dans ce navigateur.</p>
+          <div class="adjust">
+            <div class="field"><label for="aRdt">Rendement (kg/m²)</label><input type="number" id="aRdt" step="0.1" min="0"></div>
+            <div class="field"><label for="aPrix">Prix moyen à Cayenne (€/kg)</label><input type="number" id="aPrix" step="0.1" min="0"></div>
+            <div class="field"><label for="aCout">Achats : semences, engrais, traitements (€/m²)</label><input type="number" id="aCout" step="0.1" min="0"></div>
+            <div class="field"><label for="aH">Heures de travail pour 100 m²</label><input type="number" id="aH" step="1" min="0"></div>
+            <div class="field"><label for="aCycle">Plantation à 1re récolte (jours)</label><input type="number" id="aCycle" step="1" min="10"></div>
+            <div class="field"><label for="aAnim">Pertes animaux et ravageurs (%)</label><input type="number" id="aAnim" step="1" min="0" max="90"></div>
+          </div>
+          <div class="row-btns"><button type="button" class="btn ghost" id="aReset">Revenir aux valeurs de référence</button></div>
+        </div>
+      </details>
+      </div>
+    </section>
+    </details>
+    <details class="acc" id="accVerger">
+      <summary><span><b>Fruits et arbres fruitiers</b><span class="s">Bananes, agrumes, ananas, papaye, mangue et les autres. Quand planter, quand ça rapporte, où vendre</span></span></summary>
+    <section class="block" id="verger">
+      <div class="block-head">
+        <h2>Fruits et arbres fruitiers</h2>
+        <p id="vgSub"></p>
+      </div>
+      <div class="scroll-x"><table class="pa-top" id="vgTable"></table></div>
+      <p class="small muted" id="vgNote" style="margin:0"></p>
+      <details class="more"><summary>Repères utilisés pour chaque fruit</summary><div class="inner"><div class="scroll-x"><table class="hyp" id="vgHyp"></table></div></div></details>
+    </section>
+    </details>
+    <details class="acc" id="accCarnet">
+      <summary><span><b>Mon carnet</b><span class="s">Vos parcelles, plantations, récoltes et ventes</span></span></summary>
+    <section class="block" id="carnet">
+      <div class="block-head">
+        <h2>Mon carnet</h2>
+        <p>Notez vos parcelles, ce que vous plantez, récoltez et vendez. L'appli s'en sert pour la rotation, vous rappelle la date de récolte et s'ajuste à votre ferme.</p>
+      </div>
+      <div class="carnet-grid">
+        <div class="carnet-col">
+          <h3>Mes parcelles</h3>
+          <ul class="plist" id="parcList"></ul>
+          <form id="parcForm" class="miniform">
+            <div class="locrow"><input id="pNom" placeholder="Nom, ex. Parcelle du bas" aria-label="Nom de la parcelle" required><input id="pSurf" type="number" min="10" step="10" placeholder="Surface en m²" aria-label="Surface en m²" required></div>
+            <label class="small" for="pBasse">Part en terre basse : <span id="pBasseV" class="num">30 %</span></label>
+            <input id="pBasse" type="range" min="0" max="100" step="10" value="30">
+            <button class="btn ghost" type="submit">Ajouter la parcelle</button>
+          </form>
+        </div>
+        <div class="carnet-col">
+          <h3>Mes plantations</h3>
+          <form id="plForm" class="miniform">
+            <div class="locrow"><select id="plCult" aria-label="Culture"></select><select id="plParc" aria-label="Parcelle"></select></div>
+            <div class="locrow"><input id="plDate" type="date" aria-label="Date de plantation"><input id="plSurf" type="number" min="1" placeholder="Surface en m²" aria-label="Surface plantée en m²"><button class="btn" type="submit">J'ai planté</button></div>
+            <div class="msg" id="plMsg" role="status"></div>
+          </form>
+          <ul class="plist" id="plList"></ul>
+          <h3>Ce que l'appli a appris de votre ferme</h3>
+          <ul class="small" id="carnetRes"></ul>
+        </div>
+      </div>
+      <p class="note">Vos notes restent sur cet appareil.</p>
+    </section>
+    </details>
+    <details class="acc" id="accAnnee">
+      <summary><span><b>Calendrier de l’année</b><span class="s">Tous les légumes, semaine par semaine</span></span></summary>
+    <section class="block" id="annee">
+      <div class="block-head">
+        <h2>Calendrier de l'année</h2>
+        <p>Une ligne par légume, une case par semaine de plantation. Vert : ça rapporte, d’autant plus que c’est foncé. Ocre : ça fait perdre de l'argent. Cercle jaune : la meilleure semaine. Touchez une case pour voir le détail.</p>
+      </div>
+      <div class="legend" id="heatLegend"></div>
+      <div class="scroll-x"><div class="heat" id="heat" role="group" aria-label="Marge attendue par culture et semaine de plantation"></div></div>
+    </section>
+    </details>
+    <details class="acc" id="accClimat">
+      <summary><span><b>Climat de ma zone</b><span class="s">Pluie, température et soleil des 11 dernières saisons</span></span></summary>
+    <section class="block" id="climat">
+      <div class="block-head">
+        <h2 id="cTitle">Climat de la zone</h2>
+        <p id="cSrc"></p>
+      </div>
+      <div class="climsum" id="climSum"></div>
+      <div class="scroll-x"><table class="clim" id="climTable"></table></div>
+      <p class="note">Barre bleue : moyenne des 11 dernières saisons. Colonne « Attendu » : pluie prévue selon la saison annoncée. Trait noir : normale 1991-2020. Trait clair : de l'année la plus sèche à la plus humide.</p>
+    </section>
+    </details>
+    <details class="acc" id="accHyp">
+      <summary><span><b>Chiffres de chaque légume</b><span class="s">Durée, rendement, prix, travail et pertes de référence</span></span></summary>
+    <section class="block" id="hypotheses">
+      <div class="block-head">
+        <h2>Comment la marge est calculée</h2>
+        <p>Valeurs de départ pour chaque culture, en plein champ, sol moyen, pression moyenne des animaux. Ce sont des estimations d'ordre de grandeur, pas des références officielles : remplacez-les par vos chiffres dans « Ajuster à ma ferme ». Les lignes surlignées utilisent déjà vos valeurs.</p>
+      </div>
+      <div class="scroll-x"><table class="hyp" id="hypTable"></table></div>
+      <p class="note" id="hypNote"></p>
+    </section>
+    </details>
+    <details class="acc" id="accData">
+      <summary><span><b>Méthode, sources et mises à jour</b><span class="s">Comment l’appli calcule et quand elle se met à jour</span></span></summary>
+    <section class="block" id="donnees">
+      <div class="block-head">
+        <h2>Données et méthode</h2>
+        <p id="dataStatus"></p>
+      </div>
+      <div class="data-grid">
+        <div class="prose">
+          <h3>Étapes du calcul</h3>
+          <ol>
+            <li><b>Climat et saison annoncée.</b> Chaque semaine de plantation est simulée avec la pluie, les températures et l'ensoleillement réellement mesurés pendant chacune des onze dernières saisons dans votre zone (depuis septembre 2015). Quand la NOAA annonce un épisode El Niño ou La Niña, les saisons passées qui lui ressemblent comptent davantage pour les récoltes des mois concernés. Chaque saison est combinée à trois situations de marché (prix bas, normal, haut) : l'appli affiche la moyenne, l'année difficile (seulement 1 année sur 5 fait moins bien) et le nombre d'années rentables sur 10.</li>
+            <li><b>Durée de culture.</b> Durée de référence en bonnes conditions, allongée quand le ciel est couvert ou quand la température sort de la plage idéale.</li>
+            <li><b>Sol.</b> D'après la géologie du BRGM, chaque lieu a un sol de terre haute (socle ferrallitique ou sable blanc de savane) et un sol de terre basse (argile marine, pégasse ou alluvions). La part de la parcelle en terre basse mélange les deux : un sol mal drainé aggrave l'excès de pluie, un sable sèche plus vite et demande plus d'eau.</li>
+            <li><b>Rendement.</b> Rendement de référence, réduit semaine par semaine par l'excès de pluie, l'humidité (maladies), le manque d'eau sans irrigation, la chaleur et le manque de soleil (les légumes-fruits et les courges en demandent beaucoup, les légumes-feuilles moins, la dachine et le gingembre supportent l'ombre, et sous abri le plastique retient une partie de la lumière), puis par les animaux et ravageurs et par la rotation : une solanacée replantée moins de deux ans après une autre au même endroit risque le flétrissement bactérien.</li>
+            <li><b>Prix.</b> Prix de référence multiplié par la saisonnalité : rareté en grande saison des pluies, abondance en saison sèche, hausse avant Pâques et Pentecôte pour les légumes du bouillon d'awara. Le prix réagit aussi à la production : quand la météo fait chuter les récoltes de tous, il monte, et il baisse quand tout le monde récolte bien (élasticité 0,4). S'y ajoute un aléa de marché de ±15 % (surproduction, arrivages d'importation). Les mercuriales hebdomadaires de la DAAF remplacent ces estimations : prix moyen de chaque légume en Guyane, puis écart de prix relevé entre Cayenne centre, les marchés producteurs de l'île de Cayenne, Kourou et Saint-Laurent. Dès qu'il y a assez de semaines, l'aléa est mesuré sur les relevés.</li>
+            <li><b>Marché et transport.</b> Distance par la route entre votre exploitation et chaque marché, allers-retours pendant la récolte, consommation de votre véhicule, prix du carburant prévu à la date de récolte (prix préfectoral du mois + tendance des cinq dernières années), usure du véhicule et frais de place. L'appli retient le marché qui vous laisse le plus d'argent.</li>
+            <li><b>Marché saturé.</b> Quand beaucoup de producteurs récoltent le même légume, son prix baisse. L'appli le signale si la récolte tombe à une période où le prix est d'habitude au moins 8 % sous sa moyenne de l'année, ou si le dernier relevé DAAF est au moins 12 % sous celui des semaines précédentes. Elle propose alors une autre semaine de plantation ou un autre légume qui se vendra mieux à ce moment-là.</li>
+            <li><b>Marge.</b> Récolte vendue × prix − transport − intrants (semences et plants au prix prévu à la plantation, selon leur hausse récente) − pompage de l'eau au gazole − abri − main-d'œuvre (heures de culture et de vente, au SMIC ou non comptées). Le prix minimum de vente couvre tous ces frais. L'appli indique aussi ce que rapporte une heure de votre travail.</li>
+            <li><b>Variation et associations.</b> Chaque légume appartient à des groupes d'ennemis communs. Ceux du sol (flétrissement bactérien, nématodes, charançon, cochenilles) restent là où la culture a poussé : replanter au même endroit un légume du même groupe avant le délai (2 ans pour le flétrissement bactérien, 6 mois à 1 an pour les autres) fait perdre de la récolte. Les insectes qui volent (mouches des cucurbitacées, chrysomèles, chenilles du chou, mouches blanches, thrips) passent d'une planche à la voisine : l'appli signale quand une culture de votre carnet encore en place attire les mêmes, et le plan de l'année éloigne ces légumes les uns des autres. À l'inverse, un haricot laisse de l'azote dans le sol (+10 % pour une culture gourmande derrière, +5 % pour les autres) et les cultures à racines profondes (manioc, patate douce, igname, tomate) remontent des éléments nutritifs dont profitent les cultures à racines courtes qui suivent (+3 %). Deux cultures gourmandes de familles différentes à la suite perdent 5 %.</li>
+            <li><b>Fruits et cultures pérennes.</b> On plante une fois et on récolte plusieurs années : l'appli compte la mise en place, les années d'attente sans récolte (entretien), une première récolte à moitié, puis la pleine production. Elle conseille de planter au début des pluies de votre zone, réduit la récolte selon les mois trop secs (sans arrosage) ou trop pluvieux des onze dernières saisons, et prend les prix des mercuriales DAAF pour chaque fruit relevé.</li>
+            <li><b>Votre carnet.</b> Chaque récolte que vous notez est comparée à la prévision : l'appli recale le rendement de cette culture pour votre ferme. Vos ventes s'ajoutent aux prix du marché.</li>
+            <li><b>Lune.</b> Les phases sont calculées automatiquement pour les dates réelles de chaque année. Entre deux semaines de marge proche, l'appli préfère celle où la lune est favorable, et elle indique le jour de plantation conseillé : feuilles et fruits en lune croissante, racines en lune décroissante, hors jours de nouvelle et de pleine lune.</li>
+          </ol>
+          <h3>Limites</h3>
+          <ul>
+            <li>Rendements, coûts et pertes animales sont des estimations : ajustez-les avec vos chiffres. Les prix viennent des mercuriales DAAF pour chaque légume relevé.</li>
+            <li>Vérifiez que vos débouchés peuvent absorber les volumes, surtout pour les légumes-feuilles, et réglez la part de la récolte vendue.</li>
+            <li>Si beaucoup d'agriculteurs plantent la même culture la même semaine, le prix à la récolte baissera. Étalez vos semis et variez les cultures.</li>
+            <li>Distances routières calculées sur les grands axes (RN1, RN2 et routes départementales) : comptez ±10 %. La piste jusqu'à la route est estimée à vol d'oiseau + 30 %.</li>
+            <li>Les repères des fruits (années avant la 1re récolte, rendement, entretien) et des associations de cultures sont des ordres de grandeur tirés de la pratique courante : comparez avec vos propres résultats.</li>
+            <li>Pas suivis : les œufs et le couac (pas des cultures), le radis (prix DAAF illisibles et unité incertaine, prix estimé) et les petits avocats (relevés trop rares). Comou et ramboutan : prix estimé tant que la DAAF n'en relève pas.</li>
+            <li>L'effet de la lune sur le rendement n'a pas été mesuré scientifiquement : elle sert à choisir le jour, pas à calculer l'argent.</li>
+          </ul>
+        </div>
+        <div class="prose">
+          <h3>Mise à jour automatique</h3>
+          <p>L'appli se recalcule seule à partir de ses archives. Une tâche planifiée les complète aux dates où les données paraissent :</p>
+          <ul>
+            <li>chaque mardi : les nouvelles mercuriales de la DAAF Guyane (publiées le lundi pour le relevé du samedi) et les semaines passées qui manquent ;</li>
+            <li>le 2 du mois : le prix maximum du carburant fixé par la préfecture pour le mois, et la pluie, la température et le soleil du mois écoulé dans les cinq stations (le calcul garde les 132 derniers mois, soit 11 saisons) ;</li>
+            <li>le 20 du mois : la prévision El Niño / La Niña de la NOAA (parue le 2e jeudi) et de l'IRI (vers le 19) ;</li>
+            <li>l'appli recalcule ensuite les prix de chaque légume sur chaque marché et leur saisonnalité, en donnant plus de poids aux relevés récents.</li>
+          </ul>
+          <ul class="small" id="archive"></ul>
+          <h3>Carburant</h3>
+          <div id="fuelBox"></div>
+          <h3>Sources</h3>
+          <ul class="small">
+            <li>Climat récent : les 132 derniers mois de relevés des stations Météo-France de Cayenne-Rochambeau, Kourou-CSG, Saint-Laurent-du-Maroni, Saint-Georges-de-l'Oyapock et Maripasoula, via Infoclimat. Macouria et Cacao : moyenne des deux stations voisines. Jours de pluie et humidité estimés d'après la pluie. Ensoleillement : heures de soleil mesurées chaque mois à Cayenne-Rochambeau depuis 2015, normales 1991-2020.</li>
+            <li>Comparaison : normales Météo-France 1991-2020.</li>
+            <li>El Niño et La Niña : NOAA Climate Prediction Center et IRI (prévision mensuelle). Effets en Guyane : Météo-France Guyane.</li>
+            <li>Sols : grands domaines géologiques du BRGM (socle, plaine côtière ancienne Coswine, plaine côtière récente Demerara, alluvions).</li>
+            <li>Semences et plants : indice IPAMPA (Agreste). Main-d'œuvre : SMIC horaire brut au 1er juin 2026 (12,31 €).</li>
+            <li>Prix : mercuriales hebdomadaires de la DAAF Guyane (prix moyen de chaque légume et fruit relevé, écart entre marchés par famille de produits). Estimation de départ pour un produit sans relevé.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    </details>
+  </div>
 
-  <footer>Outil d'aide à la décision : les chiffres sont des ordres de grandeur pour comparer des dates et des marchés, pas une garantie de revenu. · <a href="confidentialite.html">Confidentialité</a></footer>
+  <footer>Les chiffres donnent un ordre d'idée pour comparer les dates et les marchés. Ils ne garantissent pas un revenu.<br><a href="confidentialite.html">Confidentialité</a> et <a href="confidentialite.html#suppression">suppression du compte</a></footer>
 </div>
 <div id="tip" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="js/config.js" defer></script>
 <script src="js/app.js" defer></script>
 <script src="js/cloud.js" defer></script>
+<script src="js/installer.js" defer></script>
 <script>
   if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 </script>

@@ -68,3 +68,23 @@ language sql security definer set search_path = public as $$
 $$;
 revoke all on function public.resultats_anonymes() from public;
 grant execute on function public.resultats_anonymes() to anon, authenticated;
+
+-- 5. Suppression du compte par l'agriculteur lui-même (exigée par Google Play et l'App Store)
+--    Efface le compte ; ses réglages, parcelles et plantations partent avec (on delete cascade).
+--    Si votre base existe déjà, collez seulement cette partie dans SQL Editor puis « Run ».
+create or replace function public.supprimer_mon_compte()
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if auth.uid() is null then
+    raise exception 'Non connecté';
+  end if;
+  delete from auth.users where id = auth.uid();
+end;
+$$;
+revoke all on function public.supprimer_mon_compte() from public, anon;
+grant execute on function public.supprimer_mon_compte() to authenticated;
+

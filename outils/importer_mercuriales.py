@@ -27,17 +27,27 @@ MOIS = {'janvier':1,'fevrier':2,'mars':3,'avril':4,'mai':5,'juin':6,'juillet':7,
 # Produit de l'appli -> libellés DAAF, par ordre de préférence
 CORRESPONDANCE = {
     'laitue': ['Salades - laitues'],
-    'chou_chinois': ['Choux chinois', 'Packchoi'],
+    'chou_chinois': ['Choux chinois'],
+    'packchoi': ['Packchoi'],
     'chou': ['Choux pommes'],
     'bredes': ['Epinards'],
     'cive': ['Ciboule (Kg)', 'Ciboule'],
     'persil': ['Persil'],
     'tomate': ['Tomates'],
     'concombre': ['Concombres salades'],
+    'concombre_long': ['Concombres longes', 'Concombres longs'],
+    'concombre_piquant': ['Concombres piquants'],
+    'concombre_torchon': ['Concombres torchons'],
+    'sorossi': ['Sorossis'],
+    'oseille': ['Oseille'],
     'poivron': ['Poivrons'],
     'aubergine': ['Aubergines'],
     'gombo': ['Calous'],
     'piment': ['Piments forts'],
+    'piment_veg': ['Piments végétariens'],
+    'courgette': ['Courgettes'],
+    'christophine': ['Christophines'],
+    'haricot_vert': ['Haricots verts'],
     'giraumon': ['Citrouille (Giraumon)'],
     'pasteque': ['Pastèques'],
     'melon': ['Melons'],
@@ -46,9 +56,20 @@ CORRESPONDANCE = {
     'patate': ['Patates douces'],
     'dachine': ['Dachines'],
     'igname': ['Ignames blancs'],
+    'igname_jaune': ['Ignames jaunes'],
+    'igname_violet': ['Ignames violets'],
+    'tayove': ['Tayoves'],
+    'navet': ['Navet', 'Navets'],
     'manioc': ['Cramanioc'],
     'gingembre': ['Gingembre'],
+    # fruits et cultures pérennes
+    'banane_cuire': ['Bananes à cuire'], 'bacove_beurre': ['Bacoves beurres'], 'bacove_pomme': ['Bacoves pommes'], 'bacove_vert': ['Bacoves verts'],
+    'ananas': ['Ananas'], 'papaye': ['Papayes'], 'maracudja': ['Maracudjas'], 'pitaya': ['Pitaya'], 'mangue': ['Mangues'], 'avocat': ['Avocats (gros)'],
+    'orange': ['Oranges'], 'mandarine': ['Mandarines'], 'citron': ['Citrons verts'], 'chadeque': ['Chadèques'], 'pamplemousse': ['Pamplemousses'],
+    'corossol': ['Corossoles'], 'goyave': ['Goyave', 'Goyaves'], 'prune_cythere': ['Prunes de cythère'], 'ramboutan': ['Ramboutans'],
+    'parepou': ['Parepous'], 'comou': ['Comou'], 'coco': ['Cocos secs (pièce)'],
 }
+# Non suivis : oeufs et couac (pas des cultures), radis (unité incertaine), avocats petits (relevés trop rares).
 FAMILLES = {'legumes tropicaux':'legumes_tropicaux', 'tubercules':'tubercules', 'condiments':'condiments', 'fruits tropicaux':'fruits_tropicaux',
             'agrumes':'agrumes', 'bananes':'bananes', 'legumes':'legumes', 'fruits':'fruits', 'total legumes fruits':'total'}
 COLONNES = ['guyane', 'cayenne', 'ile_cayenne', 'kourou', 'stlaurent']  # ordre des colonnes du PDF « familles »
@@ -87,9 +108,9 @@ def lire_produits(pdf):
                     if d and v:
                         rec = {'date': d, 'produit': pid, 'prix': v, 'daaf': r[0].strip()}
                         if i == 0 and len(r) >= 7:
-                            for k, j in (('min', 4), ('max', 5), ('obs', 6)):
-                                x = prix(r[j]);
-                                if x: rec[k] = x
+                            mn, mx, ob = prix(r[4]), prix(r[5]), prix(r[6])
+                            if mn and mx and ob and mn <= v <= mx and mn <= ob <= mx:  # sinon colonnes mal lues : on ne garde que le prix moyen
+                                rec.update({'min': mn, 'max': mx, 'obs': ob})
                         old = res.get((d, pid))
                         if not old or rang < old[0] or (rang == old[0] and len(rec) > len(old[1])): res[(d, pid)] = (rang, rec)
     return [v[1] for v in res.values()]
@@ -135,9 +156,9 @@ def main(chemins):
         'source': 'DAAF Guyane (DGTM-DEAAF, Agreste) – relevé hebdomadaire des prix des marchés de Guyane',
         'maj': date.today().isoformat(),
         'unite': 'EUR/kg',
-        'notes': "releves : prix moyen en Guyane par produit (min, max, obs = prix le plus observé, semaine du relevé). familles : prix moyen par famille et par marché, sert à passer du prix Guyane au prix de chaque marché. Prix arrondis aux dix centimes supérieurs par la DAAF.",
+        'notes': base.get('notes') or "releves : prix moyen en Guyane par produit (min, max, obs = prix le plus observé, semaine du relevé). familles : prix moyen par famille et par marché, sert à passer du prix Guyane au prix de chaque marché. Prix arrondis aux dix centimes supérieurs par la DAAF.",
         'marches': {'cayenne': 'Cayenne Centre', 'ile_cayenne': 'Île de Cayenne Producteurs (Rémire-Montjoly, Matoury)', 'kourou': 'Kourou', 'stlaurent': 'Saint-Laurent du Maroni'},
-        'correspondance': {k: v[0] for k, v in CORRESPONDANCE.items()},
+        'correspondance': {**base.get('correspondance', {}), **{k: v[0] for k, v in CORRESPONDANCE.items()}},
         'releves': sorted(rel.values(), key=lambda r: (r['date'], r['produit'])),
         'familles': sorted(fam.values(), key=lambda r: (r['date'], r['famille'])),
     }

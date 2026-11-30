@@ -1,4 +1,4 @@
-{"version":1,"source":"Prix maximums de vente au détail en Guyane, fixés chaque mois par arrêté préfectoral (relevés via France-Guyane, Péyi Guyane et Kiprix). Les stations vendent en pratique à ce prix.","maj":"2026-09-28","unite":"EUR/L",
+{"version":1,"source":"Prix maximums de vente au détail en Guyane, fixés chaque mois par arrêté préfectoral (relevés via France-Guyane, Péyi Guyane, Kiprix, Karibinfo et ETV). Les stations vendent en pratique à ce prix.","maj":"2026-11-25","unite":"EUR/L",
 "mois":{
 "2021-01":{"essence":1.50,"gazole":1.33},
 "2022-06":{"essence":2.06,"gazole":1.91},
@@ -22,5 +22,7 @@
 "2026-06":{"essence":2.12,"gazole":2.19},
 "2026-07":{"essence":2.12,"gazole":2.19},
 "2026-08":{"essence":2.03,"gazole":2.02},
-"2026-09":{"essence":2.02,"gazole":2.18}
+"2026-09":{"essence":2.02,"gazole":2.18},
+"2026-10":{"essence":2.21,"gazole":2.37},
+"2026-11":{"essence":2.26,"gazole":2.33}
 }}

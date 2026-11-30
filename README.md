@@ -1,12 +1,20 @@
 # SmartGarden
 
-Web app gratuite d'aide à la décision pour les maraîchers de Guyane : quoi planter, quand,
-et où vendre la récolte. Elle tient compte du climat réel des onze dernières saisons,
-de la saison El Niño / La Niña annoncée, du sol, de la rotation, du travail, du prix du
-carburant fixé par la préfecture et des distances routières jusqu'aux marchés.
+Web app gratuite d'aide à la décision pour les maraîchers et producteurs de fruits de Guyane :
+quoi planter, quand, avec quoi l'associer, et où vendre chaque légume ou fruit. Elle tient compte
+du climat réel des onze dernières saisons, de la saison El Niño / La Niña annoncée, du sol, de la
+rotation et des ennemis communs aux cultures, du travail, du prix du carburant fixé par la préfecture,
+des distances routières jusqu'aux marchés et des prix DAAF. L'appli compte 37 légumes et 22 fruits ;
+des mercuriales DAAF, seuls les œufs, le couac, le radis et les petits avocats n'ont pas de prix suivi.
 
 Elle s'installe sur le téléphone comme une application et fonctionne hors connexion au champ.
 Les comptes (gratuits) sauvegardent les réglages et le carnet de chaque agriculteur.
+
+## Publier sur le Play Store
+
+L'appli s'installe déjà depuis le navigateur (bouton « Installer l'appli »). Pour la proposer aussi sur le
+Google Play Store, suivez `stores/GUIDE-PLAY-STORE.md` : les textes de la fiche, la bannière et les captures
+d'écran sont prêts dans `stores/` et `img/captures/`.
 
 ## Choix techniques
 
@@ -24,14 +32,17 @@ Sans Supabase configuré, l'appli marche quand même : les données restent sur 
 ```
 index.html               — la page (structure uniquement)
 css/styles.css           — tous les styles
-js/app.js                — calculs et affichage (modèle climat, marchés, carnet…)
+js/app.js                — calculs et affichage (modèle climat, marchés, fruits, rotation, carnet…)
+                           généré depuis la page maître de l'artifact ; css/styles.css et index.html aussi
 js/cloud.js              — comptes et sauvegarde en ligne (Supabase)
 js/config.js             — les 2 clés Supabase à renseigner
 data/*.json              — archives de départ : climat, carburant, El Niño, mercuriales
 outils/importer_mercuriales.py — ajoute les PDF de mercuriales DAAF à data/mercuriales.json
 sw.js                    — fonctionnement hors connexion
 manifest.webmanifest     — installation sur téléphone
-img/                     — icônes
+js/installer.js          — bouton « Installer l'appli »
+img/                     — icônes et captures d'écran
+stores/                  — fiche, bannière et guide pour le Play Store
 confidentialite.html     — politique de confidentialité (à compléter : contact)
 supabase/schema.sql      — tables et règles de sécurité
 supabase/archives_initiales.sql — chargement des archives dans la base

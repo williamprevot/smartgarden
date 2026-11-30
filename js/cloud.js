@@ -10,8 +10,8 @@
   if (!configure || !window.supabase || !window.CMG) return; // mode local : pas de comptes
 
   const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
-  const REGLAGES = ['lieu','conso','fuel','trips','place','usure','conduite','surface','vendu','basse','mo','taux','pression','metric','scenario','cats','crop','parcelle','overrides','onboarded'];
-  let user = null, applying = false, timer = null;
+  const REGLAGES = ['lieu','conso','fuel','trips','place','usure','conduite','surface','vendu','basse','mo','taux','pression','metric','scenario','cats','crop','vcrop','planches','planMode','parcelle','overrides','onboarded'];
+  let user = null, applying = false, timer = null, supprime = false;
 
   /* ----- Archives partagées ----- */
   sb.from('archives').select('cle, contenu').then(({data, error}) => {
@@ -60,6 +60,21 @@
   });
   $('#cLogout').addEventListener('click', async () => { await sb.auth.signOut(); box.hidden = true; });
 
+  /* Suppression du compte : en deux temps, sans boîte de dialogue du navigateur */
+  const supprBtn = $('#cSupprBtn'), supprMsg = (t, err) => { const m = $('#cMsg3'); m.textContent = t; m.className = 'msg' + (err ? ' err' : ''); };
+  const supprReset = () => { supprBtn.disabled = false; supprBtn.dataset.ok = ''; supprBtn.textContent = 'Supprimer définitivement'; };
+  supprBtn.addEventListener('click', async () => {
+    if (supprBtn.dataset.ok !== '1') { supprBtn.dataset.ok = '1'; supprBtn.textContent = 'Confirmer : tout effacer'; return supprMsg('Action définitive. Touchez à nouveau pour confirmer.', true); }
+    supprBtn.disabled = true; supprMsg('Suppression en cours…');
+    supprime = true; clearTimeout(timer);
+    const {error} = await sb.rpc('supprimer_mon_compte');
+    if (error) { supprime = false; supprReset(); return supprMsg('Suppression impossible : ' + error.message + '. Écrivez-nous (adresse sur la page Confidentialité).', true); }
+    await sb.auth.signOut();
+    supprReset(); supprMsg(''); $('#cSuppr').open = false;
+    box.hidden = false; msg('Votre compte et ses données ont été supprimés.');
+    supprime = false;
+  });
+
   /* ----- Synchronisation ----- */
   const mergeById = (local, distant) => { const m = new Map((local||[]).map(x => [x.id, x])); (distant||[]).forEach(r => m.set(r.id, r.data)); return [...m.values()]; };
   async function tirer(){
@@ -78,7 +93,7 @@
   }
   function pousser(){ clearTimeout(timer); timer = setTimeout(envoyer, 1500); }
   async function envoyer(){
-    if (!user) return;
+    if (!user || supprime) return;
     const st = window.CMG.etat(), reglages = {};
     REGLAGES.forEach(k => { if (st[k] !== undefined) reglages[k] = st[k]; });
     const now = new Date().toISOString(), uid = user.id;
