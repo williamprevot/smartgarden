@@ -148,35 +148,92 @@ const densTxt = (c, m2) => { const d = DENS[c.id]; if (!d) return ''; const n = 
 const FAM = {asteracees:'astéracées', brassicacees:'choux (brassicacées)', amaranthacees:'amarantes', alliacees:'alliacées', apiacees:'apiacées', solanacees:'solanacées', cucurbitacees:'cucurbitacées',
   malvacees:'malvacées', fabacees:'légumineuses', poacees:'graminées', convolvulacees:'convolvulacées', aracees:'aracées', dioscoreacees:'ignames', euphorbiacees:'euphorbiacées', zingiberacees:'zingibéracées',
   musacees:'bananiers', bromeliacees:'ananas', caricacees:'papayer', passifloracees:'passiflores', cactacees:'cactus', anacardiacees:'anacardiacées (manguier, prunier)', lauracees:'avocatier', rutacees:'agrumes', annonacees:'annones', myrtacees:'myrtacées (goyavier)', sapindacees:'sapindacées (ramboutan)', arecacees:'palmiers'};
-/* Fruits et cultures pérennes (on plante une fois, on récolte plusieurs années) : repères agronomiques courants.
-   ans = années jusqu'à la 1re récolte ; vie = années de production ; rdtAn = kg (ou pièces) par m² et par an en pleine production ; recS = semaines de récolte par an ;
+/* Fruits et cultures pérennes (on plante une fois, on récolte plusieurs années).
+   ans = années jusqu'à la 1re récolte ; vie = années de production ; rdtAn = kg (ou pièces) par m² et par an en pleine production
+   (moyenne mesurée en Guyane quand REF existe, sinon repère en bonnes conditions) ; recS = semaines de récolte par an ;
+   d = écartement : r cm entre les rangs, p cm entre deux pieds sur le rang, n pieds par m² ;
    prix = €/kg moyen à Cayenne de départ (les mercuriales DAAF le remplacent) ; coutPl = plants et mise en place €/m² ; coutAn = entretien €/m²/an ; h = heures pour 100 m² par an ;
    saison = période de récolte principale en Guyane */
 const VERGER = [
-  {id:'banane_cuire',nom:'Banane à cuire (plantain)',fam:'musacees',ans:1,vie:5,rdtAn:2.0,recS:52,prix:3.5,coutPl:1.5,coutAn:.8,h:15,anim:.10,nuis:'charançon du bananier, cercosporiose, rongeurs',pluieMax:450,besoin:150,sP:.2,sS:.7,amp:.4,saison:'toute l’année',d:{r:300,p:250,n:.13,u:'rejets'}},
-  {id:'bacove_beurre',nom:'Bacove beurre',fam:'musacees',ans:1,vie:6,rdtAn:2.5,recS:52,prix:3.0,coutPl:1.5,coutAn:.9,h:15,anim:.10,nuis:'charançon du bananier, cercosporiose, rongeurs',pluieMax:450,besoin:150,sP:.2,sS:.7,amp:.4,saison:'toute l’année',d:{r:300,p:250,n:.13,u:'rejets'}},
-  {id:'bacove_pomme',nom:'Bacove pomme',fam:'musacees',ans:1,vie:6,rdtAn:2.5,recS:52,prix:3.0,coutPl:1.5,coutAn:.9,h:15,anim:.10,nuis:'charançon du bananier, cercosporiose, rongeurs',pluieMax:450,besoin:150,sP:.2,sS:.7,amp:.4,saison:'toute l’année',d:{r:300,p:250,n:.13,u:'rejets'}},
-  {id:'bacove_vert',nom:'Bacove verte',fam:'musacees',ans:1,vie:6,rdtAn:2.5,recS:52,prix:2.4,coutPl:1.5,coutAn:.9,h:15,anim:.10,nuis:'charançon du bananier, cercosporiose, rongeurs',pluieMax:450,besoin:150,sP:.2,sS:.7,amp:.4,saison:'toute l’année',d:{r:300,p:250,n:.13,u:'rejets'}},
-  {id:'ananas',nom:'Ananas',fam:'bromeliacees',ans:1.5,vie:3,rdtAn:3.0,recS:8,prix:5.0,coutPl:2.5,coutAn:.8,h:30,anim:.10,nuis:'cochenilles (wilt), rongeurs',pluieMax:300,besoin:80,sP:.4,sS:.2,amp:.6,saison:'selon la date de plantation et l’induction florale',d:{r:90,p:30,n:4,u:'rejets'}},
-  {id:'papaye',nom:'Papaye',fam:'caricacees',ans:.75,vie:2.5,rdtAn:4.0,recS:52,prix:3.7,coutPl:.8,coutAn:1.0,h:20,anim:.12,nuis:'mouches des fruits, acariens, virus',pluieMax:300,besoin:120,sP:.7,sS:.5,amp:.5,saison:'toute l’année',d:{r:250,p:200,n:.2,u:'plants'}},
-  {id:'maracudja',nom:'Maracudja (fruit de la passion)',fam:'passifloracees',ans:.75,vie:3,rdtAn:1.5,recS:30,prix:4.8,coutPl:1.5,coutAn:.8,h:25,anim:.10,nuis:'punaises, mouches des fruits, chenilles',pluieMax:300,besoin:110,sP:.6,sS:.5,amp:.6,saison:'surtout de décembre à juillet',d:{r:300,p:300,n:.11,u:'pieds sur treille'}},
-  {id:'pitaya',nom:'Pitaya',fam:'cactacees',ans:1.5,vie:15,rdtAn:1.5,recS:16,prix:5.0,coutPl:2.5,coutAn:.6,h:25,anim:.08,nuis:'pourriture des tiges, oiseaux, fourmis',pluieMax:250,besoin:60,sP:.8,sS:.1,amp:.6,saison:'saison des pluies',d:{r:300,p:200,n:.17,u:'tuteurs (3 plants chacun)'}},
-  {id:'mangue',nom:'Mangue',fam:'anacardiacees',ans:4,vie:30,rdtAn:1.0,recS:12,prix:3.6,coutPl:.3,coutAn:.3,h:8,anim:.15,nuis:'mouches des fruits, anthracnose, chauves-souris',pluieMax:300,besoin:80,sP:.6,sS:.1,amp:.8,saison:'d’octobre à janvier',d:{r:1000,p:800,n:.0125,u:'arbres greffés'}},
+  {id:'banane_cuire',nom:'Banane à cuire (plantain)',fam:'musacees',ans:.75,vie:2.25,rdtAn:1.0,recS:52,prix:3.5,coutPl:1.5,coutAn:.16,h:3.8,anim:.10,nuis:'charançon du bananier, cercosporiose, rongeurs',pluieMax:450,besoin:150,sP:.2,sS:.7,amp:.4,saison:'toute l’année',d:{r:400,p:200,n:.125,u:'rejets'}},
+  {id:'bacove_beurre',nom:'Bacove beurre',fam:'musacees',ans:.75,vie:2.25,rdtAn:.75,recS:52,prix:3.0,coutPl:1.5,coutAn:.17,h:4.2,anim:.10,nuis:'charançon du bananier, cercosporiose, rongeurs',pluieMax:450,besoin:150,sP:.2,sS:.7,amp:.4,saison:'toute l’année',d:{r:400,p:200,n:.125,u:'rejets'}},
+  {id:'bacove_pomme',nom:'Bacove pomme',fam:'musacees',ans:.75,vie:2.25,rdtAn:.75,recS:52,prix:3.0,coutPl:1.5,coutAn:.17,h:4.2,anim:.10,nuis:'charançon du bananier, cercosporiose, rongeurs',pluieMax:450,besoin:150,sP:.2,sS:.7,amp:.4,saison:'toute l’année',d:{r:400,p:200,n:.125,u:'rejets'}},
+  {id:'bacove_vert',nom:'Bacove verte',fam:'musacees',ans:.75,vie:2.25,rdtAn:.75,recS:52,prix:2.4,coutPl:1.5,coutAn:.17,h:4.2,anim:.10,nuis:'charançon du bananier, cercosporiose, rongeurs',pluieMax:450,besoin:150,sP:.2,sS:.7,amp:.4,saison:'toute l’année',d:{r:400,p:200,n:.125,u:'rejets'}},
+  {id:'ananas',nom:'Ananas',fam:'bromeliacees',ans:.85,vie:1.15,rdtAn:1.0,recS:8,prix:5.0,coutPl:2.5,coutAn:.14,h:5.3,anim:.10,nuis:'cochenilles (wilt), rongeurs',pluieMax:300,besoin:80,sP:.4,sS:.2,amp:.6,saison:'selon la date de plantation et l’induction florale',d:{r:130,p:45,n:1.7,u:'rejets'}},
+  {id:'papaye',nom:'Papaye',fam:'caricacees',ans:.67,vie:2.33,rdtAn:.41,recS:52,prix:3.7,coutPl:.8,coutAn:.03,h:2,anim:.12,nuis:'mouches des fruits, acariens, virus',pluieMax:300,besoin:120,sP:.7,sS:.5,amp:.5,saison:'toute l’année',d:{r:350,p:240,n:.12,u:'plants'}},
+  {id:'maracudja',nom:'Maracudja (fruit de la passion)',fam:'passifloracees',ans:.67,vie:1.33,rdtAn:.74,recS:30,prix:4.8,coutPl:1.5,coutAn:.15,h:3.2,anim:.10,nuis:'punaises, mouches des fruits, chenilles',pluieMax:300,besoin:110,sP:.6,sS:.5,amp:.6,saison:'surtout de décembre à juillet',d:{r:400,p:600,n:.042,u:'pieds sur treille'}},
+  {id:'pitaya',nom:'Pitaya',fam:'cactacees',ans:2,vie:10,rdtAn:.26,recS:16,prix:5.0,coutPl:2.5,coutAn:.024,h:2.7,anim:.08,nuis:'pourriture des tiges, oiseaux, fourmis',pluieMax:250,besoin:60,sP:.8,sS:.1,amp:.6,saison:'saison des pluies',d:{r:300,p:270,n:.123,u:'plants'}},
+  {id:'mangue',nom:'Mangue',fam:'anacardiacees',ans:4,vie:30,rdtAn:.9,recS:12,prix:3.6,coutPl:.3,coutAn:.3,h:8,anim:.15,nuis:'mouches des fruits, anthracnose, chauves-souris',pluieMax:300,besoin:80,sP:.6,sS:.1,amp:.8,saison:'d’octobre à janvier',d:{r:1000,p:800,n:.0125,u:'arbres greffés'}},
   {id:'avocat',nom:'Avocat',fam:'lauracees',ans:4,vie:25,rdtAn:.8,recS:12,prix:5.0,coutPl:.3,coutAn:.3,h:8,anim:.10,nuis:'pourriture des racines (sols mal drainés), punaises, rongeurs',pluieMax:250,besoin:100,sP:.8,sS:.4,amp:.6,saison:'surtout de juin à octobre',d:{r:800,p:800,n:.016,u:'arbres greffés'}},
-  {id:'orange',nom:'Orange',fam:'rutacees',ans:3,vie:25,rdtAn:2.0,recS:16,prix:3.4,coutPl:.4,coutAn:.4,h:10,anim:.10,nuis:'mouches des fruits, cochenilles, greening (HLB)',pluieMax:300,besoin:100,sP:.5,sS:.4,amp:.5,saison:'surtout d’octobre à février',d:{r:600,p:500,n:.033,u:'arbres greffés'}},
-  {id:'mandarine',nom:'Mandarine',fam:'rutacees',ans:3,vie:25,rdtAn:2.0,recS:16,prix:4.5,coutPl:.4,coutAn:.4,h:12,anim:.10,nuis:'mouches des fruits, cochenilles, greening (HLB)',pluieMax:300,besoin:100,sP:.5,sS:.4,amp:.5,saison:'surtout d’octobre à février',d:{r:600,p:500,n:.033,u:'arbres greffés'}},
-  {id:'citron',nom:'Citron vert',fam:'rutacees',ans:3,vie:25,rdtAn:1.5,recS:40,prix:6.3,coutPl:.4,coutAn:.4,h:12,anim:.08,nuis:'cochenilles, chancre, greening (HLB)',pluieMax:300,besoin:100,sP:.5,sS:.4,amp:.6,saison:'presque toute l’année',d:{r:600,p:500,n:.033,u:'arbres greffés'}},
-  {id:'chadeque',nom:'Chadèque',fam:'rutacees',ans:4,vie:30,rdtAn:2.0,recS:12,prix:2.9,coutPl:.4,coutAn:.3,h:8,anim:.08,nuis:'cochenilles, greening (HLB)',pluieMax:300,besoin:100,sP:.5,sS:.4,amp:.4,saison:'surtout d’août à décembre',d:{r:700,p:700,n:.02,u:'arbres'}},
-  {id:'pamplemousse',nom:'Pamplemousse',fam:'rutacees',ans:3,vie:25,rdtAn:2.0,recS:12,prix:3.5,coutPl:.4,coutAn:.3,h:8,anim:.08,nuis:'cochenilles, greening (HLB)',pluieMax:300,besoin:100,sP:.5,sS:.4,amp:.4,saison:'surtout d’août à décembre',d:{r:700,p:700,n:.02,u:'arbres greffés'}},
+  {id:'orange',nom:'Orange',fam:'rutacees',ans:2,vie:11,rdtAn:.52,recS:16,prix:3.4,coutPl:.4,coutAn:.14,h:4.2,anim:.10,nuis:'mouches des fruits, cochenilles, greening (HLB)',pluieMax:300,besoin:100,sP:.5,sS:.4,amp:.5,saison:'surtout d’octobre à février',d:{r:700,p:650,n:.022,u:'arbres greffés'}},
+  {id:'mandarine',nom:'Mandarine',fam:'rutacees',ans:2,vie:10,rdtAn:.64,recS:16,prix:4.5,coutPl:.4,coutAn:.11,h:3.7,anim:.10,nuis:'mouches des fruits, cochenilles, greening (HLB)',pluieMax:300,besoin:100,sP:.5,sS:.4,amp:.5,saison:'surtout d’octobre à février',d:{r:650,p:500,n:.031,u:'arbres greffés'}},
+  {id:'citron',nom:'Citron vert',fam:'rutacees',ans:2,vie:10,rdtAn:.86,recS:40,prix:6.3,coutPl:.4,coutAn:.12,h:3.6,anim:.08,nuis:'cochenilles, chancre, greening (HLB)',pluieMax:300,besoin:100,sP:.5,sS:.4,amp:.6,saison:'presque toute l’année',d:{r:850,p:850,n:.014,u:'arbres greffés'}},
+  {id:'chadeque',nom:'Chadèque',fam:'rutacees',ans:2,vie:13,rdtAn:.71,recS:12,prix:2.9,coutPl:.4,coutAn:.12,h:3.4,anim:.08,nuis:'cochenilles, greening (HLB)',pluieMax:300,besoin:100,sP:.5,sS:.4,amp:.4,saison:'surtout d’août à décembre',d:{r:900,p:900,n:.012,u:'arbres'}},
+  {id:'pamplemousse',nom:'Pamplemousse',fam:'rutacees',ans:2,vie:13,rdtAn:.71,recS:12,prix:3.5,coutPl:.4,coutAn:.12,h:3.4,anim:.08,nuis:'cochenilles, greening (HLB)',pluieMax:300,besoin:100,sP:.5,sS:.4,amp:.4,saison:'surtout d’août à décembre',d:{r:900,p:900,n:.012,u:'arbres greffés'}},
   {id:'corossol',nom:'Corossol',fam:'annonacees',ans:3,vie:15,rdtAn:.8,recS:20,prix:8.0,coutPl:.4,coutAn:.4,h:12,anim:.15,nuis:'punaises, foreurs des fruits, anthracnose',pluieMax:300,besoin:100,sP:.6,sS:.4,amp:.5,saison:'surtout de juillet à décembre',d:{r:500,p:500,n:.04,u:'arbres'}},
   {id:'goyave',nom:'Goyave',fam:'myrtacees',ans:2,vie:20,rdtAn:1.5,recS:16,prix:5.0,coutPl:.3,coutAn:.3,h:12,anim:.15,nuis:'mouches des fruits, oiseaux',pluieMax:350,besoin:90,sP:.5,sS:.3,amp:.5,saison:'surtout de juillet à octobre',d:{r:500,p:400,n:.05,u:'arbres'}},
   {id:'prune_cythere',nom:'Prune de Cythère',fam:'anacardiacees',ans:3,vie:25,rdtAn:1.5,recS:16,prix:3.3,coutPl:.3,coutAn:.2,h:8,anim:.10,nuis:'mouches des fruits, oiseaux',pluieMax:350,besoin:90,sP:.4,sS:.3,amp:.5,saison:'surtout d’août à décembre',d:{r:600,p:600,n:.028,u:'arbres'}},
   {id:'ramboutan',nom:'Ramboutan',fam:'sapindacees',ans:5,vie:30,rdtAn:.8,recS:8,prix:7.0,coutPl:.5,coutAn:.4,h:10,anim:.15,nuis:'chauves-souris, oiseaux, foreurs',pluieMax:400,besoin:130,sP:.4,sS:.6,amp:.5,saison:'surtout de janvier à avril',d:{r:800,p:800,n:.016,u:'arbres greffés'}},
-  {id:'parepou',nom:'Parépou',fam:'arecacees',ans:4,vie:30,rdtAn:.8,recS:12,prix:6.0,coutPl:.3,coutAn:.2,h:8,anim:.12,nuis:'charançon des palmiers, rongeurs, oiseaux',pluieMax:500,besoin:130,sP:.2,sS:.5,amp:.5,saison:'surtout de décembre à mars',d:{r:500,p:500,n:.04,u:'palmiers'}},
+  {id:'parepou',nom:'Parépou',fam:'arecacees',ans:2,vie:16,rdtAn:.30,recS:12,prix:6.0,coutPl:.3,coutAn:.2,h:8,anim:.12,nuis:'charançon des palmiers, rongeurs, oiseaux',pluieMax:500,besoin:130,sP:.2,sS:.5,amp:.5,saison:'surtout de décembre à mars',d:{r:560,p:560,n:.032,u:'palmiers'}},
   {id:'comou',nom:'Comou',fam:'arecacees',ans:6,vie:40,rdtAn:.3,recS:12,prix:5.0,coutPl:.2,coutAn:.1,h:5,anim:.10,nuis:'rongeurs, oiseaux',pluieMax:600,besoin:140,sP:.1,sS:.5,amp:.4,saison:'surtout de janvier à juin',d:{r:600,p:600,n:.028,u:'palmiers'}},
   {id:'coco',nom:'Coco sec',fam:'arecacees',ans:5,vie:50,rdtAn:.96,recS:52,prix:1.4,u:'pièce',coutPl:.2,coutAn:.15,h:5,anim:.08,nuis:'charançon des palmiers, rats',pluieMax:500,besoin:120,sP:.1,sS:.4,amp:.3,saison:'toute l’année',d:{r:800,p:800,n:.016,u:'cocotiers'}}
 ];
 VERGER.forEach(c=>Object.assign(c, {cat:'verger', perenne:true, lune:'haut', paques:false}));
+/* D'où viennent les rendements des fruits.
+   REF : Référentiel technico-économique de Guyane (Collectivité territoriale de Guyane, 2019), fiches faites avec les agriculteurs :
+   moyenne des façons de faire rencontrées en Guyane, quantité vendable « hors pertes » (les pertes au champ sont déjà déduites).
+   moy, min, max en kg par m² et par an en pleine production (1 t par hectare = 0,1 kg par m²) ; prod = récolte des premières années ;
+   irr = papaye arrosée au goutte à goutte (fiche à part) ; pertes = part perdue au champ, déjà déduite. src 'reunion' = pas de fiche en Guyane.
+   ECO : FAO Ecocrop (pluie idéale par an en mm, lumière, sol). Lumière : vb plein soleil, cs ciel dégagé, cl ciel nuageux, ls ombre légère. */
+const SOL_BANANE = 'Sol sain, qui ne garde pas l’eau, riche en azote et en potasse. Trop d’eau étouffe les racines.';
+const REF = {
+  banane_cuire:{moy:1.0, min:.5, max:1.2, prod:[.37,.95], sol:SOL_BANANE},
+  bacove_beurre:{moy:.75, prod:[.15,.73,.78], fiche:'bacove', sol:SOL_BANANE},
+  bacove_pomme:{moy:.75, prod:[.15,.73,.78], fiche:'bacove', sol:SOL_BANANE},
+  bacove_vert:{moy:.75, prod:[.15,.73,.78], fiche:'bacove', sol:SOL_BANANE},
+  ananas:{moy:1.0, min:.4, max:2.5, prod:[.53], sol:'Sol meuble, drainé et acide. L’ananas ne doit pas manquer d’eau quand le fruit se forme.'},
+  papaye:{moy:.41, min:.2, max:.6, pertes:.2, prod:[.35,.53,.36], irr:{moy:1.5, min:.6, max:2.2, pertes:.1, prod:[.92,2.17,1.42], h:5.1, coutAn:.37}, sol:'Sol léger, qui ne garde pas l’eau, au pH neutre et riche en matière organique, sur un terrain jamais inondé.'},
+  maracudja:{moy:.74, pertes:.2, prod:[.27], note:'La fiche donne 7,4 t par hectare la 2e année, mais son tableau de calcul compte 4,7 t : comparez avec vos récoltes.', sol:'Sol riche, profond, qui ne garde pas l’eau.'},
+  pitaya:{moy:.26, prod:[0,0,.04], note:'La fiche écrit 6,4 t par hectare, le même chiffre que la mandarine. Son tableau de calcul compte 2,6 t en pleine production : l’appli garde 2,6 t.', sol:'Sol léger et sableux, qui ne garde pas l’eau, au pH neutre, en plein soleil.'},
+  orange:{moy:.52, min:.3, max:.8, pertes:.3, prod:[0,0,.18,.40], sol:'Sol profond et aéré.'},
+  citron:{moy:.86, min:.3, max:1.5, pertes:.15, prod:[0,0,.27,.82,.82], sol:'Sol profond et aéré.'},
+  mandarine:{moy:.64, min:.4, max:1.1, pertes:.1, prod:[0,0,.15,.26], sol:'Sol léger, qui ne garde pas l’eau, au pH neutre.'},
+  chadeque:{moy:.71, min:.5, max:1.0, pertes:.2, prod:[0,0,.11,.38], sol:'Sol profond et aéré.'},
+  pamplemousse:{moy:.71, min:.5, max:1.0, pertes:.2, prod:[0,0,.11,.38], fiche:'chadèque', note:'Pas de fiche pour le pamplemousse : ce sont les chiffres du chadèque, que l’on appelle aussi pamplemousse en Guyane.', sol:'Sol profond et aéré.'},
+  parepou:{moy:.30, min:.2, max:.5, sol:'Sol qui ne reste jamais gorgé d’eau.'},
+  mangue:{moy:.9, src:'reunion', note:'Pas de fiche en Guyane : c’est la moyenne relevée pendant 10 ans à La Réunion pour les variétés Cogshall et José (guide de production intégrée de mangues, 2009). L’appli retire ensuite les pertes de votre zone.'}
+};
+const ECO_BAN = {p:[1200,3600], lo:'vb cl', la:'vb ls', tx:'medium organic', pr:'deep', ph:[5.5,7.5], fe:'high'};
+const ECO = {
+  banane_cuire:{p:[1400,2400], lo:'vb cs', la:'vb cl', tx:'medium light', pr:'deep', ph:[5.5,6.5], fe:'high'},
+  bacove_beurre:ECO_BAN, bacove_pomme:ECO_BAN, bacove_vert:ECO_BAN,
+  ananas:{p:[800,2500], lo:'cs cl', la:'vb ls', tx:'medium light', pr:'medium', ph:[4.5,8], fe:'moderate'},
+  papaye:{p:[1500,2500], lo:'vb cs', la:'vb cl', tx:'medium organic', pr:'deep', ph:[5.5,7], fe:'high'},
+  maracudja:{p:[1600,2000], lo:'vb cs', la:'vb cl', tx:'heavy medium light', pr:'deep', ph:[5.5,7.5], fe:'moderate'},
+  pitaya:{p:null, lo:'cs vb', la:'cl vb', tx:'wide', pr:'deep', ph:[5.3,6.7], fe:'moderate'},
+  mangue:{p:[600,1500], lo:'vb', la:'cl vb', tx:'medium light', pr:'deep', ph:[5.5,7.5], fe:'moderate'},
+  avocat:{p:[500,2000], lo:'vb', la:'cs vb', tx:'medium', pr:'deep', ph:[5,5.8], fe:'moderate'},
+  orange:{p:[1200,2000], lo:'vb', la:'vb cs', tx:'medium light', pr:'deep', ph:[5,6], fe:'moderate'},
+  mandarine:{p:[1200,1800], lo:'vb', la:'vb cs', tx:'medium light', pr:'deep', ph:[6,6.8], fe:'high'},
+  citron:{p:[2200,2700], lo:'vb', la:'vb cs', tx:'medium light', pr:'medium', ph:[6,6.5], fe:'moderate'},
+  chadeque:{p:[1500,2500], lo:'cs vb', la:'cl vb', tx:'medium organic', pr:'deep', ph:[5.5,7], fe:'high'},
+  pamplemousse:{p:[1500,2300], lo:'vb', la:'vb cs', tx:'medium light', pr:'deep', ph:[6.5,7.3], fe:'high'},
+  corossol:{p:[1200,2200], lo:'vb cs', la:'vb cl', tx:'heavy medium', pr:'deep', ph:[5.5,6.5], fe:'moderate'},
+  goyave:{p:[1000,3000], lo:'vb cs', la:'vb cl', tx:'medium organic', pr:'medium', ph:[5.5,7.5], fe:'high'},
+  prune_cythere:{p:[900,1800], lo:'vb', la:'vb cs', tx:'medium light', pr:'deep', ph:[5.5,6.5], fe:'high'},
+  ramboutan:{p:[2000,3000], lo:'cs cl', la:'cs ls', tx:'medium', pr:'deep', ph:[5,6.5], fe:'high'},
+  parepou:{p:[2000,4000], lo:'vb cs', la:'vb ls', tx:'heavy medium', pr:'medium', ph:[5,6.5], fe:'high'},
+  coco:{p:[1200,2400], lo:'vb', la:'vb cl', tx:'medium light', pr:'deep', ph:[5,8], fe:'high'}
+};
+const PRESSION_NOM = {faible:'faible', moyenne:'moyenne', forte:'forte'}, moyV = a => a.reduce((x,y)=>x+y,0)/a.length;
+const enGuyane = c => REF[c.id] && REF[c.id].src !== 'reunion';
+const parHa = (c, v) => U(c)==='kg' ? `${nfD(Math.round(v*100)/10)} t par hectare` : `${nf0.format(Math.round(v*1000)*10)} ${Uq(c)} par hectare`;
+const soleilTxt = e => { const has = (x, k) => x.split(' ').includes(k);
+  return (has(e.lo,'vb') ? 'Plein soleil' : 'Beaucoup de lumière') + (has(e.la,'ls') ? ', supporte un peu d’ombre' : (has(e.lo,'cl') || has(e.la,'cl')) ? ', supporte les jours couverts' : ', sans ombre'); };
+const TX = {heavy:'argileux', medium:'limoneux', light:'sableux', organic:'riche en humus'};
+const solEco = e => `Sol bien drainé, ${e.tx==='wide' ? 'de tous types' : e.tx.split(' ').map(k=>TX[k]).join(' ou ')}, ${e.pr==='deep' ? 'profond (plus de 1,5 m de bonne terre)' : 'avec 50 cm à 1,5 m de bonne terre'}, ${e.fe==='high' ? 'riche' : 'moyennement riche'}, pH ${nfD(e.ph[0])} à ${nfD(e.ph[1])}`;
+const pluieTxt = e => e.p ? `${nf0.format(e.p[0])} à ${nf0.format(e.p[1])} mm par an` : 'pas de chiffre fiable';
+
 const ALL = CULTURES.concat(VERGER);
 const U = c => c.u || 'kg';
 const CROP = Object.fromEntries(ALL.map(c=>[c.id,c]));
@@ -679,13 +736,25 @@ function moisPlantation(){ // début des pluies : 1er mois à 150 mm ou plus apr
   for (let k=1;k<12;k++){ const m = (dry+k)%12; if (mp[m] >= 150) return {m, dry, mm:mp[m]}; }
   return {m:(dry+2)%12, dry, mm:mp[(dry+2)%12]};
 }
+function pertesV(c, zid, irrig, animF, sfx){ // pertes d'une année moyenne : saison sèche sans arrosage, mois trop pluvieux, animaux et insectes
+  const s = series(zid), bes = c.besoin*sfx.besoin; let sec = 0, mouil = 0, def = 0;
+  s.mp.forEach(p=>{ const d = Math.max(0, bes - .8*p); def += d; sec += Math.min(1, d/bes); mouil += Math.min(1, Math.max(0, p - c.pluieMax)/c.pluieMax); });
+  return {sec: irrig ? 0 : Math.min(.6, c.sS*sfx.sec*sec/12), pluie: Math.min(.6, c.sP*sfx.pluie*.6*mouil/12), anim: Math.min(.6, animF), def};
+}
 function vergerCalc(c){
   let V = vergerCache.get(c.id); if (V) return V;
-  const s = series(state.zone), irrig = state.conduite!=='sec', bes = c.besoin*SOILFX.besoin;
-  let sec = 0, mouil = 0, def = 0;
-  s.mp.forEach(p=>{ const d = Math.max(0, bes - .8*p); def += d; sec += Math.min(1, d/bes); mouil += Math.min(1, Math.max(0, p - c.pluieMax)/c.pluieMax); });
-  const L = {sec: irrig ? 0 : Math.min(.6, c.sS*SOILFX.sec*sec/12), pluie: Math.min(.6, c.sP*SOILFX.pluie*.6*mouil/12), anim: Math.min(.6, eff(c,'anim')*PRESSION[state.pression])};
-  const rdtPot = eff(c,'rdtAn')*SOILFX.rdt, rdt = rdtPot*(1-L.sec)*(1-L.pluie)*(1-L.anim);
+  const irrig = state.conduite!=='sec', L = pertesV(c, state.zone, irrig, eff(c,'anim')*PRESSION[state.pression], SOILFX), def = L.def;
+  const R = REF[c.id], guy = enGuyane(c), keep = x => (1-x.sec)*(1-x.pluie)*(1-x.anim), irrP = !!(guy && irrig && R.irr), PR = irrP ? R.irr : R;
+  const effI = k => (irrP && R.irr[k] != null && !(state.overrides[c.id] && state.overrides[c.id][k] != null)) ? R.irr[k] : eff(c,k);
+  let rdtPot, rdt, base = null, L0 = null, ratio = null, cap = null, capped = false;
+  if (guy){ // moyenne des agriculteurs de Guyane, corrigée de l'écart entre vos conditions et les conditions moyennes de Guyane
+    const irrRef = irrP, N = {pluie:1, sec:1, besoin:1, rdt:1}, Z = ZONES.map(z=>pertesV(c, z.id, irrRef, c.anim, N));
+    L0 = {sec: moyV(Z.map(x=>x.sec)), pluie: moyV(Z.map(x=>x.pluie)), anim: c.anim};
+    ratio = {sec:(1-L.sec)/(1-L0.sec), pluie:(1-L.pluie)/(1-L0.pluie), anim:(1-L.anim)/(1-L0.anim), sol:SOILFX.rdt};
+    base = eff(c,'rdtAn')*(irrRef ? R.irr.moy/R.moy : 1); cap = irrRef ? R.irr.max : R.max;
+    rdt = base*ratio.sec*ratio.pluie*ratio.anim*ratio.sol; if (cap && rdt > cap){ rdt = cap; capped = true; }
+    rdtPot = cap || base;
+  } else { rdtPot = eff(c,'rdtAn')*SOILFX.rdt; rdt = rdtPot*keep(L); }
   const d6 = new Date(START); d6.setMonth(d6.getMonth()+6);
   const fuelP = fuelAt(state.fuel, d6), gazP = fuelAt('gazole', d6), vendu = state.vendu/100;
   const soldKg = Math.max(1, rdt*vendu*state.surface), taux = state.mo==='smic' ? state.taux : 0;
@@ -698,15 +767,16 @@ function vergerCalc(c){
   const mkNow = marketPrices(c, 0, 3).map(route), mkAn = marketPrices(c, 0, 51).map(route);
   const best = mkAn.reduce((a,b)=> b.net>a.net ? b : a);
   const eau = irrig ? .5*def/1000*(.25*gazP + .20) : 0; // arrosage d'appoint en saison sèche, pompé au gazole
-  const recette = rdt*vendu*best.prix, tr = best.trTot/state.surface, moC = eff(c,'h')*taux/100, moV = best.hV*taux/state.surface;
-  const coutAn = eff(c,'coutAn'), margeAn = recette - tr - coutAn - eau - moC - moV;
+  const recette = rdt*vendu*best.prix, tr = best.trTot/state.surface, moC = effI('h')*taux/100, moV = best.hV*taux/state.surface;
+  const coutAn = effI('coutAn'), margeAn = recette - tr - coutAn - eau - moC - moV;
   const Y = Math.min(25, Math.ceil(c.ans + c.vie)), flux = []; let cum = 0, retour = null;
   for (let y=1; y<=Y; y++){ // 1re année de récolte à moitié, puis pleine production jusqu'à la fin de vie
-    const f = clamp(y - c.ans, 0, 1)*(y - c.ans <= 1 ? .5 : 1)*clamp(c.ans + c.vie - (y-1), 0, 1);
+    const pf = R && PR.prod ? (y <= PR.prod.length ? PR.prod[y-1] : PR.moy)/PR.moy : clamp(y - c.ans, 0, 1)*(y - c.ans <= 1 ? .5 : 1); // premières années : récolte relevée en Guyane
+    const f = pf*clamp(c.ans + c.vie - (y-1), 0, 1);
     const v = (f > 0 ? f*(recette - tr - moV) - coutAn - eau - moC : -.6*coutAn - .5*moC) - (y===1 ? eff(c,'coutPl') : 0);
     cum += v; flux.push({y, f, v, cum}); if (retour == null && cum >= 0 && f > 0) retour = y;
   }
-  V = {c, L, rdtPot, rdt, mkNow, mkAn, best, recette, tr, eau, coutAn, moC, moV, margeAn, flux, retour, moyAn: cum/Y, Y, trips, fuelP, soldKg,
+  V = {c, L, L0, R, PR, irrP, guy, base, ratio, cap, capped, rdtPot, rdt, mkNow, mkAn, best, recette, tr, eau, coutAn, moC, moV, margeAn, flux, retour, moyAn: cum/Y, Y, trips, fuelP, soldKg,
     prixRevient: (coutAn + eau + moC + moV + tr)/Math.max(.01, rdt*vendu), plant: moisPlantation(), irrig};
   vergerCache.set(c.id, V); return V;
 }
@@ -770,7 +840,7 @@ function renderVergerDetail(c){
   const maint = d0.getFullYear()===START.getFullYear() && d0.getMonth()===START.getMonth();
   let h = `<div class="plan">
     <div class="pcard best"><div class="k">Quand planter</div><div class="big">${maint ? `Maintenant (${MOISL[pm.m]})` : esc(MOISL[pm.m].charAt(0).toUpperCase()+MOISL[pm.m].slice(1)) + ' ' + d0.getFullYear()}</div><div class="t">${esc(plantTxt)}</div>
-      <div class="s">${esc(nf0.format(nb))} ${esc(c.d.u)} pour ${nf0.format(state.surface)} m² (${nfD(c.d.r/100)} m × ${nfD(c.d.p/100)} m).</div></div>
+      <div class="s">${esc(nf0.format(nb))} ${esc(c.d.u)} pour ${nf0.format(state.surface)} m² : ${nfD(c.d.r/100)} m entre les rangs et ${nfD(c.d.p/100)} m entre deux pieds sur le rang.</div></div>
     <div class="pcard kg"><div class="k">Première récolte</div><div class="big">Après ${ansTxt(c.ans)}</div><div class="t">Vers ${MOISL[d1.getMonth()]} ${d1.getFullYear()} si vous plantez en ${MOISL[pm.m]}, puis environ ${nfD(c.vie)} ans de production. Récolte ${esc(c.saison)}.</div></div>
     <div class="pcard ${V.margeAn > 0 ? 'best' : 'evit'}"><div class="k">En pleine production</div><div class="big ${V.margeAn<0?'perte':'gain'}">${eur(total(V.margeAn))} par an</div>
       <div class="t">Environ ${nf0.format(parAn)} ${Uq(c)} par an sur ${nf0.format(state.surface)} m², vendus à ${esc(V.best.m.nom)} (${nf2.format(V.best.prix)} ${Up(c)}).</div></div>
@@ -792,11 +862,7 @@ function renderVergerDetail(c){
     </div>
     <div>
       <div class="chart-title">Pourquoi ce chiffre <span>par an, en pleine production</span></div>
-      <ul class="factors">
-        <li><span>Rendement de référence en pleine production</span><span class="mono">${nf1.format(V.rdtPot)} ${Uq(c)}/m²</span></li>
-        ${V.L.sec > .005 ? `<li><span>Manque d’eau en saison sèche sans arrosage</span><span class="neg">−${pct(V.L.sec)}</span></li>` : ''}
-        ${V.L.pluie > .005 ? `<li><span>Excès de pluie (fruits abîmés, maladies)</span><span class="neg">−${pct(V.L.pluie)}</span></li>` : ''}
-        ${V.L.anim > .005 ? `<li><span>Animaux et ravageurs (${esc(c.nuis)})</span><span class="neg">−${pct(V.L.anim)}</span></li>` : ''}
+      <ul class="factors">${pourquoiRdt(c, V)}
         <li><span>Recette (${nf0.format(state.vendu)} % vendus à ${nf2.format(V.best.prix)} ${Up(c)})</span><span class="pos">${eur(total(V.recette))}</span></li>
         ${V.tr > 0 ? `<li><span>Transport vers ${esc(V.best.m.nom)}</span><span class="neg">−${eur(total(V.tr))}</span></li>` : ''}
         <li><span>Entretien (engrais, taille, traitements)${V.eau > .005 ? ', arrosage '+nf2.format(V.eau)+' €/m²' : ''}</span><span class="neg">−${eur(total(V.coutAn + V.eau))}</span></li>
@@ -806,27 +872,72 @@ function renderVergerDetail(c){
     </div>
   </div>
   <div>
+    <div class="chart-title">Soleil, eau et sol <span>ce qu’il faut pour viser le haut de la fourchette</span></div>
+    ${besoinsHTML(c, V)}
+  </div>
+  <div>
     <div class="chart-title">Voisins et associations <span>ce qui pousse bien avec ce fruit</span></div>
     ${voisinsHTML(c)}
   </div>`;
   $('#dVerger').innerHTML = h;
 }
 
+function pourquoiRdt(c, V){ // d'où vient la récolte par an
+  const R = V.R, li = (a, b, k='mono') => `<li><span>${a}</span><span class="${k}">${b}</span></li>`, sg = r => (r >= 1 ? '+' : '−') + pct(Math.abs(r - 1));
+  if (!V.guy){
+    const t = R && R.src==='reunion' ? 'Moyenne relevée à La Réunion (pas de fiche en Guyane)' : 'Repère en bonnes conditions (pas de chiffre mesuré en Guyane pour ce fruit)';
+    return li(t, parHa(c, eff(c,'rdtAn'))) + (R && R.note ? `<li class="small muted"><span>${esc(R.note)}</span><span></span></li>` : '') +
+      (Math.abs(SOILFX.rdt - 1) > .005 ? li('Votre sol', (SOILFX.rdt >= 1 ? '+' : '−') + pct(Math.abs(SOILFX.rdt - 1)), SOILFX.rdt >= 1 ? 'pos' : 'neg') : '') +
+      (V.L.sec > .005 ? li('Manque d’eau en saison sèche sans arrosage', '−'+pct(V.L.sec), 'neg') : '') +
+      (V.L.pluie > .005 ? li('Excès de pluie (fruits abîmés, maladies)', '−'+pct(V.L.pluie), 'neg') : '') +
+      (V.L.anim > .005 ? li(`Animaux et insectes (${esc(c.nuis)})`, '−'+pct(V.L.anim), 'neg') : '') +
+      li(`<b>Récolte par an chez vous</b>, soit ${nf0.format(total(V.rdt))} ${Uq(c)} sur ${nf0.format(state.surface)} m²`, `<b>${parHa(c, V.rdt)}</b>`);
+  }
+  const irrRef = V.irrP, P = V.PR, per = P.pertes, own = state.overrides[c.id] && state.overrides[c.id].rdtAn != null;
+  let h = li(own ? 'Votre propre rendement (vos réglages)' : `Moyenne des agriculteurs de Guyane${irrRef ? ', papaye arrosée au goutte à goutte' : ''}, pertes déjà déduites${per ? ` (${pct(per)} perdus au champ en moyenne)` : ''}`, parHa(c, V.base));
+  if (!own && P.max) h += li('En Guyane, des moins bonnes aux meilleures parcelles', `${parHa(c, P.min).replace(' par hectare','')} à ${parHa(c, P.max)}`);
+  if (R.note) h += `<li class="small muted"><span>${esc(R.note)}</span><span></span></li>`;
+  const r = V.ratio, F = [[r.sec, V.irrig ? 'Vous arrosez en saison sèche, comparé à la moyenne de Guyane' : 'Saison sèche de votre zone, sans arrosage, comparée à la moyenne de Guyane'],
+    [r.pluie, 'Mois très pluvieux de votre zone, comparés à la moyenne de Guyane'],
+    [r.anim, `Animaux et insectes (${esc(c.nuis)}), pression ${esc(PRESSION_NOM[state.pression])}`], [r.sol, 'Votre sol']];
+  for (const [x, t] of F) if (Math.abs(x - 1) > .005) h += li(t, sg(x), x >= 1 ? 'pos' : 'neg');
+  if (V.capped) h += li('Plafonné au niveau des meilleures parcelles de Guyane', '');
+  return h + li(`<b>Récolte par an chez vous</b>, soit ${nf0.format(total(V.rdt))} ${Uq(c)} sur ${nf0.format(state.surface)} m²`, `<b>${parHa(c, V.rdt)}</b>`);
+}
+function ensoleillement(){ return Math.round(series(state.zone).ms.reduce((a,b)=>a+b,0)/10)*10; }
+function besoinsHTML(c, V){ // soleil, eau, sol : FAO Ecocrop, et la fiche Guyane pour le sol quand elle existe
+  const e = ECO[c.id], R = REF[c.id], z = ZONE[state.zone], ici = series(state.zone).mp.reduce((a,b)=>a+b,0);
+  if (!e) return `<p class="small muted">Pas de fiche pour ce fruit, ni en Guyane ni à la FAO. Notez ce que donnent vos palmiers dans le carnet.</p>`;
+  let eau = `Idéal : ${pluieTxt(e)}${e.p ? `, soit ${nf0.format(e.p[0]/12)} à ${nf0.format(e.p[1]/12)} mm par mois en moyenne` : ''}. ${esc(z.nom)} : environ ${nf0.format(Math.round(ici/50)*50)} mm par an.`;
+  if (e.p) eau += ici > e.p[1] ? ' Plus que l’idéal : choisissez un terrain qui ne garde pas l’eau.' : ici < e.p[0] ? (V.irrig ? ' Moins que l’idéal : vous arrosez, c’est bien.' : ' Moins que l’idéal : arrosez en saison sèche.') : ' C’est dans l’idéal.';
+  const sol = (R && R.sol ? `${esc(R.sol)} <span class="muted">(fiche Guyane)</span><br>` : '') + `${solEco(e)} <span class="muted">(FAO)</span>.`;
+  return `<dl class="besoins"><dt>Soleil</dt><dd>${soleilTxt(e)}. ${esc(z.nom)} : environ ${nf0.format(ensoleillement())} heures de soleil par an (mesurées à Cayenne-Rochambeau). La FAO ne donne pas d’heures précises, seulement plein soleil ou ombre légère.</dd>
+    <dt>Eau</dt><dd>${eau}</dd><dt>Sol</dt><dd>${sol}</dd></dl>
+    <p class="small muted" style="margin:8px 0 0">Sources : ${R ? (R.src === 'reunion' ? 'guide de production intégrée de mangues (La Réunion, 2009) et ' : 'Référentiel technico-économique de Guyane (Collectivité territoriale de Guyane, 2019) et ') : ''}base Ecocrop de la FAO. Le haut de la fourchette demande ces conditions, des plants sains, de l’engrais et un bon entretien.</p>`;
+}
+
+const refTxt = c => { const R = REF[c.id]; if (!R) return 'repère, pas mesuré en Guyane'; if (R.src==='reunion') return 'mesuré à La Réunion';
+  return (R.min ? `de ${parHa(c, R.min).replace(' par hectare','')} à ${parHa(c, R.max)}` : `fiche ${R.fiche || 'Guyane'}`) + (R.irr ? `, arrosée ${parHa(c, R.irr.moy)}` : ''); };
 /* ---------- Liste des fruits ---------- */
 function renderVerger(){
   const on = state.cats.verger, rows = VERGER.map(c=>({c, V:vergerCalc(c)})).sort((a,b)=>b.V.margeAn-a.V.margeAn);
   $('#vgSub').textContent = `On plante une fois, on récolte plusieurs années. Chiffres pour ${nf0.format(state.surface)} m² en pleine production, dans vos conditions (${CONDUITE_TXT[state.conduite]}). Touchez un fruit pour le détail.`;
-  $('#vgTable').innerHTML = `<thead><tr><th>Fruit</th><th class="r">1re récolte</th><th class="r">Récolte par an</th><th class="r">Gain par an</th><th class="r">Rentabilisé</th><th>Vendre à</th></tr></thead><tbody>` +
+  $('#vgTable').innerHTML = `<thead><tr><th>Fruit</th><th class="r">1re récolte</th><th class="r">Récolte par an chez vous</th><th class="r">Gain par an</th><th class="r">Rentabilisé</th><th>Vendre à</th></tr></thead><tbody>` +
     rows.map(({c, V})=>`<tr data-crop="${c.id}"><td><span class="cat-dot" style="background:${CAT_COL.verger}"></span>${esc(nomCourt(c))}</td>
-      <td class="r">${c.ans < 1 ? Math.round(c.ans*12)+' mois' : nfD(c.ans)+' an'+(c.ans>=2?'s':'')}</td><td class="r num">${nf0.format(total(V.rdt))} ${Uq(c)}</td>
+      <td class="r">${c.ans < 1 ? Math.round(c.ans*12)+' mois' : nfD(c.ans)+' an'+(c.ans>=2?'s':'')}</td><td class="r num">${nf0.format(total(V.rdt))} ${Uq(c)}${enGuyane(c) ? '' : '<span class="hbar-t small muted">pas mesuré en Guyane</span>'}</td>
       <td class="r num ${V.margeAn<0?'perte':'gain'}">${eur(total(V.margeAn))}</td><td class="r">${V.retour ? V.retour+'e année' : 'jamais'}</td><td>${esc(V.best.m.nom)}</td></tr>`).join('') + '</tbody>';
   $('#vgNote').textContent = (on ? '' : 'Les fruits sont masqués dans « Où vendre » et dans les listes : activez « Fruits et cultures pérennes » dans Mes réglages. ') +
-    `Planter au début des pluies (${MOISL[moisPlantation().m]} dans votre zone). Prix : mercuriales DAAF quand le fruit est relevé, sinon estimation. Rendements, entretien et années avant la 1re récolte sont des ordres de grandeur : comparez avec vos arbres.`;
-  $('#vgHyp').innerHTML = `<thead><tr><th scope="col">Fruit</th><th class="r">1re récolte</th><th class="r">Production</th><th class="r">Plants</th><th class="r">Rendement</th><th class="r">Prix moyen à Cayenne</th><th class="r">Mise en place</th><th class="r">Entretien par an</th><th class="r">Travail pour 100 m²</th><th>Récolte</th><th>Ennemis</th></tr></thead><tbody>` +
+    `Récolte par an chez vous : pour ${VERGER.filter(enGuyane).length} fruits, c’est la moyenne relevée chez les agriculteurs de Guyane (référentiel de la Collectivité territoriale de Guyane, 2019), pertes déjà déduites, puis ajustée à votre zone, à votre arrosage et à la pression des animaux et insectes. Pour les autres, c’est un repère en bonnes conditions, moins les pertes de votre zone : touchez le fruit pour voir lequel. Planter au début des pluies (${MOISL[moisPlantation().m]} dans votre zone). Prix : mercuriales DAAF quand le fruit est relevé, sinon estimation. Notez vos récoltes dans le carnet pour comparer.`;
+  $('#vgBes').innerHTML = `<thead><tr><th scope="col">Fruit</th><th>Soleil</th><th class="r">Pluie idéale</th><th>Sol</th></tr></thead><tbody>` +
+    VERGER.map(c=>{ const e = ECO[c.id], R = REF[c.id]; return `<tr><th scope="row"><span class="cat-bar" style="background:${CAT_COL.verger}"></span>${esc(c.nom)}</th>
+      <td class="wrap">${e ? soleilTxt(e) : 'pas de fiche'}</td><td class="r num">${e ? pluieTxt(e) : 'pas de fiche'}</td>
+      <td class="wrap">${R && R.sol ? esc(R.sol) : e ? solEco(e) : 'pas de fiche'}</td></tr>`; }).join('') + '</tbody>';
+  $('#vgBesNote').textContent = `${ZONE[state.zone].nom} : environ ${nf0.format(Math.round(series(state.zone).mp.reduce((a,b)=>a+b,0)/50)*50)} mm de pluie et ${nf0.format(ensoleillement())} heures de soleil par an (Météo-France). Soleil et pluie : base Ecocrop de la FAO. Sol : fiche Guyane quand elle existe, sinon FAO.`;
+  $('#vgHyp').innerHTML = `<thead><tr><th scope="col">Fruit</th><th class="r">1re récolte</th><th class="r">Production</th><th class="r">Plants</th><th class="r">Récolte moyenne en Guyane</th><th class="r">Prix moyen à Cayenne</th><th class="r">Mise en place</th><th class="r">Entretien par an</th><th class="r">Travail pour 100 m²</th><th>Récolte</th><th>Ennemis</th></tr></thead><tbody>` +
     VERGER.map(c=>`<tr><th scope="row"><span class="cat-bar" style="background:${CAT_COL.verger}"></span>${esc(c.nom)}<small>${esc(FAM[c.fam]||'')}</small></th>
       <td class="r num">${c.ans < 1 ? Math.round(c.ans*12)+' mois' : nfD(c.ans)+' an'+(c.ans>=2?'s':'')}</td><td class="r num">${nfD(c.vie)} ans</td>
-      <td class="r num">${nfD(Math.round(c.d.n*10000))} /ha<span class="hbar-t small muted">${nfD(c.d.r/100)} × ${nfD(c.d.p/100)} m</span></td>
-      <td class="r num">${nf1.format(c.rdtAn)} ${Uq(c)}/m²/an</td>
+      <td class="r num">${nf0.format(Math.round(c.d.n*10000))} par hectare<span class="hbar-t small muted">${nfD(c.d.r/100)} m entre les rangs, ${nfD(c.d.p/100)} m entre les pieds</span></td>
+      <td class="r num">${parHa(c, c.rdtAn)}<span class="hbar-t small muted">${refTxt(c)}</span></td>
       <td class="r num">${nf2.format(baseEstim(c))} ${Up(c)}${DERNIER[c.id] ? `<span class="hbar-t small muted">relevé DAAF ${nf2.format(DERNIER[c.id].prix)} € le ${fd(DERNIER[c.id].d)}</span>` : '<span class="hbar-t small muted">estimation</span>'}</td>
       <td class="r num">${nf1.format(c.coutPl)} €/m²</td><td class="r num">${nf2.format(c.coutAn)} €/m²</td><td class="r num">${nf0.format(c.h)} h</td><td class="wrap">${esc(c.saison)}</td><td class="wrap">${esc(c.nuis)}</td></tr>`).join('') + '</tbody>';
 }
@@ -1232,10 +1343,10 @@ function renderPlanAnnee(){
 }
 
 /* ---------- Quand planter : réponse simple ---------- */
-const CLS_TXT = {bon:'Bon moment', pos:'Possible', evit:'À éviter'};
-function classes(arr){
+const CLS_TXT = {bon:'Bon moment', pos:'Possible', peu:'Rapporte peu', evit:'À éviter'};
+function classes(arr){ // à éviter = on perd de l'argent ou trop risqué (comme le marron du grand tableau) ; rapporte peu = moins d'un quart du meilleur moment
   const vmax = Math.max(...arr.map(x=>x.val));
-  return arr.map(x=> (x.val <= 0 || x.rentables <= 5 || x.val < .25*vmax) ? 'evit' : (x.val >= .7*vmax && x.rentables >= 8 ? 'bon' : 'pos'));
+  return arr.map(x=> (x.val <= 0 || x.rentables <= 5) ? 'evit' : x.val < .25*vmax ? 'peu' : (x.val >= .7*vmax && x.rentables >= 8 ? 'bon' : 'pos'));
 }
 function runs(ok){ // plages de semaines consécutives (l'année boucle : fin et début se rejoignent)
   const out = []; let a = -1;
@@ -1281,11 +1392,15 @@ function renderPlan(c, arr, s, bw){
         <div class="s">Vous gagnez environ ${eur(total(x.val))}${unit}${x.val < vmax*.98 ? `, contre ${eur(total(vmax))} au meilleur moment de l’année` : ', c’est aussi le meilleur moment de l’année'}.</div></div>`; }
   }
   // À éviter
-  const ev = runs(cls.map(k=>k==='evit')).sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]));
-  if (ev.length){ const r = ev[0], mid = at(Math.round((r[0]+r[1])/2));
+  const ev = runs(cls.map(k=>k==='evit')).sort((a,b)=>(b[1]-b[0])-(a[1]-a[0])), pe = runs(cls.map(k=>k==='peu')).sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]));
+  const midOf = r => at(Math.round((r[0]+r[1])/2));
+  if (ev.length){ const r = ev[0], mid = midOf(r);
     h += `<div class="pcard evit"><div class="k">À éviter</div><div class="big">Planter ${plage(r)}</div>
-      <div class="t">${esc(reasonShort(mid))}${mid.val < 0 ? ', vous perdez de l’argent' : ''}.</div>${ev.length>1 ? `<div class="s">Aussi à éviter : ${pt(ev.slice(1,3).map(plage).join(' ; '))}</div>` : ''}</div>`;
-  } else h += `<div class="pcard"><div class="k">À éviter</div><div class="big">Rien à éviter</div><div class="t">Ce légume rapporte quelle que soit la semaine de plantation dans vos conditions.</div></div>`;
+      <div class="t">${esc(reasonShort(mid))}${mid.val < 0 ? ', vous perdez de l’argent' : ', rentable seulement ' + mid.rentables + ' ans sur 10'}.</div>${ev.length>1 ? `<div class="s">Aussi à éviter : ${pt(ev.slice(1,3).map(plage).join(' ; '))}</div>` : ''}${pe.length ? `<div class="s">Rapporte peu : planter ${pt(plage(pe[0]))}</div>` : ''}</div>`;
+  } else if (pe.length){ const r = pe[0], mid = midOf(r);
+    h += `<div class="pcard peu"><div class="k">Moins bon moment</div><div class="big">Planter ${plage(r)}</div>
+      <div class="t">${esc(reasonShort(mid))}. Vous gagnez encore environ ${eur(total(mid.val))}${unit}, mais ${eur(total(vmax))} au meilleur moment.</div>${pe.length>1 ? `<div class="s">Rapporte peu aussi : planter ${pt(pe.slice(1,3).map(plage).join(' ; '))}</div>` : ''}</div>`;
+  } else h += `<div class="pcard"><div class="k">À éviter</div><div class="big">Rien à éviter</div><div class="t">Ce légume rapporte bien quelle que soit la semaine de plantation dans vos conditions.</div></div>`;
   $('#plan').innerHTML = h;
   // Calendrier de plantation : planter / récolter / mois
   const cw = n => `grid-column:${n+2}`;
@@ -1299,9 +1414,9 @@ function renderPlan(c, arr, s, bw){
   $('#ycal').innerHTML = y;
   // Semaine choisie
   const k = cls[state.week], box = document.querySelector('.choice');
-  box.classList.toggle('evit', k==='evit'); box.classList.toggle('pos', k==='pos');
+  box.classList.toggle('evit', k==='evit'); box.classList.toggle('pos', k==='pos'); box.classList.toggle('peu', k==='peu');
   $('#chK').textContent = state.week===0 ? 'Si vous plantez cette semaine' : `Si vous plantez la semaine du ${fd(weekDate(state.week))}`;
-  $('#chV').className = 'verdict ' + (k==='bon' ? 'bon' : k==='pos' ? 'pos' : 'no'); $('#chV').textContent = CLS_TXT[k];
+  $('#chV').className = 'verdict ' + (k==='bon' ? 'bon' : k==='pos' ? 'pos' : k==='peu' ? 'faible' : 'no'); $('#chV').textContent = CLS_TXT[k];
   $('#chVal').className = 'rc-big ' + (s.val<0 ? 'perte' : 'gain'); $('#chVal').textContent = eur(total(s.val)); $('#chUnit').textContent = unit.trim();
   $('#chTxt').innerHTML = (DENS[c.id] ? `<b>Planter</b> : ${esc(densTxt(c, state.surface))}.<br>` : '') + `Récolte ${plage([s.h0, s.h1])}, ${nf0.format(total(s.rdt))} kg à vendre à ${esc(s.best.m.nom)} (${nf2.format(s.best.prix)} €/kg). Rentable ${s.rentables} ans sur 10.` +
     (state.week!==bw && vmax > 0 ? `<br>Au meilleur moment, vous gagneriez environ ${eurC(total(arr[bw].val))}${unit}.` : '') +

@@ -91,6 +91,8 @@
 
 
 
+
+
   <section class="block onboard" id="onboard" hidden aria-labelledby="obTitle">
     <div class="ob-top">
       <div class="eyebrow">Bienvenue ! 3 questions pour commencer</div>
@@ -320,7 +322,8 @@
       <div>
         <div class="chart-title">Calendrier de plantation <span>touchez une semaine pour voir ce qu’elle donne</span></div>
         <div class="scroll-x"><div class="ycal" id="ycal" role="group" aria-label="Semaines de plantation"></div></div>
-        <div class="chart-legend"><span><i class="yl bon"></i>bon moment</span><span><i class="yl pos"></i>possible</span><span><i class="yl evit"></i>à éviter</span><span><i class="lbest"></i>meilleure semaine</span><span><i class="yl rec"></i>récolte de la semaine choisie</span></div>
+        <div class="chart-legend"><span><i class="yl bon"></i>bon moment</span><span><i class="yl pos"></i>possible</span><span><i class="yl peu"></i>rapporte peu</span><span><i class="yl evit"></i>à éviter (perte ou trop risqué)</span><span><i class="lbest"></i>meilleure semaine</span><span><i class="yl rec"></i>récolte de la semaine choisie</span></div>
+        <p class="small muted cal-note">Ici, les semaines de ce légume sont comparées entre elles, mauvaises années comprises. Le grand tableau compare les légumes entre eux, en euros : une semaine qui « rapporte peu » ici peut y paraître verte.</p>
       </div>
       <div class="choice">
         <div class="choice-main">
@@ -398,7 +401,8 @@
       </div>
       <div class="scroll-x"><table class="pa-top" id="vgTable"></table></div>
       <p class="small muted" id="vgNote" style="margin:0"></p>
-      <details class="more"><summary>Repères utilisés pour chaque fruit</summary><div class="inner"><div class="scroll-x"><table class="hyp" id="vgHyp"></table></div></div></details>
+      <details class="more"><summary>Repères utilisés pour chaque fruit</summary><div class="inner"><div class="scroll-x"><table class="hyp" id="vgHyp"></table></div><p class="small muted" style="margin:8px 0 0">Récolte moyenne, écartement, entretien (engrais, traitements, carburant) et heures de travail : Référentiel technico-économique de Guyane (Collectivité territoriale de Guyane, 2019), pour les fruits qui ont une fiche. Mise en place : estimation, le prix des plants varie beaucoup.</p></div></details>
+      <details class="more"><summary>Soleil, eau et sol pour chaque fruit</summary><div class="inner"><div class="scroll-x"><table class="hyp" id="vgBes"></table></div><p class="small muted" id="vgBesNote" style="margin:8px 0 0"></p></div></details>
     </section>
     </details>
     <details class="acc" id="accCarnet">
