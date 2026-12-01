@@ -1,0 +1,56 @@
+{
+ "version": 1,
+ "source": "Prix maximums de vente au détail à La Réunion fixés chaque mois par arrêté préfectoral (supercarburant sans plomb et gazole routier, €/L). Janvier à novembre 2026 : relevés de leprixducarburant.com. Décembre 2026 : presse locale du 30/11/2026.",
+ "maj": "2026-12-01",
+ "unite": "EUR/L",
+ "mois": {
+  "2026-01": {
+   "essence": 1.56,
+   "gazole": 1.23
+  },
+  "2026-02": {
+   "essence": 1.51,
+   "gazole": 1.22
+  },
+  "2026-03": {
+   "essence": 1.54,
+   "gazole": 1.25
+  },
+  "2026-04": {
+   "essence": 1.96,
+   "gazole": 1.77
+  },
+  "2026-05": {
+   "essence": 1.93,
+   "gazole": 1.83
+  },
+  "2026-06": {
+   "essence": 1.94,
+   "gazole": 1.71
+  },
+  "2026-07": {
+   "essence": 1.82,
+   "gazole": 1.53
+  },
+  "2026-08": {
+   "essence": 1.78,
+   "gazole": 1.55
+  },
+  "2026-09": {
+   "essence": 1.83,
+   "gazole": 1.68
+  },
+  "2026-10": {
+   "essence": 2.0,
+   "gazole": 1.8
+  },
+  "2026-11": {
+   "essence": 2.11,
+   "gazole": 1.69
+  },
+  "2026-12": {
+   "essence": 1.82,
+   "gazole": 1.62
+  }
+ }
+}

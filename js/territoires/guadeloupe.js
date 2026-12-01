@@ -15,6 +15,7 @@ window.TERRITOIRES.guadeloupe = {
   solDefaut:['grandeterre','grandeterre'],
   prixGros:1.0,              // les prix de Gourdeliane sont déjà des prix producteurs (ventes en gros) : aucun coefficient gros/détail
   coefPrix:0.53,             // cultures sans relevé : prix de départ de l'appli (calé sur la Guyane) x 0,53 = 0,77 x 0,69, le 0,69 étant l'écart médian Gourdeliane / Guyane sur les 16 cultures communes
+  coeurPluie:{mois:[8,9], libelle:'Septembre + octobre'},   // les deux mois les plus arrosés (normales 1991-2020), pour la carte « climat récent »
   stationSoleil:'rai',
   sources:"Pour vous conseiller, l’appli suit les prix payés aux producteurs, relevés chaque mois par la DAAF Guadeloupe au marché de Gourdeliane, la pluie, la température et le soleil mesurés par Météo-France, le prix du carburant fixé par la préfecture et la saison annoncée par la NOAA.",
   cloud:false,

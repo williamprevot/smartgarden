@@ -1391,15 +1391,15 @@ function renderClimate(){
   const stn = z.st.map(id=>STN[id]).join(' et ');
   const annR = s.mp.reduce((a,b)=>a+b,0), annN = s.np.reduce((a,b)=>a+b,0);
   const tR = s.mt.reduce((a,b)=>a+b,0)/12, tN = s.nt ? s.nt.reduce((a,b)=>a+b,0)/12 : null;
-  const wet = [3,4].reduce((a,m)=>a+s.mp[m],0), wetN = [3,4].reduce((a,m)=>a+s.np[m],0);
+  const WM = TERR.coeurPluie ? TERR.coeurPluie.mois : [3,4], wet = WM.reduce((a,m)=>a+s.mp[m],0), wetN = WM.reduce((a,m)=>a+s.np[m],0);
   const solR = s.ms.reduce((a,b)=>a+b,0), solN = s.ns.reduce((a,b)=>a+b,0), solMin = s.ms.indexOf(Math.min(...s.ms));
   $('#cTitle').textContent = 'Climat récent : ' + z.nom;
   $('#cSrc').textContent = `Relevés de ${s.label}, station${z.st.length>1?'s':''} ${stn}${z.st.length>1?' (moyenne)':''}, comparés à la normale 1991-2020.`;
   $('#climSum').innerHTML = `
     <div><span class="k">Pluie par an, 11 dernières saisons</span><span class="v">${nf0.format(annR)} mm</span><span class="s">${sgn((annR/annN-1)*100)} % par rapport à 1991-2020. De ${nf0.format(Math.min(...s.ann))} à ${nf0.format(Math.max(...s.ann))} mm selon l’année</span></div>
-    <div><span class="k">Avril + mai</span><span class="v">${nf0.format(wet)} mm</span><span class="s">${sgn((wet/wetN-1)*100)} % : le cœur de la saison des pluies ${wet>wetN*1.05?'est plus arrosé qu’avant':'reste proche de la normale'}</span></div>
+    <div><span class="k">${TERR.coeurPluie ? esc(TERR.coeurPluie.libelle) : 'Avril + mai'}</span><span class="v">${nf0.format(wet)} mm</span><span class="s">${sgn((wet/wetN-1)*100)} % : le cœur de la saison des pluies ${wet>wetN*1.05?'est plus arrosé qu’avant':'reste proche de la normale'}</span></div>
     <div><span class="k">Température moyenne</span><span class="v">${nf1.format(tR)} °C</span><span class="s">${tN!=null ? (tR>=tN?'+':'−')+nf1.format(Math.abs(tR-tN))+' °C par rapport à 1991-2020' : 'pas de normale publiée pour comparer'}${s.hot?'. Année la plus chaude : '+s.hot.y:''}</span></div>
-    <div><span class="k">Soleil par an</span><span class="v">${nf0.format(solR)} h</span><span class="s">${sgn((solR/solN-1)*100)} % par rapport à 1991-2020. Le moins de soleil : ${MOIS[solMin]} (${nf0.format(s.ms[solMin])} h), mesuré à Cayenne-Rochambeau</span></div>`;
+    <div><span class="k">Soleil par an</span><span class="v">${nf0.format(solR)} h</span><span class="s">${sgn((solR/solN-1)*100)} % par rapport à 1991-2020. Le moins de soleil : ${MOIS[solMin]} (${nf0.format(s.ms[solMin])} h), mesuré à ${esc((TERR.stations && TERR.stations[TERR.stationSoleil || 'cay']) || 'Cayenne-Rochambeau')}</span></div>`;
   const mx = Math.max(...s.maxp);
   $('#climTable').innerHTML = `<thead><tr><th>Mois</th><th class="r">Pluie (11 saisons)</th><th style="width:34%">mm</th><th class="r">Écart 1991-2020</th><th class="r">Année sèche à humide</th><th class="r">T° moy.</th><th class="r">T° max</th><th class="r">Soleil</th><th class="r">Humidité (est.)</th><th class="r">Attendu ${esc(ENSO.prevision ? ENSO.prevision.libelle : '')}</th></tr></thead><tbody>` +
     s.mp.map((p,i)=>{ const dv = (p/s.np[i]-1)*100, ex = expectedMonth(((i - START.getMonth()) % 12 + 12) % 12);

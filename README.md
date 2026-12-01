@@ -34,11 +34,13 @@ index.html               — la page (structure uniquement)
 css/styles.css           — tous les styles
 js/app.js                — calculs et affichage (modèle climat, marchés, fruits, rotation, carnet…)
                            généré depuis la page maître de l'artifact ; css/styles.css et index.html aussi
-js/territoires/*.js      — tout ce qui est propre à un territoire (Guyane prête, Guadeloupe en brouillon) : voir TERRITOIRES.md
+js/territoires/*.js      — tout ce qui est propre à un territoire (Guyane prête, Guadeloupe, Martinique et La Réunion en brouillon) : voir TERRITOIRES.md
 js/cloud.js              — comptes et sauvegarde en ligne (Supabase)
 js/config.js             — les 2 clés Supabase à renseigner
 data/*.json              — archives de départ : climat, carburant, El Niño, mercuriales
 data/guadeloupe/*.json    — mêmes archives pour la Guadeloupe (brouillon, non visible dans l'appli)
+data/martinique/*.json    — idem pour la Martinique (brouillon, prix à saisir)
+data/reunion/*.json       — idem pour La Réunion (brouillon, un seul relevé de prix)
 outils/importer_mercuriales.py — ajoute les PDF de mercuriales DAAF à data/mercuriales.json
 sw.js                    — fonctionnement hors connexion
 manifest.webmanifest     — installation sur téléphone

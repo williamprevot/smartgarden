@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "source": "DAAF Martinique : mercuriales mensuelles du marché du Parc Floral (Fort-de-France) et de Dillon. Pas encore lues : les PDF de la DAAF ne s'ouvrent pas avec les outils de l'appli.",
+ "maj": "2026-12-01",
+ "unite": "€/kg",
+ "notes": "Aucun relevé pour l'instant : les prix de départ de l'appli sont ceux de la Guyane multipliés par le coefficient de la Guadeloupe. À remplacer par les relevés du Parc Floral dès qu'ils sont saisis.",
+ "marches": {
+  "parcfloral": "Marché du Parc Floral (Fort-de-France)"
+ },
+ "correspondance": {},
+ "releves": []
+}

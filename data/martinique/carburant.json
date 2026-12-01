@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "source": "Prix maximums de vente au détail en Martinique fixés chaque mois par arrêté préfectoral (supercarburant sans plomb et gazole routier, €/L). Décembre 2026 : préfecture de Martinique du 30/11/2026 et Martinique La 1ère. Janvier à novembre : relevés de leprixducarburant.com et presse locale. Août 2026 manque.",
+ "maj": "2026-12-01",
+ "unite": "EUR/L",
+ "mois": {
+  "2026-01": {
+   "essence": 1.64,
+   "gazole": 1.53
+  },
+  "2026-02": {
+   "essence": 1.67,
+   "gazole": 1.6
+  },
+  "2026-03": {
+   "essence": 1.69,
+   "gazole": 1.64
+  },
+  "2026-04": {
+   "essence": 1.86,
+   "gazole": 1.95
+  },
+  "2026-05": {
+   "essence": 1.96,
+   "gazole": 2.09
+  },
+  "2026-06": {
+   "essence": 1.99,
+   "gazole": 2.09
+  },
+  "2026-07": {
+   "essence": 1.91,
+   "gazole": 1.9
+  },
+  "2026-09": {
+   "essence": 1.9,
+   "gazole": 2.08
+  },
+  "2026-10": {
+   "essence": 2.1,
+   "gazole": 2.27
+  },
+  "2026-11": {
+   "essence": 2.15,
+   "gazole": 2.24
+  },
+  "2026-12": {
+   "essence": 1.79,
+   "gazole": 2.07
+  }
+ }
+}
