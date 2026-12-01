@@ -51,7 +51,7 @@ const CULTURES = [
   {id:'concombre_torchon',nom:'Concombre torchon (papangaye)',cat:'fruit',lune:'haut',cycle:70,recS:8,rdt:3.0,prix:3.0,cout:.8,anim:0.3,nuis:'chrysomèles, mouches des cucurbitacées, rats, agoutis',pluieMax:300,besoin:120,sP:.5,sS:.6,sH:.5,tmin:22,tmax:32,tcrit:35,amp:.9,paques:true,abri:false},
   {id:'sorossi',nom:'Sorossi (margose)',cat:'fruit',lune:'haut',cycle:60,recS:10,rdt:2.0,prix:4.5,cout:.8,anim:0.3,nuis:'mouches des cucurbitacées, chrysomèles, rats, agoutis',pluieMax:300,besoin:120,sP:.5,sS:.6,sH:.5,tmin:22,tmax:32,tcrit:35,amp:.8,paques:true,abri:false},
   {id:'poivron',nom:'Poivron',cat:'fruit',lune:'haut',cycle:120,recS:8,rdt:2.5,prix:6.5,cout:4.5,anim:0.3,nuis:'oiseaux, rats, mouches des fruits, acariens',pluieMax:200,besoin:130,sP:.8,sS:.7,sH:.7,tmin:21,tmax:29,tcrit:33,amp:1.2,paques:false,abri:true},
-  {id:'aubergine',nom:'Aubergine',cat:'fruit',lune:'haut',cycle:100,recS:10,rdt:4.0,prix:4.0,cout:3.5,anim:0.3,nuis:'chenilles foreuses, acariens',pluieMax:300,besoin:130,sP:.5,sS:.6,sH:.5,tmin:22,tmax:32,tcrit:35,amp:.9,paques:true,abri:true},
+  {id:'aubergine',nom:'Aubergine',cat:'fruit',lune:'haut',cycle:100,recS:10,rdt:5.6,prix:4.0,cout:3.5,anim:0.3,nuis:'chenilles foreuses, acariens',pluieMax:300,besoin:130,sP:.5,sS:.6,sH:.5,tmin:22,tmax:32,tcrit:35,amp:.9,paques:true,abri:true},
   {id:'gombo',nom:'Gombo',cat:'fruit',lune:'haut',cycle:55,recS:10,rdt:1.8,prix:7.0,cout:2.5,anim:.08,nuis:'pucerons, punaises',pluieMax:350,besoin:120,sP:.3,sS:.5,sH:.3,tmin:24,tmax:33,tcrit:36,amp:.8,paques:false,abri:false},
   {id:'oseille',nom:'Oseille de Guinée',cat:'fruit',lune:'haut',cycle:120,recS:6,rdt:.8,prix:5.0,cout:.4,anim:.06,nuis:'cochenilles, chenilles',pluieMax:300,besoin:110,sP:.5,sS:.4,sH:.5,tmin:22,tmax:33,tcrit:36,amp:1.3,paques:false,abri:false},
   {id:'piment',nom:'Piment fort',cat:'fruit',lune:'haut',cycle:110,recS:16,rdt:1.2,prix:12.0,cout:3.5,anim:0.17,nuis:'oiseaux, mouches des fruits',pluieMax:250,besoin:120,sP:.6,sS:.6,sH:.6,tmin:22,tmax:30,tcrit:34,amp:.9,paques:false,abri:true},
@@ -247,6 +247,7 @@ const REF = TERR.marcheRef; // marché de référence pour les prix et les saiso
 const IDX = [1.00,0.97,0.95,1.05,1.16,1.22,1.14,1.00,0.88,0.84,0.87,0.96];
 const IDXM = IDX.reduce((a,b)=>a+b,0)/12;
 const ABRI_AN = 3.0, ABRI_RDT = 1.3, FRET_KG = 1.6, ELAST = 0.4;
+const ABRI_ANIM = .65; // sous serre, pertes aux champs plus faibles : référentiel 2019, tomate 20 % au lieu de 30 % (x0,67), piment 10 % au lieu de 17 % (x0,59)
 let ALEA = 0.15; // aléa de marché, recalculé sur les mercuriales dès qu'il y a assez de relevés
 const PRESSION = {faible:.5, moyenne:1, forte:1.6};
 /* Près de la forêt (« Beaucoup ») : biches, cochons-bois (pécaris), agoutis et rats mangent bien plus de récolte, et les mouches des fruits piquent presque tout
@@ -521,7 +522,7 @@ function simulate(c, p, k){
     const lo = Math.min(.5, c.sL*Math.max(0, 1 - cl.soleil*(abri?.85:1)/c.sol));
     sp += wt*lp; sh += wt*lh; ss += wt*ls; st += wt*lt; so += wt*lo; ws += wt;
   }
-  const L = {pluie:sp/ws, hum:sh/ws, sec:ss/ws, chaleur:st/ws, soleil:so/ws, anim:pertesAnimaux(c)};
+  const L = {pluie:sp/ws, hum:sh/ws, sec:ss/ws, chaleur:st/ws, soleil:so/ws, anim:pertesAnimaux(c)*(abri?ABRI_ANIM:1)};
   const rdtPot = eff(c,'rdt')*(abri?ABRI_RDT:1)*SOILFX.rdt*(PERSO_F[c.id] ? PERSO_F[c.id].f : 1);
   const rdt = Math.max(.03*rdtPot, rdtPot*(1-L.pluie)*(1-L.hum)*(1-L.sec)*(1-L.chaleur)*(1-L.soleil)*(1-L.anim)*rotation(c,p).f);
   return {g,h0,h1,occ:h1-p+1,L,rdt,rdtPot,irrMm,abri,irrig};
@@ -1061,7 +1062,7 @@ function renderNow(){
   $('#avoidList').innerHTML = cand.length ? cand.map(x=>`<li><button type="button" class="acard" data-crop="${x.now.c.id}" style="--cc:${CAT_COL[x.now.c.cat]}">
       <span class="rc-top"><span class="a-name">${esc(x.now.c.nom)}</span><span class="cat-tag">${esc(CATS[x.now.c.cat].nom)}</span></span>
       <span class="a-why">${esc(reasonShort(x.now))}</span>
-      <span class="a-best">Meilleure période : vers le <b>${fd(weekDate(x.bw))}</b></span>
+      <span class="a-best">Meilleure période pour planter : vers le <b>${fd(weekDate(x.bw))}</b></span>
       <span class="a-cmp">${eurC(total(x.best.val))} au lieu de ${eurC(total(x.now.val))}${parMois?' par mois':''}</span>
       ${satChip(x.now)}
     </button></li>`).join('')
@@ -1097,7 +1098,7 @@ function renderHeat(){
     ${mn<0?`<span class="sw"><i style="background:var(--n5)"></i><i style="background:var(--n3)"></i><i style="background:var(--n1)"></i></span><span>perte jusqu'à <b class="perte">${eur(mn)}</b></span>`:''}
     <span class="sw"><i style="background:var(--cell-0)"></i></span><span>≈ 0 (moins de ${eur(seuilZero(Math.max(mx, -mn)))})</span>
     <span class="sw"><i style="background:var(--p1)"></i><i style="background:var(--p3)"></i><i style="background:var(--p5)"></i></span><span>gain jusqu'à <b class="gain">${eur(mx)}</b></span>
-    <span><span class="bestmk"></span>meilleure semaine</span>`;
+    <span><span class="bestmk"></span>meilleure semaine pour planter</span>`;
 }
 function markHeatSel(){
   document.querySelectorAll('#heat .c.sel').forEach(el=>el.classList.remove('sel'));
@@ -1222,7 +1223,7 @@ function renderPlanAnnee(){
 }
 
 /* ---------- Quand planter : réponse simple ---------- */
-const CLS_TXT = {bon:'Bon moment', pos:'Possible', evit:'À éviter'};
+const CLS_TXT = {bon:'Bon moment pour planter', pos:'Planter : possible', evit:'Planter : à éviter'};
 function classes(arr){
   const vmax = Math.max(...arr.map(x=>x.val));
   return arr.map(x=> (x.val <= 0 || x.rentables <= 5 || x.val < .25*vmax) ? 'evit' : (x.val >= .7*vmax && x.rentables >= 8 ? 'bon' : 'pos'));
@@ -1257,13 +1258,13 @@ function renderPlan(c, arr, s, bw){
     const same = inRun(main.r, wk) || inRun(rr, main.pk);
     h += `<div class="pcard kg"><div class="k">Plus grosse récolte</div><div class="big">Planter ${plage(rr)}</div>
       <div class="t">Environ <b>${nf0.format(total(arr[wk].rdt))} kg</b> pour ${nf0.format(state.surface)} m², récoltés ${pt(plage([arr[wk].h0, arr[wk].h1]))}</div>
-      <div class="s">${same ? 'C’est aussi la période du meilleur bénéfice.' : `Mais à ce moment-là, tout le monde récolte et les prix baissent : vous gagnez environ ${eur(total(arr[wk].val))}${unit}, moins qu’au meilleur moment.`}</div></div>`;
+      <div class="s">${same ? 'C’est aussi la période de plantation du meilleur bénéfice.' : `Mais à ce moment-là, tout le monde récolte et les prix baissent : vous gagnez environ ${eur(total(arr[wk].val))}${unit}, moins qu’en plantant au meilleur moment.`}</div></div>`;
   }
   // À éviter
   const ev = runs(cls.map(k=>k==='evit')).sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]));
   if (ev.length){ const r = ev[0], mid = at(Math.round((r[0]+r[1])/2));
     h += `<div class="pcard evit"><div class="k">À éviter</div><div class="big">Planter ${plage(r)}</div>
-      <div class="t">${esc(reasonShort(mid))}${mid.val < 0 ? ', vous perdez de l’argent' : ''}.</div>${ev.length>1 ? `<div class="s">Aussi à éviter : ${pt(ev.slice(1,3).map(plage).join(' ; '))}</div>` : ''}</div>`;
+      <div class="t">${esc(reasonShort(mid))}${mid.val < 0 ? ', vous perdez de l’argent' : ''}.</div>${ev.length>1 ? `<div class="s">Aussi à éviter pour planter : ${pt(ev.slice(1,3).map(plage).join(' ; '))}</div>` : ''}</div>`;
   } else h += `<div class="pcard"><div class="k">À éviter</div><div class="big">Rien à éviter</div><div class="t">Ce légume rapporte quelle que soit la semaine de plantation dans vos conditions.</div></div>`;
   $('#plan').innerHTML = h;
   // Calendrier de plantation : planter / récolter / mois
@@ -1283,7 +1284,7 @@ function renderPlan(c, arr, s, bw){
   $('#chV').className = 'verdict ' + (k==='bon' ? 'bon' : k==='pos' ? 'pos' : 'no'); $('#chV').textContent = CLS_TXT[k];
   $('#chVal').className = 'rc-big ' + (s.val<0 ? 'perte' : 'gain'); $('#chVal').textContent = eur(total(s.val)); $('#chUnit').textContent = unit.trim();
   $('#chTxt').innerHTML = (DENS[c.id] ? `<b>Planter</b> : ${esc(densTxt(c, state.surface))}.<br>` : '') + `Récolte ${plage([s.h0, s.h1])}, ${nf0.format(total(s.rdt))} kg à vendre à ${esc(s.best.m.nom)} (${nf2.format(s.best.prix)} €/kg). Gain positif ${s.rentables} fois sur 10.` +
-    (state.week!==bw && vmax > 0 ? `<br>Au meilleur moment, vous gagneriez environ ${eurC(total(arr[bw].val))}${unit}.` : '') +
+    (state.week!==bw && vmax > 0 ? `<br>En plantant au meilleur moment, vous gagneriez environ ${eurC(total(arr[bw].val))}${unit}.` : '') +
     (()=>{ const r = saturation(s); return r.on ? `<br><b>Alerte marché saturé.</b> ${esc(satText(s, r))}. ${esc(satAlt(s, r))}` : ''; })();
   $('#goBest').hidden = state.week===bw;
   $('#moreSum').textContent = `Tous les chiffres pour une plantation la semaine du ${fd(weekDate(state.week))}`;
@@ -1299,7 +1300,7 @@ function renderDetail(){
   $('#dTitle').textContent = `${c.nom} : quand planter ?`;
   renderPlan(c, arr, s, bw);
   $('#dSow').innerHTML = moonSVG(moonAge(sowDay(c,state.week).d),16) + ' ' + esc(sowLine(s));
-  const bestLbl = state.week===bw ? 'c’est la meilleure semaine de l’année' : `meilleure semaine : celle du ${fd(weekDate(bw))}`;
+  const bestLbl = state.week===bw ? 'c’est la meilleure semaine de l’année pour planter' : `meilleure semaine pour planter : celle du ${fd(weekDate(bw))}`;
   const mP20 = state.metric==='mois' ? s.parMoisP20 : s.margeP20;
   const marg = s.best.prix > 0 ? 1 - s.prixRevient/s.best.prix : 0;
   $('#kpis').innerHTML = `

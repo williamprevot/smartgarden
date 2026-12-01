@@ -25,6 +25,28 @@ Quand un territoire est vraiment prêt, on passe `pret:true` dans son fichier. I
 5. Ajouter `<script src="js/territoires/<nom>.js" defer></script>` dans `index.html` et le fichier dans `COQUILLE` de `sw.js`.
 6. Tester : `?t=<nom>&test=1`, puis comparer avec la Guyane pour vérifier qu'elle n'a pas bougé.
 
+## Guyane : calage des légumes-fruits sur le référentiel (1er décembre 2026)
+
+Source : référentiel technico-économique de la chambre d'agriculture de Guyane et du CT Guyane, version du 19 novembre 2018 (fiches pages 11 à 39).
+Le référentiel donne un rendement vendu par are et par cycle, un prix gros et détail de 2019, des charges et un temps de travail. Sa « marge brute » est
+rendement × prix − charges, sans le travail du producteur.
+
+| Légume (plein champ) | Rendement référentiel | Rendement de l'appli, meilleure semaine, pression moyenne | Travail référentiel | Revenu horaire d'après le référentiel (prix gros) |
+|---|---|---|---|---|
+| Aubergine | 4,7 kg/m² (20 semaines) | 2,7 kg/m² (avant : 1,9) | 42 h pour 100 m² | 17 €/h |
+| Tomate | 2,15 kg/m² (15 semaines) | 1,9 kg/m² | 35 h pour 100 m² | 15 €/h |
+| Piment | 2,25 kg/m² (30 semaines) | 0,65 kg/m² | 47 h pour 100 m² | 15 €/h |
+| Concombre | 1,65 kg/m² (11 semaines) | 2,1 kg/m² | 22 h pour 100 m² | 7 €/h |
+
+Ce qui a été changé en v19 : la serre réduit les pertes dues aux animaux (référentiel : 20 % au lieu de 30 % pour la tomate, 10 % au lieu de 17 % pour le piment, soit un facteur 0,65 dans `ABRI_ANIM`),
+et le rendement de base de l'aubergine passe de 4,0 à 5,6 kg/m² (l'appli donnait la moitié du référentiel).
+
+Ce qui n'a pas été changé, et pourquoi :
+- Piment fort : l'appli utilise un prix de 10 €/kg (mercuriales DAAF) contre 3,75 à 5,45 dans le référentiel, qui mélange piments forts et végétariens. Garder un rendement plus bas évite de compter deux fois la différence.
+- Tomate sous serre : le référentiel compte 25 semaines de culture contre 15 en plein champ, pour 1,47 fois plus de récolte. L'appli garde le même cycle dans les deux modes et un facteur de rendement de 1,3 (`ABRI_RDT`). Elle ne peut pas distinguer les deux durées. À recaler avec des récoltes réelles sous serre.
+- Le référentiel ne donne aucune fiche sous serre pour l'aubergine, le concombre ou le poivron : leurs chiffres sous abri sont une extrapolation de la tomate.
+- Temps de travail payé au SMIC : c'est ce qui rend ocre la tomate, le concombre et le piment en plein champ. Le référentiel ne compte pas ce travail.
+
 ## Guadeloupe : où on en est (1er décembre 2026)
 
 ### Réel et contrôlé

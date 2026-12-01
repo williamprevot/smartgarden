@@ -318,7 +318,7 @@
       <div>
         <div class="chart-title">Calendrier de plantation <span>touchez une semaine pour voir ce qu’elle donne</span></div>
         <div class="scroll-x"><div class="ycal" id="ycal" role="group" aria-label="Semaines de plantation"></div></div>
-        <div class="chart-legend"><span><i class="yl bon"></i>bon moment</span><span><i class="yl pos"></i>possible</span><span><i class="yl evit"></i>à éviter</span><span><i class="lbest"></i>meilleure semaine</span><span><i class="yl rec"></i>récolte de la semaine choisie</span></div>
+        <div class="chart-legend"><span><i class="yl bon"></i>bon moment pour planter</span><span><i class="yl pos"></i>possible</span><span><i class="yl evit"></i>à éviter</span><span><i class="lbest"></i>meilleure semaine pour planter</span><span><i class="yl rec"></i>récolte de la semaine choisie</span></div>
       </div>
       <div class="choice">
         <div class="choice-main">
@@ -327,7 +327,7 @@
           <div class="choice-txt" id="chTxt"></div>
           <div class="sowday" id="dSow"></div>
         </div>
-        <div class="choice-btns"><button type="button" class="btn ghost" id="goBest">Voir la meilleure semaine</button><button type="button" class="btn" id="jePlante">Je plante cette semaine-là</button></div>
+        <div class="choice-btns"><button type="button" class="btn ghost" id="goBest">Voir la meilleure semaine pour planter</button><button type="button" class="btn" id="jePlante">Je plante cette semaine-là</button></div>
       </div>
       <div>
         <div class="chart-title">Voisins et rotation <span>pour éviter les insectes et les maladies, et profiter de ce que la culture d’avant laisse dans la terre</span></div>
@@ -349,7 +349,7 @@
           <div class="rainstrip" id="rain"></div>
           <div class="rainstrip sunstrip" id="sun"></div>
         </div>
-        <div class="chart-legend"><span><i class="lb"></i>gain, année normale</span><span><i class="ln"></i>perte, année normale</span><span><i class="lp"></i>année difficile (4 années sur 5 font mieux)</span><span><i class="lbest"></i>meilleure semaine</span><span><i class="lr"></i>pluie moyenne de la semaine, 11 dernières saisons</span><span><i class="ls"></i>soleil moyen par jour (Cayenne-Rochambeau)</span></div>
+        <div class="chart-legend"><span><i class="lb"></i>gain, année normale</span><span><i class="ln"></i>perte, année normale</span><span><i class="lp"></i>année difficile (4 années sur 5 font mieux)</span><span><i class="lbest"></i>meilleure semaine pour planter</span><span><i class="lr"></i>pluie moyenne de la semaine, 11 dernières saisons</span><span><i class="ls"></i>soleil moyen par jour (Cayenne-Rochambeau)</span></div>
       </div>
       <div class="two">
         <div>
@@ -437,7 +437,7 @@
     <section class="block" id="annee">
       <div class="block-head">
         <h2>Calendrier de l'année</h2>
-        <p>Une ligne par légume, une case par semaine de plantation. Vert : ça rapporte, d’autant plus que c’est foncé. Ocre : ça fait perdre de l'argent. Cercle jaune : la meilleure semaine. Touchez une case pour voir le détail.</p>
+        <p>Une ligne par légume, une case par semaine de plantation. Vert : ça rapporte, d’autant plus que c’est foncé. Ocre : ça fait perdre de l'argent. Cercle jaune : la meilleure semaine pour planter. Chaque case est une semaine de plantation, la récolte vient plus tard. Touchez une case pour voir le détail.</p>
       </div>
       <div class="legend" id="heatLegend"></div>
       <div class="scroll-x"><div class="heat" id="heat" role="group" aria-label="Marge attendue par culture et semaine de plantation"></div></div>
@@ -480,7 +480,7 @@
             <li><b>Climat et saison annoncée.</b> Chaque semaine de plantation est simulée avec la pluie, les températures et l'ensoleillement réellement mesurés pendant chacune des onze dernières saisons dans votre zone (depuis septembre 2015). Quand la NOAA annonce un épisode El Niño ou La Niña, les saisons passées qui lui ressemblent comptent davantage pour les récoltes des mois concernés. Chaque saison est combinée à trois situations de marché (prix bas, normal, haut) : l'appli affiche la moyenne, l'année difficile (seulement 1 année sur 5 fait moins bien) et « gain positif N fois sur 10 ». Ce dernier chiffre est une simulation : sur l'ensemble des cas calculés (les onze saisons climatiques réelles, trois situations de marché et trois niveaux d'attaque des animaux), c'est la part où le gain reste positif, ramenée sur 10. Ce n'est pas la comptabilité des dix dernières années.</li>
             <li><b>Durée de culture.</b> Durée de référence en bonnes conditions, allongée quand le ciel est couvert ou quand la température sort de la plage idéale.</li>
             <li><b>Sol.</b> D'après la géologie du BRGM, chaque lieu a un sol de terre haute (socle ferrallitique ou sable blanc de savane) et un sol de terre basse (argile marine, pégasse ou alluvions). La part de la parcelle en terre basse mélange les deux : un sol mal drainé aggrave l'excès de pluie, un sable sèche plus vite et demande plus d'eau.</li>
-            <li><b>Rendement.</b> Rendement de référence, réduit semaine par semaine par l'excès de pluie, l'humidité (maladies), le manque d'eau sans irrigation, la chaleur et le manque de soleil (les légumes-fruits et les courges en demandent beaucoup, les légumes-feuilles moins, la dachine et le gingembre supportent l'ombre, et sous abri le plastique retient une partie de la lumière), puis par les animaux et ravageurs et par la rotation : une solanacée replantée moins de deux ans après une autre au même endroit risque le flétrissement bactérien. Les rendements de départ sont calés sur le référentiel technico-économique agricole de Guyane (chambre d'agriculture et CT Guyane, 2019), et les pertes au champ sur celles qu'il relève culture par culture. Près de la forêt, l'appli ajoute les dégâts du gibier (agouti, pakira, cochon-bois, biche, rats) et des mouches des fruits pour les cultures concernées, avec une perte totale plafonnée à 75 %.</li>
+            <li><b>Rendement.</b> Rendement de référence, réduit semaine par semaine par l'excès de pluie, l'humidité (maladies), le manque d'eau sans irrigation, la chaleur et le manque de soleil (les légumes-fruits et les courges en demandent beaucoup, les légumes-feuilles moins, la dachine et le gingembre supportent l'ombre, et sous abri le plastique retient une partie de la lumière), puis par les animaux et ravageurs (sous abri, un tiers de pertes en moins : le référentiel compte 20 % au lieu de 30 % pour la tomate) et par la rotation : une solanacée replantée moins de deux ans après une autre au même endroit risque le flétrissement bactérien. Les rendements de départ sont calés sur le référentiel technico-économique agricole de Guyane (chambre d'agriculture et CT Guyane, 2019), et les pertes au champ sur celles qu'il relève culture par culture. Près de la forêt, l'appli ajoute les dégâts du gibier (agouti, pakira, cochon-bois, biche, rats) et des mouches des fruits pour les cultures concernées, avec une perte totale plafonnée à 75 %.</li>
             <li><b>Prix.</b> Prix de référence multiplié par la saisonnalité : rareté en grande saison des pluies, abondance en saison sèche, hausse avant Pâques et Pentecôte pour les légumes du bouillon d'awara. Le prix réagit aussi à la production : quand la météo fait chuter les récoltes de tous, il monte, et il baisse quand tout le monde récolte bien (élasticité 0,4). S'y ajoute un aléa de marché de ±15 % (surproduction, arrivages d'importation). Les mercuriales hebdomadaires de la DAAF remplacent ces estimations : prix moyen de chaque légume en Guyane, puis écart de prix relevé entre Cayenne centre, les marchés producteurs de l'île de Cayenne, Kourou et Saint-Laurent. Dès qu'il y a assez de semaines, l'aléa est mesuré sur les relevés. Les relevés DAAF sont des prix de détail : pour les légumes, l'appli retient 77 % de ce prix, le rapport moyen entre prix de gros et prix de détail du référentiel, car c'est ce que touche le producteur. Entre deux cultures sur une même planche, deux semaines de préparation du sol sont comptées dans le gain par mois.</li>
             <li><b>Marché et transport.</b> Distance par la route entre votre exploitation et chaque marché, allers-retours pendant la récolte, consommation de votre véhicule, prix du carburant prévu à la date de récolte (prix préfectoral du mois + tendance des cinq dernières années), usure du véhicule et frais de place. L'appli retient le marché qui vous laisse le plus d'argent.</li>
             <li><b>Marché saturé.</b> Quand beaucoup de producteurs récoltent le même légume, son prix baisse. L'appli le signale si la récolte tombe à une période où le prix est d'habitude au moins 8 % sous sa moyenne de l'année, ou si le dernier relevé DAAF est au moins 12 % sous celui des semaines précédentes. Elle propose alors une autre semaine de plantation ou un autre légume qui se vendra mieux à ce moment-là.</li>
@@ -492,6 +492,7 @@
           </ol>
           <h3>Limites</h3>
           <ul>
+            <li>Votre temps de travail est payé au SMIC dans le calcul, ce que ne fait pas le référentiel de la chambre d'agriculture. En plein champ, ses propres chiffres donnent environ 15 € de l'heure pour la tomate et le piment, 17 € pour l'aubergine et 7 € seulement pour le concombre. Un légume affiché en perte peut donc laisser un revenu correct si vous ne comptez pas votre travail (réglage « Votre temps de travail », « Non compté »).</li>
             <li>Rendements, coûts et pertes animales sont des estimations : ajustez-les avec vos chiffres. Les prix viennent des mercuriales DAAF pour chaque légume relevé. Certaines cultures n'ont pas de fiche dans le référentiel : leurs chiffres sont des repères à confirmer.</li>
             <li>Vérifiez que vos débouchés peuvent absorber les volumes, surtout pour les légumes-feuilles, et réglez la part de la récolte vendue. Le gain par mois suppose que tout se vend au prix relevé : un marché local absorbe peu de persil ou de ciboule par semaine. Ne multipliez pas le gain d'un mois par douze, et ne plantez pas 1000 m² d'un seul légume sans acheteur identifié.</li>
             <li>Si beaucoup d'agriculteurs plantent la même culture la même semaine, le prix à la récolte baissera. Étalez vos semis et variez les cultures.</li>
