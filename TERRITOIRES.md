@@ -175,3 +175,12 @@ Ce qui a changé en v25 :
 - Autres légumes : aucune valeur de rendement, de coût ou de cycle n'a été changée.
 
 Rendements réels, hors Guyane : l'enquête sur les pratiques culturales en légumes de la DAAF de Guadeloupe (document essentiel_pkleg22.pdf) relève 12 t/ha pour la tomate, 9 pour la laitue et la cive, 7 pour le giraumon et 15 pour le melon. Les rendements du référentiel et de l'appli sont donc plutôt des bons rendements que des moyennes.
+
+## Ce qui s'applique à tous les territoires (v21 à v27)
+
+Le code (`index.html`, `js/app.js`, `js/pro.js`, `js/tour.js`, `css/styles.css`) est commun : tout ce qui suit est donc déjà actif en Guadeloupe, en Martinique et à La Réunion (vérifié dans Chrome avec `?t=<nom>&test=1`).
+- Visite guidée de la première connexion, gratuit / Pro, logo et pied de page (le nom du territoire vient du fichier du territoire), « Pour planter » dans les libellés.
+- Tableau « Et avec une autre façon de cultiver ? » dans le détail de chaque légume, meilleures semaines de chaque culture dans le calendrier.
+- Texte de méthode : les phrases propres à la Guyane (chiffres du référentiel, mises à jour automatiques, sources, distances routières) portent `data-seul="guyane"`. Les territoires voient à la place des sources tirées de leurs propres fichiers (`#srcPrixTerr`, `#srcClimTerr`, `#srcEnsoTerr`) et la mention « distances estimées ».
+- Les trois nouveaux territoires héritent aussi des recalages de rendement, de cycle (tomate : 85 jours) et de travail (abri : +25 %) faits sur la Guyane. Ce sont des repères provisoires tant que la chambre d'agriculture locale n'a pas fourni son référentiel.
+- À faire quand un territoire devient prêt : le libellé « Prix moyen à Cayenne » du réglage avancé, et la ligne « Prochains prix » du pied de page (`majJour` dans le fichier du territoire).

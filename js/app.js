@@ -660,7 +660,7 @@ function renderFacons(c){
   else lead = 'Votre façon de cultiver est la plus rentable pour ce légume.';
   el.innerHTML = `<div class="chart-title">Et avec une autre façon de cultiver ?</div><p class="small" style="margin:0 0 8px">${lead}</p>
     <div class="scroll-x"><table><thead><tr><th>Façon</th><th>Planter vers le</th><th class="r">Gain par mois</th><th class="r">Sur la culture</th></tr></thead><tbody>` +
-    rows.map(r=>`<tr class="${r===best && best.parMois>0 ? 'best' : ''}"><td>${r.court}${r.cur?'<span class="badge est">votre choix</span>':''}</td><td class="nw">${fd(weekDate(r.w))}</td><td class="r num nw ${r.parMois<0?'perte':'gain'}">${eur(total(r.parMois))}<span class="small muted fac-s">gagnant ${r.rent} ans sur 10</span></td><td class="r num nw ${r.marge<0?'perte':'gain'}">${eur(total(r.marge))}</td></tr>`).join('') +
+    rows.map(r=>`<tr class="${r===best && best.parMois>0 ? 'best' : ''}"><td>${r.court}${r.cur?'<span class="badge est">votre choix</span>':''}</td><td class="nw">${fd(weekDate(r.w))}</td><td class="r num nw ${r.parMois<0?'perte':'gain'}">${eur(total(r.parMois))}<span class="small muted fac-s">gagnant ${r.rent} an${r.rent>1?'s':''} sur 10</span></td><td class="r num nw ${r.marge<0?'perte':'gain'}">${eur(total(r.marge))}</td></tr>`).join('') +
     `</tbody></table></div>${c.abri ? '' : '<p class="small muted" style="margin:6px 0 0">Ce légume pousse mal sous abri.</p>'}`;
 }
 function computeAll(){
@@ -1538,6 +1538,12 @@ function renderFooter(){
   let ed = majs.length ? `Mise à jour le ${dd(majs[majs.length-1])}.` : '';
   if (TERR.majJour !== undefined){ const d = new Date(); d.setHours(12,0,0,0); do { d.setDate(d.getDate()+1); } while (d.getDay() !== TERR.majJour); ed += ` Prochains prix le ${JOURS[d.getDay()]} ${fd(d)}`.replace(/\.$/, '') + '.'; }
   const cell = (k, v) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`;
+  if ($('#srcClimTerr')){ // sources des territoires autres que la Guyane, tirées de leurs fichiers de données
+    const nr = (OFFICIEL.releves||[]).length;
+    $('#srcPrixTerr').textContent = nr ? `Prix : relevés de la DAAF ${TERR.de.replace(/^de /, '')} jusqu'au ${dd(rel[rel.length-1])}.` : `Prix : estimés à partir de la Guyane, faute de relevé local pour l'instant.`;
+    $('#srcClimTerr').textContent = 'Climat : ' + (CLIMAT.source || 'relevés Météo-France');
+    $('#srcEnsoTerr').textContent = (ENSO && ENSO.source ? 'El Niño et La Niña : ' + ENSO.source + ' ' : '') + (CARBU.source ? 'Carburant : ' + CARBU.source : '');
+  }
   $('#ftNom').textContent = nom; $('#ftEd').textContent = ed.trim(); $('#ftCopy').textContent = `© ${an} ${nom}`;
   $('#ftGrid').innerHTML = cell('Prix des marchés', rel.length ? dd(rel[rel.length-1]) : 'estimations') + cell('Météo', moisAbs(sc.E)) +
     cell('Carburant', lastC ? moisCle(lastC) : '') + (ENSO && ENSO.prevision && ENSO.maj ? cell('Saison annoncée', moisCle(ENSO.maj.slice(0,7))) : '');
@@ -1646,6 +1652,8 @@ function appliquerArchives({climat:cj, mercuriales:mj, carburant:fj, enso:ej}){
   if (changed){ const keep = state.week; update(); state.week = keep; renderDetail(); markHeatSel(); }
 }
 document.querySelectorAll('[data-terr]').forEach(el => { if (TERR[el.dataset.terr]) el.textContent = TERR[el.dataset.terr]; });
+document.querySelectorAll('[data-seul]').forEach(el => { if (el.dataset.seul !== TERR_ID) el.hidden = true; }); // texte qui ne vaut que pour un territoire
+document.querySelectorAll('[data-pas]').forEach(el => { if (el.dataset.pas === TERR_ID) el.hidden = true; });
 Promise.all([getJSON(TERR.dossier+'climat.json'), getJSON(TERR.dossier+'mercuriales.json'), getJSON(TERR.dossier+'carburant.json'), getJSON(TERR.dossier+'enso.json')])
   .then(([cj, mj, fj, ej])=>appliquerArchives({climat:cj, mercuriales:mj, carburant:fj, enso:ej}));
 

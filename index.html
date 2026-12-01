@@ -498,37 +498,42 @@
           </ol>
           <h3>Limites</h3>
           <ul>
-            <li>Votre temps de travail est payé au SMIC dans le calcul, ce que ne fait pas le référentiel de la chambre d'agriculture. En plein champ, ses propres chiffres donnent environ 15 € de l'heure pour la tomate et le piment, 17 € pour l'aubergine et 7 € seulement pour le concombre. Un légume affiché en perte peut donc laisser un revenu correct si vous ne comptez pas votre travail (réglage « Votre temps de travail », « Non compté »). Pour chaque légume, le tableau « Et avec une autre façon de cultiver ? » montre ce que change l'arrosage ou l'abri. Sous abri, le travail est compté 25 % plus haut par semaine de culture (taille, tuteurage), comme dans le référentiel.</li>
+            <li>Votre temps de travail est payé au SMIC dans le calcul, ce que ne fait pas le référentiel de la chambre d'agriculture. <span data-seul="guyane">En plein champ, ses propres chiffres donnent environ 15 € de l'heure pour la tomate et le piment, 17 € pour l'aubergine et 7 € seulement pour le concombre. </span>Un légume affiché en perte peut donc laisser un revenu correct si vous ne comptez pas votre travail (réglage « Votre temps de travail », « Non compté »). Pour chaque légume, le tableau « Et avec une autre façon de cultiver ? » montre ce que change l'arrosage ou l'abri. Sous abri, le travail est compté 25 % plus haut par semaine de culture (taille, tuteurage), comme dans le référentiel de la Guyane.</li>
             <li>Rendements, coûts et pertes animales sont des estimations : ajustez-les avec vos chiffres. Les prix viennent des mercuriales DAAF pour chaque légume relevé. Certaines cultures n'ont pas de fiche dans le référentiel : leurs chiffres sont des repères à confirmer.</li>
             <li>Vérifiez que vos débouchés peuvent absorber les volumes, surtout pour les légumes-feuilles, et réglez la part de la récolte vendue. Le gain par mois suppose que tout se vend au prix relevé : un marché local absorbe peu de persil ou de ciboule par semaine. Ne multipliez pas le gain d'un mois par douze, et ne plantez pas 1000 m² d'un seul légume sans acheteur identifié.</li>
             <li>Si beaucoup d'agriculteurs plantent la même culture la même semaine, le prix à la récolte baissera. Étalez vos semis et variez les cultures.</li>
-            <li>Distances routières calculées sur les grands axes (RN1, RN2 et routes départementales) : comptez ±10 %. La piste jusqu'à la route est estimée à vol d'oiseau + 30 %.</li>
+            <li data-seul="guyane">Distances routières calculées sur les grands axes (RN1, RN2 et routes départementales) : comptez ±10 %. La piste jusqu'à la route est estimée à vol d'oiseau + 30 %.</li>
+            <li data-pas="guyane">Distances par la route : estimées pour l'instant (à vol d'oiseau multipliées par 1,35), comptez ±20 %.</li>
             <li>Les repères des fruits (années avant la 1re récolte, rendement, entretien) et des associations de cultures sont des ordres de grandeur tirés de la pratique courante : comparez avec vos propres résultats.</li>
-            <li>Pas suivis : les œufs et le couac (pas des cultures), le radis (prix DAAF illisibles et unité incertaine, prix estimé) et les petits avocats (relevés trop rares). Comou et ramboutan : prix estimé tant que la DAAF n'en relève pas.</li>
+            <li data-seul="guyane">Pas suivis : les œufs et le couac (pas des cultures), le radis (prix DAAF illisibles et unité incertaine, prix estimé) et les petits avocats (relevés trop rares). Comou et ramboutan : prix estimé tant que la DAAF n'en relève pas.</li>
             <li>L'effet de la lune sur le rendement n'a pas été mesuré scientifiquement : elle sert à choisir le jour, pas à calculer l'argent.</li>
           </ul>
         </div>
         <div class="prose">
-          <h3>Mise à jour automatique</h3>
-          <p>L'appli se recalcule seule à partir de ses archives. Une tâche planifiée les complète aux dates où les données paraissent :</p>
+          <h3 data-seul="guyane">Mise à jour automatique</h3>
+          <p data-seul="guyane">L'appli se recalcule seule à partir de ses archives. Une tâche planifiée les complète aux dates où les données paraissent :</p>
           <ul>
-            <li>chaque mardi : les nouvelles mercuriales de la DAAF Guyane (publiées le lundi pour le relevé du samedi) et les semaines passées qui manquent ;</li>
-            <li>le 2 du mois : le prix maximum du carburant fixé par la préfecture pour le mois, et la pluie, la température et le soleil du mois écoulé dans les cinq stations (le calcul garde les 132 derniers mois, soit 11 saisons) ;</li>
-            <li>le 20 du mois : la prévision El Niño / La Niña de la NOAA (parue le 2e jeudi) et de l'IRI (vers le 19) ;</li>
-            <li>l'appli recalcule ensuite les prix de chaque légume sur chaque marché et leur saisonnalité, en donnant plus de poids aux relevés récents.</li>
+            <li data-seul="guyane">chaque mardi : les nouvelles mercuriales de la DAAF Guyane (publiées le lundi pour le relevé du samedi) et les semaines passées qui manquent ;</li>
+            <li data-seul="guyane">le 2 du mois : le prix maximum du carburant fixé par la préfecture pour le mois, et la pluie, la température et le soleil du mois écoulé dans les cinq stations (le calcul garde les 132 derniers mois, soit 11 saisons) ;</li>
+            <li data-seul="guyane">le 20 du mois : la prévision El Niño / La Niña de la NOAA (parue le 2e jeudi) et de l'IRI (vers le 19) ;</li>
+            <li data-seul="guyane">l'appli recalcule ensuite les prix de chaque légume sur chaque marché et leur saisonnalité, en donnant plus de poids aux relevés récents.</li>
           </ul>
           <ul class="small" id="archive"></ul>
           <h3>Carburant</h3>
           <div id="fuelBox"></div>
           <h3>Sources</h3>
           <ul class="small">
-            <li>Climat récent : les 132 derniers mois de relevés des stations Météo-France de Cayenne-Rochambeau, Kourou-CSG, Saint-Laurent-du-Maroni, Saint-Georges-de-l'Oyapock et Maripasoula, via Infoclimat. Macouria et Cacao : moyenne des deux stations voisines. Jours de pluie et humidité estimés d'après la pluie. Ensoleillement : heures de soleil mesurées chaque mois à Cayenne-Rochambeau depuis 2015, normales 1991-2020.</li>
-            <li>Comparaison : normales Météo-France 1991-2020.</li>
-            <li>El Niño et La Niña : NOAA Climate Prediction Center et IRI (prévision mensuelle). Effets en Guyane : Météo-France Guyane.</li>
-            <li>Sols : grands domaines géologiques du BRGM (socle, plaine côtière ancienne Coswine, plaine côtière récente Demerara, alluvions).</li>
+            <li data-seul="guyane">Climat récent : les 132 derniers mois de relevés des stations Météo-France de Cayenne-Rochambeau, Kourou-CSG, Saint-Laurent-du-Maroni, Saint-Georges-de-l'Oyapock et Maripasoula, via Infoclimat. Macouria et Cacao : moyenne des deux stations voisines. Jours de pluie et humidité estimés d'après la pluie. Ensoleillement : heures de soleil mesurées chaque mois à Cayenne-Rochambeau depuis 2015, normales 1991-2020.</li>
+            <li data-seul="guyane">Comparaison : normales Météo-France 1991-2020.</li>
+            <li data-seul="guyane">El Niño et La Niña : NOAA Climate Prediction Center et IRI (prévision mensuelle). Effets en Guyane : Météo-France Guyane.</li>
+            <li data-seul="guyane">Sols : grands domaines géologiques du BRGM (socle, plaine côtière ancienne Coswine, plaine côtière récente Demerara, alluvions).</li>
             <li>Semences et plants : indice IPAMPA (Agreste). Main-d'œuvre : SMIC horaire brut au 1er juin 2026 (12,31 €).</li>
-            <li>Prix : mercuriales hebdomadaires de la DAAF Guyane (prix moyen de chaque légume et fruit relevé, écart entre marchés par famille de produits). Estimation de départ pour un produit sans relevé.</li>
-            <li>Rendements, pertes au champ, temps de travail et prix de gros : Référentiel technico-économique agricole Guyane 2019 (chambre d'agriculture, CT Guyane). Les pertes dues aux mouches des fruits viennent de mesures faites à La Réunion (Cirad), faute de chiffres publiés pour la Guyane : à prendre comme un ordre de grandeur.</li>
+            <li data-seul="guyane">Prix : mercuriales hebdomadaires de la DAAF Guyane (prix moyen de chaque légume et fruit relevé, écart entre marchés par famille de produits). Estimation de départ pour un produit sans relevé.</li>
+            <li data-pas="guyane" id="srcPrixTerr"></li>
+            <li data-pas="guyane" id="srcClimTerr"></li>
+            <li data-pas="guyane" id="srcEnsoTerr"></li>
+            <li data-seul="guyane">Rendements, pertes au champ, temps de travail et prix de gros : Référentiel technico-économique agricole Guyane 2019 (chambre d'agriculture, CT Guyane). Les pertes dues aux mouches des fruits viennent de mesures faites à La Réunion (Cirad), faute de chiffres publiés pour la Guyane : à prendre comme un ordre de grandeur.</li>
+            <li data-pas="guyane">Rendements, pertes au champ et temps de travail : pour l'instant ceux du référentiel technico-économique agricole de la Guyane 2019 (chambre d'agriculture, CT Guyane), à remplacer par les références de la chambre d'agriculture locale. Les pertes dues aux mouches des fruits viennent de mesures faites à La Réunion (Cirad) : à prendre comme un ordre de grandeur.</li>
           </ul>
         </div>
       </div>
