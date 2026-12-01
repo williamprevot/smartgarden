@@ -220,9 +220,16 @@
       <h2 id="nowTitle">À planter cette semaine</h2>
       <p id="nowSub"></p>
     </div>
+    <div class="now-tools">
+      <span class="lbl" id="lblTri">Classer les légumes</span>
+      <div class="seg" id="tri" role="group" aria-labelledby="lblTri">
+        <button type="button" data-v="gain">Plus gros gain</button>
+        <button type="button" data-v="prix">Moins de concurrence</button>
+      </div>
+    </div>
+    <p class="small muted" id="triInfo"></p>
     <div class="reco-grid" id="recoList"></div>
-    <details class="pa-more" id="recoMore" hidden><summary id="recoMoreSum"></summary><div class="reco-grid" id="recoList2"></div></details>
-    <details class="pa-more" id="recoMore2" hidden><summary id="recoMoreSum2"></summary><div class="reco-grid" id="recoList3"></div></details>
+    <div class="reco-more"><button type="button" class="btn ghost" id="recoMoreBtn" hidden></button><span class="small muted" id="recoCount"></span></div>
     <div class="avoid-wrap">
       <h3 id="avoidTitle">À éviter cette semaine</h3>
       <ul class="avoid-grid" id="avoidList"></ul>
