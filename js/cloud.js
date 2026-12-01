@@ -10,6 +10,8 @@
   if (!configure || !window.supabase || !window.CMG) return; // mode local : pas de comptes
 
   const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+  const PRO = window.PRO || {a: () => true, utilisateur(){}, brancher(){}, abonnementPayantEnCours: () => false};
+  PRO.brancher(sb);
   const REGLAGES = ['lieu','conso','fuel','trips','place','usure','conduite','surface','vendu','basse','mo','taux','pression','metric','scenario','cats','crop','vcrop','planches','planMode','parcelle','overrides','onboarded'];
   let user = null, applying = false, timer = null, supprime = false;
 
@@ -29,7 +31,8 @@
     $('#compteOut').hidden = !!user; $('#compteIn').hidden = !user;
     if (user) $('#cQui').textContent = user.email;
     const note = document.querySelector('#carnet > .note');
-    if (note) note.textContent = user ? 'Votre carnet est sauvegardé dans votre compte. Les rendements notés servent, de façon anonyme, à améliorer le modèle pour tous.'
+    if (note) note.textContent = user && PRO.a('sync') ? 'Votre carnet est sauvegardé dans votre compte. Les rendements notés servent, de façon anonyme, à améliorer le modèle pour tous.'
+                                      : user ? 'Vos notes restent sur cet appareil. La sauvegarde en ligne est comprise dans SmartGarden Pro.'
                                       : 'Vos notes restent sur cet appareil. Créez un compte gratuit pour les sauvegarder et les retrouver sur tous vos appareils.';
   }
   const lire = () => ({email: $('#cEmail').value.trim(), password: $('#cMdp').value});
@@ -64,6 +67,7 @@
   const supprBtn = $('#cSupprBtn'), supprMsg = (t, err) => { const m = $('#cMsg3'); m.textContent = t; m.className = 'msg' + (err ? ' err' : ''); };
   const supprReset = () => { supprBtn.disabled = false; supprBtn.dataset.ok = ''; supprBtn.textContent = 'Supprimer définitivement'; };
   supprBtn.addEventListener('click', async () => {
+    if (PRO.abonnementPayantEnCours()) return supprMsg('Votre abonnement est encore en cours. Résiliez-le d’abord avec « Gérer mon abonnement », puis supprimez votre compte.', true);
     if (supprBtn.dataset.ok !== '1') { supprBtn.dataset.ok = '1'; supprBtn.textContent = 'Confirmer : tout effacer'; return supprMsg('Action définitive. Touchez à nouveau pour confirmer.', true); }
     supprBtn.disabled = true; supprMsg('Suppression en cours…');
     supprime = true; clearTimeout(timer);
@@ -94,6 +98,7 @@
   function pousser(){ clearTimeout(timer); timer = setTimeout(envoyer, 1500); }
   async function envoyer(){
     if (!user || supprime) return;
+    if (!PRO.a('sync')) { $('#cSave').textContent = 'La sauvegarde en ligne est comprise dans SmartGarden Pro. Vos données restent sur cet appareil.'; return; }
     const st = window.CMG.etat(), reglages = {};
     REGLAGES.forEach(k => { if (st[k] !== undefined) reglages[k] = st[k]; });
     const now = new Date().toISOString(), uid = user.id;
@@ -110,9 +115,10 @@
     $('#cSave').textContent = err ? 'Sauvegarde impossible pour le moment : vos données restent sur cet appareil.' : 'Sauvegardé à ' + new Date().toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'}) + '.';
   }
   window.addEventListener('cmg:save', () => { if (user && !applying) pousser(); });
+  window.addEventListener('pro:change', () => { render(); if (user && PRO.a('sync')) pousser(); }); // Pro obtenu : la sauvegarde rattrape tout
 
   sb.auth.onAuthStateChange((event, session) => {
-    user = session ? session.user : null; render();
+    user = session ? session.user : null; PRO.utilisateur(user); render();
     if (event === 'PASSWORD_RECOVERY') { box.hidden = false; $('#compteOut').hidden = true; $('#compteIn').hidden = true; $('#compteNewPwd').hidden = false; }
     if (user && (event === 'SIGNED_IN' || event === 'INITIAL_SESSION')) tirer();
   });

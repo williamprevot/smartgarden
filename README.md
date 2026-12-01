@@ -36,6 +36,7 @@ js/app.js                — calculs et affichage (modèle climat, marchés, fru
                            généré depuis la page maître de l'artifact ; css/styles.css et index.html aussi
 js/territoires/*.js      — tout ce qui est propre à un territoire (Guyane prête, Guadeloupe, Martinique et La Réunion en brouillon) : voir TERRITOIRES.md
 js/cloud.js              — comptes et sauvegarde en ligne (Supabase)
+js/pro.js                — version gratuite / SmartGarden Pro (droits, verrous, fenêtre d'offre)
 js/config.js             — les 2 clés Supabase à renseigner
 data/*.json              — archives de départ : climat, carburant, El Niño, mercuriales
 data/guadeloupe/*.json    — mêmes archives pour la Guadeloupe (brouillon, non visible dans l'appli)
@@ -49,6 +50,10 @@ img/                     — icônes et captures d'écran
 stores/                  — fiche, bannière et guide pour le Play Store
 confidentialite.html     — politique de confidentialité (à compléter : contact)
 supabase/schema.sql      — tables et règles de sécurité
+supabase/pro.sql         — abonnements, essai gratuit, sauvegarde réservée au Pro
+supabase/functions/      — paiement Stripe (create-checkout, stripe-webhook, billing-portal)
+supabase/PRO.md          — guide pas à pas pour ouvrir l'abonnement
+cgv.html, mentions-legales.html — modèles à compléter avant d'encaisser
 supabase/archives_initiales.sql — chargement des archives dans la base
 ```
 

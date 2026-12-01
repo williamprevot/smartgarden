@@ -23,7 +23,7 @@
   <header class="top">
     <div>
       <div class="eyebrow">Pour les maraîchers et les producteurs de fruits <span data-terr="de">de Guyane</span></div>
-      <h1>SmartGarden</h1>
+      <h1><img class="logo" src="img/favicon.svg" alt="" width="40" height="40"><span>SmartGarden</span></h1>
       <p class="lede">Que planter cette semaine, à côté de quoi, et sur quel marché vendre pour gagner le plus. <span data-terr="sources">Pour vous conseiller, l’appli suit les prix relevés chaque semaine par la DAAF Guyane sur les marchés de Cayenne, de l’Île de Cayenne, de Kourou et de Saint-Laurent, la pluie, la température et le soleil mesurés par Météo-France, le prix du carburant fixé par la préfecture et la saison annoncée par la NOAA.</span></p>
     </div>
     <div class="status">
@@ -59,6 +59,11 @@
       <h2>Mon compte</h2>
       <p>Connecté avec <b id="cQui"></b>. Vos réglages et votre carnet sont sauvegardés automatiquement.</p>
       <p class="save-state" id="cSave"></p>
+      <div class="pro-compte" id="proCompte" hidden>
+        <h3>Abonnement</h3>
+        <p id="proStatut"></p>
+        <div class="row-btns"><button type="button" class="btn" id="proCompteBtn">Passer à Pro</button></div>
+      </div>
       <div class="row-btns"><button type="button" class="btn ghost" id="cLogout">Se déconnecter</button></div>
       <details class="suppr" id="cSuppr">
         <summary>Supprimer mon compte</summary>
@@ -238,13 +243,13 @@
     <p class="small muted" id="triInfo"></p>
     <div class="reco-grid" id="recoList"></div>
     <div class="reco-more"><button type="button" class="btn ghost" id="recoMoreBtn" hidden></button><span class="small muted" id="recoCount"></span></div>
-    <div class="avoid-wrap">
+    <div class="avoid-wrap" data-pro="alertes">
       <h3 id="avoidTitle">À éviter cette semaine</h3>
       <ul class="avoid-grid" id="avoidList"></ul>
     </div>
   </section>
 
-  <section class="block" id="vendre">
+  <section class="block" id="vendre" data-pro="marches">
     <div class="block-head">
       <h2>Où vendre</h2>
       <p>Ce qu’il vous reste par kilo dans chaque marché, une fois le carburant, l’usure du véhicule et la place payés.</p>
@@ -259,7 +264,7 @@
     <p class="small muted" id="vNote"></p>
   </section>
 
-  <section class="block" id="planAn">
+  <section class="block" id="planAn" data-pro="plan_annuel">
     <div class="block-head">
       <h2>Mon plan de l’année</h2>
       <p id="paSub"></p>
@@ -297,7 +302,7 @@
 
   <div class="plus" id="plus">
     <h2>En savoir plus</h2>
-    <details class="acc" id="accDetail">
+    <details class="acc" id="accDetail" data-pro="detail_culture">
       <summary><span><b>Un légume ou un fruit en détail</b><span class="s">Quand le planter, ce qu’il rapporte, où le vendre, avec quoi l’associer</span></span></summary>
     <section class="block" id="detail">
       <div class="detail-head">
@@ -387,7 +392,7 @@
       </div>
     </section>
     </details>
-    <details class="acc" id="accVerger">
+    <details class="acc" id="accVerger" data-pro="verger">
       <summary><span><b>Fruits et arbres fruitiers</b><span class="s">Bananes, agrumes, ananas, papaye, mangue et les autres. Quand planter, quand ça rapporte, où vendre</span></span></summary>
     <section class="block" id="verger">
       <div class="block-head">
@@ -399,7 +404,7 @@
       <details class="more"><summary>Repères utilisés pour chaque fruit</summary><div class="inner"><div class="scroll-x"><table class="hyp" id="vgHyp"></table></div></div></details>
     </section>
     </details>
-    <details class="acc" id="accCarnet">
+    <details class="acc" id="accCarnet" data-pro="carnet">
       <summary><span><b>Mon carnet</b><span class="s">Vos parcelles, plantations, récoltes et ventes</span></span></summary>
     <section class="block" id="carnet">
       <div class="block-head">
@@ -432,7 +437,7 @@
       <p class="note">Vos notes restent sur cet appareil.</p>
     </section>
     </details>
-    <details class="acc" id="accAnnee">
+    <details class="acc" id="accAnnee" data-pro="calendrier_annee">
       <summary><span><b>Calendrier de l’année</b><span class="s">Tous les légumes, semaine par semaine</span></span></summary>
     <section class="block" id="annee">
       <div class="block-head">
@@ -530,11 +535,20 @@
     </details>
   </div>
 
-  <footer>Les chiffres donnent un ordre d'idée pour comparer les dates et les marchés. Ils ne garantissent pas un revenu.<br><a href="confidentialite.html">Confidentialité</a> et <a href="confidentialite.html#suppression">suppression du compte</a></footer>
+  <footer class="foot">
+    <div class="ft-brand">
+      <img class="ft-logo" src="img/favicon.svg" alt="" width="36" height="36">
+      <div><b id="ftNom">SmartGarden</b><span id="ftEd"></span></div>
+    </div>
+    <dl class="ft-grid" id="ftGrid"></dl>
+    <p class="ft-note">Les chiffres donnent un ordre d'idée pour comparer les dates et les marchés. Ils ne garantissent pas un revenu.</p>
+    <p class="ft-links"><span id="ftCopy"></span> <a href="confidentialite.html">Confidentialité</a> <a href="confidentialite.html#suppression">Supprimer mon compte</a> <a href="cgv.html" data-pro-legal hidden>Conditions de vente</a> <a href="mentions-legales.html" data-pro-legal hidden>Mentions légales</a></p>
+  </footer>
 </div>
 <div id="tip" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="js/config.js" defer></script>
+<script src="js/pro.js" defer></script>
 <script src="js/territoires/guyane.js" defer></script>
 <script src="js/territoires/guadeloupe.js" defer></script>
 <script src="js/territoires/martinique.js" defer></script>

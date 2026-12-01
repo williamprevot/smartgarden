@@ -5,6 +5,7 @@
 window.TERRITOIRES = window.TERRITOIRES || {};
 window.TERRITOIRES.guyane = {
   id:'guyane', nom:'Guyane', en:'en Guyane', de:'de Guyane', pret:true,
+  majJour:2,                                      // les prix de la DAAF sont repris chaque mardi (0 = dimanche) ; absent : pas de « prochains prix » affichés
   cle:'calendrier-maraicher-guyane-v3',          // clé de sauvegarde sur l'appareil (inchangée pour garder les réglages des utilisateurs)
   dossier:'data/',                                // fichiers climat, carburant, enso, mercuriales
   boite:{latMin:2, latMax:6.2, lonMin:-55, lonMax:-51.2}, // pour refuser une position GPS hors du territoire

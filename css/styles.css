@@ -500,3 +500,51 @@ footer a{color:inherit}
 details.suppr{margin-top:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);max-width:520px}
 details.suppr>summary{cursor:pointer;padding:10px 12px;font-size:14px;font-weight:600;color:var(--bad)}
 details.suppr>p,details.suppr>.row-btns,details.suppr>.msg{margin:0 12px 10px}
+
+/* ---------- SmartGarden Pro : verrous, fenêtre d'offre, abonnement ---------- */
+.pro-badge{display:inline-block;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.5;white-space:nowrap}
+.pro-lock>:not(.block-head):not(summary):not(h3):not(.pro-gate){display:none!important}
+.pro-gate{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:12px 16px 16px;padding:14px 16px;border:1px dashed var(--accent);border-radius:12px;background:var(--surface-2)}
+.pro-gate p{flex:1 1 240px;margin:0;color:var(--ink-2)}
+.pro-gate p b{color:var(--ink)}
+.avoid-wrap.pro-lock .pro-gate{margin:0}
+#vendre.pro-lock .pro-gate,#planAn.pro-lock .pro-gate{margin:12px 0 0}
+body.pro-ouvert{overflow:hidden}
+.pro-modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,18,13,.55)}
+.pro-modal[hidden]{display:none}
+.pro-card{position:relative;width:100%;max-width:460px;max-height:92vh;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:22px 20px 18px;box-shadow:0 18px 48px rgba(0,0,0,.35)}
+.pro-card h2{font-family:var(--font-d);font-size:24px;margin:8px 0 4px}
+.pro-x{position:absolute;top:8px;right:10px;border:0;background:none;color:var(--muted);font-size:28px;line-height:1;cursor:pointer;padding:6px 10px}
+.pro-sub{color:var(--ink-2);margin:0 0 10px}
+.pro-list{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}
+.pro-list li{padding-left:24px;position:relative}
+.pro-list li::before{content:"";position:absolute;left:3px;top:.45em;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.pro-list li.on{font-weight:700}
+.pro-plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
+.pro-plans[hidden]{display:none}
+.pro-plans button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit}
+.pro-plans button[aria-checked="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.pro-prix{font-weight:600}
+.pro-eco{font-size:12px;color:var(--accent);font-weight:700;min-height:1em}
+.pro-card .row-btns{margin-top:8px}
+.pro-compte{border-top:1px solid var(--line-2);margin-top:12px;padding-top:12px}
+.pro-compte h3{font-size:15px;margin:0 0 4px}
+.pro-compte[hidden]{display:none}
+.pro-bandeau{position:sticky;top:0;z-index:900;margin:0 -16px;padding:10px 16px;background:var(--accent);color:var(--accent-ink);font-weight:600;text-align:center}
+
+/* ---------- Logo et pied de page ---------- */
+h1 .logo{width:.9em;height:.9em;min-width:32px;min-height:32px;border-radius:9px;vertical-align:middle}
+header.top h1{display:flex;align-items:center;gap:12px}
+footer.foot{max-width:none;display:grid;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:14px}
+.ft-brand{display:flex;gap:14px;align-items:flex-start}
+.ft-logo{width:36px;height:36px;flex:none;border-radius:8px}
+.ft-brand b{display:block;font-family:var(--font-d);font-size:17px;color:var(--ink);line-height:1.3}
+.ft-brand span{display:block;color:var(--muted);font-size:14px;line-height:1.45}
+.ft-grid{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:520px}
+.ft-grid>div{background:var(--bg);padding:10px 14px}
+.ft-grid>div:last-child:nth-child(odd){grid-column:1/-1}
+.ft-grid dt{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ft-grid dd{margin:2px 0 0;font-size:15px;font-weight:600;color:var(--ink)}
+.ft-note{margin:0;color:var(--muted);max-width:60ch}
+.ft-links{margin:0;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted)}
+.ft-links a{color:var(--accent)}

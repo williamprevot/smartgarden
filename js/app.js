@@ -247,6 +247,7 @@ const REF = TERR.marcheRef; // marché de référence pour les prix et les saiso
 const IDX = [1.00,0.97,0.95,1.05,1.16,1.22,1.14,1.00,0.88,0.84,0.87,0.96];
 const IDXM = IDX.reduce((a,b)=>a+b,0)/12;
 const ABRI_AN = 3.0, ABRI_RDT = 1.3, FRET_KG = 1.6, ELAST = 0.4;
+const PRO = window.PRO || {a:()=>true, exiger:()=>true}; // js/pro.js : gratuit / Pro (tout reste ouvert si la facturation n'est pas activée)
 const ABRI_ANIM = .65; // sous serre, pertes aux champs plus faibles : référentiel 2019, tomate 20 % au lieu de 30 % (x0,67), piment 10 % au lieu de 17 % (x0,59)
 let ALEA = 0.15; // aléa de marché, recalculé sur les mercuriales dès qu'il y a assez de relevés
 const PRESSION = {faible:.5, moyenne:1, forte:1.6};
@@ -842,6 +843,7 @@ function satAlt(s, r){
   return a.length ? 'Mieux : ' + a.join(', ou ') + '.' : 'Vendez en petites quantités et sur plusieurs marchés.';
 }
 function satChip(s){
+  if (!PRO.a('alertes')) return '';
   const r = saturation(s); if (!r.on) return '';
   return `<span class="sat"><span class="sat-ic" aria-hidden="true"></span><span><b>Marché saturé.</b> ${esc(satText(s, r))}. ${esc(satAlt(s, r))}</span></span>`;
 }
@@ -1021,10 +1023,10 @@ function prixPorteur(s){
   return `<span class="sat opp"><span class="sat-ic" aria-hidden="true"></span><span><b>${hors ? 'Hors saison qui peut payer.' : 'Prix porteur.'}</b> La récolte tombe à une période où ce légume est plus rare : prix attendu ${pct(pi-1)} au-dessus de sa moyenne de l’année.</span></span>`;
 }
 function drawNow(){
-  const nb = nowTop.length, n = Math.min(nowShown, nb), reste = nb - n, btn = $('#recoMoreBtn');
+  const libre = PRO.a('liste_complete'), nb = nowTop.length, n = Math.min(libre ? nowShown : 3, nb), reste = nb - n, btn = $('#recoMoreBtn');
   $('#recoList').innerHTML = nb ? nowTop.slice(0,n).map(nowCard).join('') : '<p class="muted">Aucune culture rentable cette semaine avec ces réglages. Essayez une autre façon de cultiver ou regardez le calendrier.</p>';
   btn.hidden = reste <= 0;
-  btn.textContent = reste > 3 ? 'Voir 3 légumes de plus' : reste === 1 ? 'Voir le dernier légume' : `Voir les ${reste} derniers légumes`;
+  btn.textContent = !libre ? (reste === 1 ? 'Voir le légume suivant avec Pro' : `Voir les ${reste} autres légumes avec Pro`) : reste > 3 ? 'Voir 3 légumes de plus' : reste === 1 ? 'Voir le dernier légume' : `Voir les ${reste} derniers légumes`;
   $('#recoCount').textContent = !nb ? '' : reste > 0 ? `${n} légumes sur ${nb} rentables cette semaine` : nb === 1 ? 'Le seul légume rentable cette semaine' : `Les ${nb} légumes rentables cette semaine sont affichés`;
   $('#triInfo').textContent = (state.tri==='prix' ? 'Classés selon la rareté du légume au moment de la récolte : moins il y a de concurrence, mieux il est payé. Le gain reste positif pour tous. ' : 'Classés du plus gros gain au plus petit. ') + 'Pour voir ce qui devient possible hors saison, changez « Comment vous cultivez » dans les réglages (arrosage, sous abri).';
 }
@@ -1491,6 +1493,20 @@ function renderStatus(){
   renderFuel();
 }
 
+/* Pied de page : édition, dates des données, droits */
+function renderFooter(){
+  if (!$('#ftGrid')) return;
+  const nom = 'SmartGarden ' + TERR.nom, an = START.getFullYear();
+  const rel = (OFFICIEL.releves||[]).map(r=>r.date).sort(), dd = s => fdy(new Date(s+'T12:00:00'));
+  const sc = series(state.zone), lastC = Object.keys(CARBU.mois).sort().pop();
+  const majs = [OFFICIEL.maj, CLIMAT.maj, CARBU.maj, ENSO && ENSO.maj].filter(Boolean).sort();
+  let ed = `Édition ${an}.` + (majs.length ? ` Mise à jour le ${dd(majs[majs.length-1])}.` : '');
+  if (TERR.majJour !== undefined){ const d = new Date(); d.setHours(12,0,0,0); do { d.setDate(d.getDate()+1); } while (d.getDay() !== TERR.majJour); ed += ` Prochains prix le ${JOURS[d.getDay()]} ${fd(d)}`.replace(/\.$/, '') + '.'; }
+  const cell = (k, v) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`;
+  $('#ftNom').textContent = nom; $('#ftEd').textContent = ed; $('#ftCopy').textContent = `© ${an} ${nom}`;
+  $('#ftGrid').innerHTML = cell('Prix des marchés', rel.length ? dd(rel[rel.length-1]) : 'estimations') + cell('Météo', moisAbs(sc.E)) +
+    cell('Carburant', lastC ? moisCle(lastC) : '') + (ENSO && ENSO.prevision && ENSO.maj ? cell('Saison annoncée', moisCle(ENSO.maj.slice(0,7))) : '');
+}
 function renderFuel(){
   const box = (type, lbl) => { const F = FUEL[type], d6 = new Date(); d6.setMonth(d6.getMonth()+6);
     const ch = F.last.v/F.first.v - 1;
@@ -1515,9 +1531,11 @@ $('#heat').addEventListener('click', e=>{ const el = e.target.closest('[data-cro
 $('#paBeds').addEventListener('click', e=>{ const b = e.target.closest('button'); if (!b) return; state.planches = +b.dataset.v; renderPlanAnnee(); save(); });
 $('#paMode').addEventListener('click', e=>{ const b = e.target.closest('button'); if (!b) return; state.planMode = b.dataset.v; renderPlanAnnee(); save(); });
 ['#paGantt','#paSteps','#paSteps2','#paTop'].forEach(sel=> $(sel).addEventListener('click', e=>{ const el = e.target.closest('[data-crop]'); if (!el) return; state.crop = el.dataset.crop; state.week = +el.dataset.week; renderDetail(); markHeatSel(); save(); goDetail(); }));
-$('#recoMoreBtn').addEventListener('click', ()=>{ nowShown += 3; drawNow(); });
-$('#recoList').addEventListener('click', e=>{ const el = e.target.closest('[data-crop]'); if (!el) return; state.crop = el.dataset.crop; state.week = 0; renderDetail(); markHeatSel(); save(); goDetail(); });
-$('#avoidList').addEventListener('click', e=>{ const el = e.target.closest('[data-crop]'); if (!el) return; state.crop = el.dataset.crop; state.week = 0; renderDetail(); markHeatSel(); save(); goDetail(); });
+$('#recoMoreBtn').addEventListener('click', ()=>{ if (!PRO.exiger('liste_complete')) return; nowShown += 3; drawNow(); });
+$('#tri').addEventListener('click', e=>{ const b = e.target.closest('button'); if (b && b.dataset.v==='prix' && !PRO.exiger('tri_concurrence')) e.stopImmediatePropagation(); }, true);
+window.addEventListener('pro:change', ()=>{ renderNow(); });
+$('#recoList').addEventListener('click', e=>{ const el = e.target.closest('[data-crop]'); if (!el || !PRO.exiger('detail_culture')) return; state.crop = el.dataset.crop; state.week = 0; renderDetail(); markHeatSel(); save(); goDetail(); });
+$('#avoidList').addEventListener('click', e=>{ const el = e.target.closest('[data-crop]'); if (!el || !PRO.exiger('detail_culture')) return; state.crop = el.dataset.crop; state.week = 0; renderDetail(); markHeatSel(); save(); goDetail(); });
 $('#bars').addEventListener('pointermove', e=>{ const el = e.target.closest('.col'); if (!el || !GRID[state.crop]){ hideTip(); return; } showTip(cellTip(state.crop, +el.dataset.week), e.clientX, e.clientY); });
 $('#bars').addEventListener('pointerleave', hideTip);
 $('#bars').addEventListener('click', e=>{ const el = e.target.closest('.col'); if (!el) return; state.week = +el.dataset.week; renderDetail(); markHeatSel(); });
@@ -1533,7 +1551,7 @@ document.addEventListener('pointerdown', e=>{ if (!e.target.closest('#heat, #bar
 window.addEventListener('scroll', hideTip, {passive:true});
 
 /* ---------- Mise à jour ---------- */
-function update(){ computeFuel(); resolveLoc(); syncControls(); buildCal(); computeAll(); renderStatus(); renderNow(); renderVendre(); renderPlanAnnee(); renderHeat(); renderDetail(); renderVerger(); renderClimate(); renderHyp(); renderEnso(); renderCarnet(); save(); }
+function update(){ computeFuel(); resolveLoc(); syncControls(); buildCal(); computeAll(); renderStatus(); renderNow(); renderVendre(); renderPlanAnnee(); renderHeat(); renderDetail(); renderVerger(); renderClimate(); renderHyp(); renderEnso(); renderCarnet(); renderFooter(); save(); }
 /* ---------- Guide de départ ---------- */
 const OB = {step:1, lieu:null, conduite:'sec', surface:1000, conso:10, fuel:'gazole'};
 function obRender(){
