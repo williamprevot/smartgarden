@@ -44,7 +44,7 @@ const CULTURES = [
   {id:'bredes',nom:'Bredes (épinard pays)',cat:'feuille',lune:'haut',cycle:30,recS:4,rdt:2.5,prix:5.0,cout:1.8,anim:.08,nuis:'chenilles, criquets',pluieMax:350,besoin:120,sP:.4,sS:.7,sH:.3,tmin:22,tmax:32,tcrit:35,amp:.7,paques:true,abri:false},
   {id:'cive',nom:'Cive',cat:'feuille',lune:'haut',cycle:75,recS:6,rdt:2.0,prix:9.0,cout:2.5,anim:.05,nuis:'thrips, fourmis-manioc',pluieMax:280,besoin:110,sP:.5,sS:.6,sH:.4,tmin:20,tmax:30,tcrit:34,amp:1.0,paques:false,abri:true},
   {id:'persil',nom:'Persil',cat:'feuille',lune:'haut',cycle:70,recS:8,rdt:1.5,prix:12.0,cout:2.5,anim:0.2,nuis:'chenilles, fourmis-manioc',pluieMax:250,besoin:110,sP:.6,sS:.7,sH:.5,tmin:18,tmax:28,tcrit:32,amp:1.0,paques:false,abri:true},
-  {id:'tomate',nom:'Tomate',cat:'fruit',lune:'haut',cycle:110,recS:6,rdt:5.0,prix:5.5,cout:6.0,anim:0.3,nuis:'oiseaux, rats, agoutis, mouches des fruits, noctuelles',pluieMax:180,besoin:130,sP:1.0,sS:.8,sH:.9,tmin:20,tmax:27,tcrit:32,amp:1.35,paques:false,abri:true},
+  {id:'tomate',nom:'Tomate',cat:'fruit',lune:'haut',cycle:85,recS:5,rdt:5.0,prix:5.5,cout:6.0,anim:0.3,nuis:'oiseaux, rats, agoutis, mouches des fruits, noctuelles',pluieMax:180,besoin:130,sP:1.0,sS:.8,sH:.9,tmin:20,tmax:27,tcrit:32,amp:1.35,paques:false,abri:true},
   {id:'concombre',nom:'Concombre salade',cat:'fruit',lune:'haut',cycle:50,recS:4,rdt:4.0,prix:3.2,cout:3.0,anim:0.3,nuis:'chrysomèles, rats, agoutis, mouches des cucurbitacées, pucerons',pluieMax:250,besoin:130,sP:.7,sS:.8,sH:.7,tmin:22,tmax:30,tcrit:34,amp:1.1,paques:true,abri:true},
   {id:'concombre_long',nom:'Concombre long',cat:'fruit',lune:'haut',cycle:55,recS:4,rdt:4.0,prix:2.5,cout:1.3,anim:0.3,nuis:'chrysomèles, mouches des cucurbitacées, rats, agoutis, pucerons',pluieMax:250,besoin:130,sP:.7,sS:.8,sH:.7,tmin:22,tmax:30,tcrit:34,amp:1.1,paques:true,abri:true},
   {id:'concombre_piquant',nom:'Concombre piquant',cat:'fruit',lune:'haut',cycle:60,recS:6,rdt:2.5,prix:4.5,cout:.8,anim:0.3,nuis:'chrysomèles, mouches des cucurbitacées, rats, agoutis',pluieMax:300,besoin:120,sP:.5,sS:.6,sH:.5,tmin:22,tmax:32,tcrit:35,amp:1.0,paques:true,abri:false},
@@ -248,6 +248,7 @@ const IDX = [1.00,0.97,0.95,1.05,1.16,1.22,1.14,1.00,0.88,0.84,0.87,0.96];
 const IDXM = IDX.reduce((a,b)=>a+b,0)/12;
 const ABRI_AN = 3.0, ABRI_RDT = 1.3, FRET_KG = 1.6, ELAST = 0.4;
 const PRO = window.PRO || {a:()=>true, exiger:()=>true}; // js/pro.js : gratuit / Pro (tout reste ouvert si la facturation n'est pas activée)
+const ABRI_H = 1.25; // sous serre, plus de travail par semaine (taille, tuteurage) : référentiel 2019, par semaine de culture tomate x1,29, piment x1,17, poivron x1,39
 const ABRI_ANIM = .65; // sous serre, pertes aux champs plus faibles : référentiel 2019, tomate 20 % au lieu de 30 % (x0,67), piment 10 % au lieu de 17 % (x0,59)
 let ALEA = 0.15; // aléa de marché, recalculé sur les mercuriales dès qu'il y a assez de relevés
 const PRESSION = {faible:.5, moyenne:1, forte:1.6};
@@ -592,7 +593,7 @@ function aggregate(c, p){
   const best = mk.reduce((a,b)=> b.net>a.net ? b : a);
   const prixEau = .25*gazP + .20; // €/m³ pompé au gazole
   const plF = plantsIdx(weekDate(p)).v/PLANTS_REF, intr = eff(c,'cout') - eff(c,'pl') + eff(c,'pl')*plF;
-  const heures = eff(c,'h')*state.surface/100 + best.hV, mo = heures*taux/state.surface;
+  const kH = sims[0].abri ? ABRI_H : 1, heures = eff(c,'h')*kH*state.surface/100 + best.hV, mo = heures*taux/state.surface;
   const chocs = [-ALEA, 0, ALEA], scen = [];
   const ATTAQUES = [[.6,.3],[1,.5],[1.6,.2]]; // année calme, normale, forte attaque des nuisibles (poids 30, 50 et 20 %)
   sims.forEach((x,i)=>{
@@ -631,8 +632,39 @@ function expectedMonth(i){
   return {d, v, alpha:EW.alpha};
 }
 let GRID = {};
+/* ---------- Une même culture, trois façons de cultiver : où et quand rapporte-t-elle le plus ? ---------- */
+const facCache = new Map(), FACONS = [['sec','Plein champ sans arrosage','Sans arrosage'], ['irrigue','Plein champ arrosé','Arrosé'], ['abri','Sous abri arrosé','Sous abri']];
+function facons(c){
+  let r = facCache.get(c.id); if (r) return r;
+  const keep = state.conduite, cur = (keep==='abri' && !c.abri) ? 'irrigue' : keep; r = [];
+  try {
+    for (const [k, nom, court] of FACONS){
+      if (k==='abri' && !c.abri) continue;
+      let arr;
+      if (k===cur) arr = GRID[c.id];
+      else { state.conduite = k; arr = []; for (let p=0; p<52; p++) arr.push(aggregate(c,p)); }
+      let b = 0; for (let i=1; i<52; i++) if (arr[i].score > arr[b].score) b = i;
+      const s = arr[b]; r.push({k, nom, court, w:b, parMois:s.parMois, marge:s.marge, rent:s.rentables, remH:s.remH, cur:k===cur});
+    }
+  } finally { state.conduite = keep; }
+  facCache.set(c.id, r); return r;
+}
+function renderFacons(c){
+  const el = $('#dFacons'); if (!el) return;
+  const rows = facons(c), cur = rows.find(r=>r.cur) || rows[0], best = rows.slice().sort((a,b)=>b.parMois-a.parMois)[0];
+  const ou = r => `en plantant la semaine du ${fd(weekDate(r.w))}, ${eur(total(r.parMois))} par mois`;
+  let lead;
+  if (cur.parMois <= 0 && best.parMois > 0) lead = `Avec votre façon de cultiver, ce légume ne rapporte jamais (au mieux ${eur(total(cur.parMois))} par mois). ${best.nom} : ${ou(best)}.`;
+  else if (best.parMois <= 0) lead = `Ce légume ne rapporte pas, quelle que soit la façon de cultiver, aux prix actuels du marché${state.mo==='smic' ? ' et avec votre temps de travail compté au SMIC' : ''}.`;
+  else if (best.k !== cur.k && best.parMois > cur.parMois*1.25 + 50/state.surface) lead = `${best.nom} rapporterait plus : ${ou(best)}.`;
+  else lead = 'Votre façon de cultiver est la plus rentable pour ce légume.';
+  el.innerHTML = `<div class="chart-title">Et avec une autre façon de cultiver ?</div><p class="small" style="margin:0 0 8px">${lead}</p>
+    <div class="scroll-x"><table><thead><tr><th>Façon</th><th>Planter vers le</th><th class="r">Gain par mois</th><th class="r">Sur la culture</th></tr></thead><tbody>` +
+    rows.map(r=>`<tr class="${r===best && best.parMois>0 ? 'best' : ''}"><td>${r.court}${r.cur?'<span class="badge est">votre choix</span>':''}</td><td class="nw">${fd(weekDate(r.w))}</td><td class="r num nw ${r.parMois<0?'perte':'gain'}">${eur(total(r.parMois))}<span class="small muted fac-s">gagnant ${r.rent} ans sur 10</span></td><td class="r num nw ${r.marge<0?'perte':'gain'}">${eur(total(r.marge))}</td></tr>`).join('') +
+    `</tbody></table></div>${c.abri ? '' : '<p class="small muted" style="margin:6px 0 0">Ce légume pousse mal sous abri.</p>'}`;
+}
 function computeAll(){
-  climCache.clear(); priceCache.clear(); rotCache.clear(); satCache.clear(); yrCache.clear(); vergerCache.clear(); GRID = {};
+  climCache.clear(); priceCache.clear(); rotCache.clear(); satCache.clear(); yrCache.clear(); vergerCache.clear(); facCache.clear(); GRID = {};
   for (const c of CULTURES) PERSO_F[c.id] = persoFactor(c);
   for (const c of CULTURES){ const arr = []; for (let p=0;p<52;p++) arr.push(aggregate(c,p)); GRID[c.id] = arr; }
 }
@@ -1083,15 +1115,16 @@ function colorFor(v, maxAbs){
 function renderHeat(){
   const vis = visible(); let mx = 0, mn = 0;
   vis.forEach(c=>GRID[c.id].forEach(s=>{ const v = total(s.val); mx = Math.max(mx, Math.abs(v)); mn = Math.min(mn, v); }));
-  let h = '<div></div>';
+  let h = '<div></div>', nbJamais = 0;
   for (let w=0; w<52; w++){ const d = weekDate(w), pv = weekDate(w-1); h += `<div class="mlabel">${((w===0 && d.getDate()<=21) || (w>0 && d.getMonth()!==pv.getMonth())) ? MOIS[d.getMonth()] : ''}</div>`; }
   for (const [k,v] of Object.entries(CATS)){
     const cs = vis.filter(c=>c.cat===k); if (!cs.length) continue;
     h += `<div class="grp"><span class="cat-dot" style="background:${CAT_COL[k]}"></span>${esc(v.nom)}</div>`;
     for (const c of cs){
-      const bw = bestWeek(c.id);
-      h += `<button type="button" class="rlabel" data-crop="${c.id}" style="--cc:${CAT_COL[k]}">${esc(c.nom)}</button>`;
-      GRID[c.id].forEach((s,w)=>{ h += `<div class="c${w===bw?' best':''}" data-crop="${c.id}" data-week="${w}" style="background:${colorFor(total(s.val),mx)}"></div>`; });
+      const bw = bestWeek(c.id), vs = GRID[c.id].map(s=>s.val), hi = Math.max(...vs), lo = Math.min(...vs), seuil = hi - .25*(hi-lo), jamais = hi <= 0;
+      if (jamais) nbJamais++;
+      h += `<button type="button" class="rlabel${jamais?' jamais':''}" data-crop="${c.id}" style="--cc:${CAT_COL[k]}"${jamais?' title="Ne rapporte jamais avec votre façon de cultiver"':''}>${esc(c.nom)}</button>`;
+      GRID[c.id].forEach((s,w)=>{ h += `<div class="c${w===bw?' best':''}${hi>lo && s.val>=seuil?' win':''}" data-crop="${c.id}" data-week="${w}" style="background:${colorFor(total(s.val),mx)}"></div>`; });
     }
   }
   $('#heat').innerHTML = h; markHeatSel();
@@ -1100,7 +1133,8 @@ function renderHeat(){
     ${mn<0?`<span class="sw"><i style="background:var(--n5)"></i><i style="background:var(--n3)"></i><i style="background:var(--n1)"></i></span><span>perte jusqu'à <b class="perte">${eur(mn)}</b></span>`:''}
     <span class="sw"><i style="background:var(--cell-0)"></i></span><span>≈ 0 (moins de ${eur(seuilZero(Math.max(mx, -mn)))})</span>
     <span class="sw"><i style="background:var(--p1)"></i><i style="background:var(--p3)"></i><i style="background:var(--p5)"></i></span><span>gain jusqu'à <b class="gain">${eur(mx)}</b></span>
-    <span><span class="bestmk"></span>meilleure semaine pour planter</span>`;
+    <span><span class="bestmk"></span>meilleure semaine pour planter</span>
+    <span><span class="winmk"></span>meilleures semaines de chaque culture, même si elle rapporte peu</span>${nbJamais?`<span class="jamais-note">Les noms en gris sont des cultures qui ne rapportent jamais avec votre façon de cultiver. Touchez-les pour voir ce qui change avec l’arrosage ou l’abri.</span>`:''}`;
 }
 function markHeatSel(){
   document.querySelectorAll('#heat .c.sel').forEach(el=>el.classList.remove('sel'));
@@ -1309,7 +1343,8 @@ function renderDetail(){
     <div><span class="k">Récolte</span><span class="v">${fd(weekDate(s.h0))}</span><span class="s">${s.dureeJ} jours après la plantation, pendant ${c.recS} semaine${c.recS>1?'s':''}. ${nf0.format(total(s.rdt))} kg en tout, soit ${nf1.format(s.rdt)} kg/m² (${pct(s.rdt/s.rdtPot)} d’une très bonne récolte)</span></div>
     <div><span class="k">Prix minimum de vente</span><span class="v">${nf2.format(s.prixRevient)} €/kg</span><span class="s">en dessous, vous perdez de l’argent (achats, travail et transport). ${marg>=0 ? `Le prix du marché est ${pct(marg)} au-dessus.` : 'Le prix du marché est en dessous.'}</span></div>
     <div><span class="k">Vendre à</span><span class="v">${nf2.format(s.best.prix)} €/kg</span><span class="s">${esc(s.best.m.nom)}${s.best.km?`, à ${nf0.format(s.best.km)} km. Transport ${nf2.format(s.best.tr)} €/kg`:''}</span></div>
-    <div><span class="k">Vous gagnez en moyenne</span><span class="v ${s.marge<0?'perte':'gain'}">${eur(total(s.marge))}</span><span class="s">${eurC(total(s.parMois))} par mois. <span class="verdict ${s.rentables>=8?'ok':s.rentables>=6?'mid':'no'}">Gain positif ${s.rentables} fois sur 10</span><br>Mauvaise année : ${eurC(total(mP20))}${state.metric==='mois'?' par mois':''}. Cause : ${esc(s.cause)}. 4 années sur 5 font mieux.${s.heures>0?`<br>Une heure de votre travail rapporte ${nf2.format(s.remH)} €.`:''}<br>${bestLbl.charAt(0).toUpperCase()+bestLbl.slice(1)}.</span></div>`;
+    <div><span class="k">Vous gagnez en moyenne</span><span class="v ${s.marge<0?'perte':'gain'}">${eur(total(s.marge))}</span><span class="s">${eurC(total(s.parMois))} par mois. <span class="verdict ${s.rentables>=8?'ok':s.rentables>=6?'mid':'no'}">Gain positif ${s.rentables} fois sur 10</span><br>Mauvaise année : ${eurC(total(mP20))}${state.metric==='mois'?' par mois':''}. Cause : ${esc(s.cause)}. 4 années sur 5 font mieux.${s.heures>0?`<br>Une heure de votre travail rapporte ${nf2.format(s.remH)} €${state.mo==='smic'?`, ${s.remH>=state.taux?'plus':'moins'} que le SMIC (${nf2.format(state.taux)} €)`:''}.`:''}<br>${bestLbl.charAt(0).toUpperCase()+bestLbl.slice(1)}.</span></div>`;
+  renderFacons(c);
   // Barres
   const pick = state.metric==='mois' ? (x=>[x.parMois,x.parMoisP20]) : (x=>[x.marge,x.margeP20]);
   const vals = arr.map(x=>pick(x).map(total));
@@ -1369,7 +1404,7 @@ function renderDetail(){
   f.push(`<li><span>Ventes (${nf0.format(state.vendu)} % de la récolte vendue à ${nf2.format(s.best.prix)} €/kg, plus cher quand tout le monde récolte peu)</span><span class="pos">${eur(total(s.recette))}</span></li>`);
   if (s.tr > 0) f.push(`<li><span>Transport vers ${esc(s.best.m.nom)} (${s.best.km!=null?nf0.format(s.best.km)+' km, ':''}${s.trips} allers-retours)</span><span class="neg">−${eur(total(s.tr))}</span></li>`);
   f.push(`<li><span>Achats : semences, engrais, traitements${s.plF>1.005?` (plants ${sgn((s.plF-1)*100)} % plus chers d’ici la plantation)`:''}${s.coutEau>.005?', gazole de la pompe '+nf2.format(s.coutEau)+' €/m²':''}${s.coutAbri>0?', abri '+nf2.format(s.coutAbri)+' €/m²':''}</span><span class="neg">−${eur(total(s.cout))}</span></li>`);
-  if (s.heures > 0) f.push(`<li><span>Votre travail : ${nf0.format(s.heures)} heures (${nf0.format(eff(c,'h')*state.surface/100)} au champ, ${nf0.format(s.best.hV)} pour vendre)${s.taux ? ' à '+nf2.format(s.taux)+' € de l’heure' : ', non compté'}</span><span class="neg">${s.mo>0 ? '−'+eur(total(s.mo)) : '0 €'}</span></li>`);
+  if (s.heures > 0) f.push(`<li><span>Votre travail : ${nf0.format(s.heures)} heures (${nf0.format(eff(c,'h')*(s.abri?ABRI_H:1)*state.surface/100)} au champ, ${nf0.format(s.best.hV)} pour vendre)${s.taux ? ' à '+nf2.format(s.taux)+' € de l’heure' : ', non compté'}</span><span class="neg">${s.mo>0 ? '−'+eur(total(s.mo)) : '0 €'}</span></li>`);
   f.push(`<li><span><b>Ce qui vous reste en moyenne</b>, entre ${eur(total(s.minMarge))} et ${eur(total(s.maxMarge))} selon la météo et le marché</span><span class="${s.marge>=0?'pos':'neg'}"><b>${eur(total(s.marge))}</b></span></li>`);
   $('#factors').innerHTML = f.join('');
   // Lune

@@ -140,3 +140,38 @@ Ce qui n'a pas été changé, et pourquoi :
 - **Prix** : une fois par semaine, relever la mercuriale « marché de gros » sur mflreunion.re (source DAAF Réunion) et ajouter une ligne par produit au kilo dans `releves`.
 - **Climat** : chaque mois, ajouter le mois écoulé depuis `https://www.infoclimat.fr/climatologie/annee/<année>/sainte-marie-aeroport-de-saint-denis-gillot/valeurs/61980.html`.
 - **Carburant** : chaque 1er du mois, ajouter la ligne du mois.
+
+## Guyane : contrôle de tous les légumes contre le référentiel (1er décembre 2026)
+
+Source : référentiel technico-économique de la Guyane, CT Guyane et chambre d'agriculture, version du 19 novembre 2018 (https://www.ctguyane.fr/www/wp-content/uploads/2020/01/rte-version-finale-19-11-18.pdf), relu fiche par fiche.
+La colonne « Référentiel » donne la marge brute par heure de travail (avant paiement du travail), du prix gros au prix détail 2019. La colonne « Appli » donne la même mesure dans l'appli, meilleure semaine, pression moyenne, arrosé, avec les prix DAAF de 2026.
+
+| Légume | Référentiel €/h | Appli €/h | Écart expliqué par |
+|---|---|---|---|
+| Cive (ciboule) | 35 à 39 | 52 | prix DAAF 2026 : 12,7 €/kg contre 6 à 6,5 en 2019 |
+| Laitue (salade) | 14 à 19 | 40 | prix DAAF 2026 : 10,2 €/kg contre 3,7 à 4,8 en 2019 |
+| Chou pommé | 12 à 23 | 26 | prix DAAF 2026 : 4,9 €/kg contre 1,75 à 2,95 |
+| Persil (sous serre) | 34 à 38 | 25 | l'appli compte 19 semaines de culture contre 38 |
+| Courgette | 22 à 23 | 19 | proche |
+| Concombre | 7 à 9 | 9 | égal |
+| Pastèque | 13 à 23 | 20 | égal |
+| Poivron | 14 à 26 | 15 | bas de la fourchette |
+| Tomate | 15 à 25 | 15 | égal depuis la v25 (cycle raccourci) |
+| Aubergine | 17 à 24 | 11 | rendement de l'appli 2,7 kg/m² contre 4,7 ; coûts 2026 plus hauts |
+| Giraumon | 17 à 35 | 15 | proche du bas |
+| Melon | 17 à 21 | 9 | coûts de l'appli (1,1 €/m²) deux fois ceux du référentiel (0,5) : à revoir avec la chambre d'agriculture |
+| Piment | 15 à 23 | 9 | rendement 0,66 kg/m² contre 2,25 ; prix 2026 trois fois plus haut |
+| Patate douce | 9 à 13 | 6 | un peu bas |
+| Dachine | 3 à 6 | 2 | égal |
+| Manioc | 4 à 5 | 13 | le référentiel valorise 0,40 €/kg (vente à un transformateur), l'appli le prix frais du marché |
+
+Ce que montre ce tableau : les légumes-feuilles sont déjà au niveau du référentiel, ou au-dessus seulement à cause des prix relevés par la DAAF en 2026, bien plus hauts qu'en 2019.
+Le référentiel lui-même donne 3 990 € de marge brute par are et par cycle pour le persil sous serre (38 semaines, 117 h), soit plus que l'appli. Rien ne justifie de baisser ces gains par mètre carré.
+Le vrai plafond est le volume que le marché absorbe, que le référentiel ne mesure pas : voir la dernière puce des limites dans l'appli.
+
+Ce qui a changé en v25 :
+- Tomate : cycle de 110 à 85 jours jusqu'à la première récolte, récolte de 6 à 5 semaines. La chambre d'agriculture (« Protection intégrée de la tomate en Guyane », 2020, p. 4) donne une récolte 60 à 80 jours après la plantation, et le référentiel un cycle total de 15 semaines. L'appli en comptait 23.
+- Sous abri : le travail est compté 25 % plus haut par semaine de culture (`ABRI_H`). Le référentiel donne, par semaine de culture, un travail sous serre supérieur de 29 % pour la tomate, 17 % pour le piment, 39 % pour le poivron.
+- Autres légumes : aucune valeur de rendement, de coût ou de cycle n'a été changée.
+
+Rendements réels, hors Guyane : l'enquête sur les pratiques culturales en légumes de la DAAF de Guadeloupe (document essentiel_pkleg22.pdf) relève 12 t/ha pour la tomate, 9 pour la laitue et la cive, 7 pour le giraumon et 15 pour le melon. Les rendements du référentiel et de l'appli sont donc plutôt des bons rendements que des moyennes.

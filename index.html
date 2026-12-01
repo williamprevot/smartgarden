@@ -23,7 +23,7 @@
   <header class="top">
     <div>
       <div class="eyebrow">Pour les maraîchers et les producteurs de fruits <span data-terr="de">de Guyane</span></div>
-      <h1><img class="logo" src="img/favicon.svg" alt="" width="60" height="60"><span>SmartGarden</span></h1>
+      <h1><img class="logo" src="img/logo.svg" alt="" width="35" height="37"><span>SmartGarden</span></h1>
       <p class="lede">Que planter cette semaine, à côté de quoi, et sur quel marché vendre pour gagner le plus. <span data-terr="sources">Pour vous conseiller, l’appli suit les prix relevés chaque semaine par la DAAF Guyane sur les marchés de Cayenne, de l’Île de Cayenne, de Kourou et de Saint-Laurent, la pluie, la température et le soleil mesurés par Météo-France, le prix du carburant fixé par la préfecture et la saison annoncée par la NOAA.</span></p>
     </div>
     <div class="status">
@@ -346,6 +346,7 @@
           <input type="range" id="dWeek" min="0" max="51" step="1">
         </div>
       <div class="kpis" id="kpis"></div>
+      <div class="facons" id="dFacons"></div>
       <div>
         <div class="chart-title">Ce que vous gagnez selon la semaine où vous plantez <span id="chartUnit"></span></div>
         <div class="scroll-x">
@@ -497,7 +498,7 @@
           </ol>
           <h3>Limites</h3>
           <ul>
-            <li>Votre temps de travail est payé au SMIC dans le calcul, ce que ne fait pas le référentiel de la chambre d'agriculture. En plein champ, ses propres chiffres donnent environ 15 € de l'heure pour la tomate et le piment, 17 € pour l'aubergine et 7 € seulement pour le concombre. Un légume affiché en perte peut donc laisser un revenu correct si vous ne comptez pas votre travail (réglage « Votre temps de travail », « Non compté »).</li>
+            <li>Votre temps de travail est payé au SMIC dans le calcul, ce que ne fait pas le référentiel de la chambre d'agriculture. En plein champ, ses propres chiffres donnent environ 15 € de l'heure pour la tomate et le piment, 17 € pour l'aubergine et 7 € seulement pour le concombre. Un légume affiché en perte peut donc laisser un revenu correct si vous ne comptez pas votre travail (réglage « Votre temps de travail », « Non compté »). Pour chaque légume, le tableau « Et avec une autre façon de cultiver ? » montre ce que change l'arrosage ou l'abri. Sous abri, le travail est compté 25 % plus haut par semaine de culture (taille, tuteurage), comme dans le référentiel.</li>
             <li>Rendements, coûts et pertes animales sont des estimations : ajustez-les avec vos chiffres. Les prix viennent des mercuriales DAAF pour chaque légume relevé. Certaines cultures n'ont pas de fiche dans le référentiel : leurs chiffres sont des repères à confirmer.</li>
             <li>Vérifiez que vos débouchés peuvent absorber les volumes, surtout pour les légumes-feuilles, et réglez la part de la récolte vendue. Le gain par mois suppose que tout se vend au prix relevé : un marché local absorbe peu de persil ou de ciboule par semaine. Ne multipliez pas le gain d'un mois par douze, et ne plantez pas 1000 m² d'un seul légume sans acheteur identifié.</li>
             <li>Si beaucoup d'agriculteurs plantent la même culture la même semaine, le prix à la récolte baissera. Étalez vos semis et variez les cultures.</li>
@@ -537,7 +538,7 @@
 
   <footer class="foot">
     <div class="ft-brand">
-      <img class="ft-logo" src="img/favicon.svg" alt="" width="60" height="60">
+      <img class="ft-logo" src="img/logo.svg" alt="" width="34" height="36">
       <div><b id="ftNom">SmartGarden</b><span id="ftEd"></span></div>
     </div>
     <dl class="ft-grid" id="ftGrid"></dl>
