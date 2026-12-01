@@ -46,6 +46,7 @@ outils/importer_mercuriales.py — ajoute les PDF de mercuriales DAAF à data/me
 sw.js                    — fonctionnement hors connexion
 manifest.webmanifest     — installation sur téléphone
 js/installer.js          — bouton « Installer l'appli »
+js/tour.js               — visite guidée de la première connexion (8 écrans, rejouable depuis les réglages)
 img/                     — icônes et captures d'écran
 stores/                  — fiche, bannière et guide pour le Play Store
 confidentialite.html     — politique de confidentialité (à compléter : contact)

@@ -23,7 +23,7 @@
   <header class="top">
     <div>
       <div class="eyebrow">Pour les maraîchers et les producteurs de fruits <span data-terr="de">de Guyane</span></div>
-      <h1><img class="logo" src="img/favicon.svg" alt="" width="40" height="40"><span>SmartGarden</span></h1>
+      <h1><img class="logo" src="img/favicon.svg" alt="" width="60" height="60"><span>SmartGarden</span></h1>
       <p class="lede">Que planter cette semaine, à côté de quoi, et sur quel marché vendre pour gagner le plus. <span data-terr="sources">Pour vous conseiller, l’appli suit les prix relevés chaque semaine par la DAAF Guyane sur les marchés de Cayenne, de l’Île de Cayenne, de Kourou et de Saint-Laurent, la pluie, la température et le soleil mesurés par Météo-France, le prix du carburant fixé par la préfecture et la saison annoncée par la NOAA.</span></p>
     </div>
     <div class="status">
@@ -218,7 +218,7 @@
         <div class="field"><label for="taux">Valeur d'une heure de travail (€)</label><input type="number" id="taux" min="0" step="0.1" inputmode="decimal"></div>
       </div>
     </details>
-    <div class="set-foot"><button type="button" class="linkbtn" id="obAgain">Revoir le guide de départ</button></div>
+    <div class="set-foot"><button type="button" class="linkbtn" id="obAgain">Revoir le guide de départ</button> <button type="button" class="linkbtn" id="tourAgain">Revoir la visite guidée</button></div>
   </div>
   </details>
 
@@ -537,12 +537,13 @@
 
   <footer class="foot">
     <div class="ft-brand">
-      <img class="ft-logo" src="img/favicon.svg" alt="" width="36" height="36">
+      <img class="ft-logo" src="img/favicon.svg" alt="" width="60" height="60">
       <div><b id="ftNom">SmartGarden</b><span id="ftEd"></span></div>
     </div>
     <dl class="ft-grid" id="ftGrid"></dl>
     <p class="ft-note">Les chiffres donnent un ordre d'idée pour comparer les dates et les marchés. Ils ne garantissent pas un revenu.</p>
-    <p class="ft-links"><span id="ftCopy"></span> <a href="confidentialite.html">Confidentialité</a> <a href="confidentialite.html#suppression">Supprimer mon compte</a> <a href="cgv.html" data-pro-legal hidden>Conditions de vente</a> <a href="mentions-legales.html" data-pro-legal hidden>Mentions légales</a></p>
+    <p class="ft-links"><a href="confidentialite.html">Confidentialité</a> <a href="confidentialite.html#suppression">Supprimer mon compte</a> <a href="cgv.html" data-pro-legal hidden>Conditions de vente</a> <a href="mentions-legales.html" data-pro-legal hidden>Mentions légales</a></p>
+    <p class="ft-copy" id="ftCopy"></p>
   </footer>
 </div>
 <div id="tip" hidden></div>
@@ -556,6 +557,7 @@
 <script src="js/app.js" defer></script>
 <script src="js/cloud.js" defer></script>
 <script src="js/installer.js" defer></script>
+<script src="js/tour.js" defer></script>
 <script>
   if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 </script>

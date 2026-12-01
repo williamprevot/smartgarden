@@ -1500,10 +1500,10 @@ function renderFooter(){
   const rel = (OFFICIEL.releves||[]).map(r=>r.date).sort(), dd = s => fdy(new Date(s+'T12:00:00'));
   const sc = series(state.zone), lastC = Object.keys(CARBU.mois).sort().pop();
   const majs = [OFFICIEL.maj, CLIMAT.maj, CARBU.maj, ENSO && ENSO.maj].filter(Boolean).sort();
-  let ed = `Édition ${an}.` + (majs.length ? ` Mise à jour le ${dd(majs[majs.length-1])}.` : '');
+  let ed = majs.length ? `Mise à jour le ${dd(majs[majs.length-1])}.` : '';
   if (TERR.majJour !== undefined){ const d = new Date(); d.setHours(12,0,0,0); do { d.setDate(d.getDate()+1); } while (d.getDay() !== TERR.majJour); ed += ` Prochains prix le ${JOURS[d.getDay()]} ${fd(d)}`.replace(/\.$/, '') + '.'; }
   const cell = (k, v) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`;
-  $('#ftNom').textContent = nom; $('#ftEd').textContent = ed; $('#ftCopy').textContent = `© ${an} ${nom}`;
+  $('#ftNom').textContent = nom; $('#ftEd').textContent = ed.trim(); $('#ftCopy').textContent = `© ${an} ${nom}`;
   $('#ftGrid').innerHTML = cell('Prix des marchés', rel.length ? dd(rel[rel.length-1]) : 'estimations') + cell('Météo', moisAbs(sc.E)) +
     cell('Carburant', lastC ? moisCle(lastC) : '') + (ENSO && ENSO.prevision && ENSO.maj ? cell('Saison annoncée', moisCle(ENSO.maj.slice(0,7))) : '');
 }
@@ -1572,6 +1572,7 @@ function obOpen(){
 function obClose(apply){
   if (apply){ state.lieu = OB.lieu || {mode:'node', id:$('#obLieu').value}; Object.assign(state, {conduite:OB.conduite, surface:OB.surface, conso:OB.conso, fuel:OB.fuel}); }
   state.onboarded = true; $('#onboard').hidden = true; update();
+  window.dispatchEvent(new Event('cmg:onboarded')); // js/tour.js : lance la visite guidée la première fois
   if (apply) $('#now').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
 }
 $('#obLieu').addEventListener('change', ()=>{ OB.lieu = null; $('#obLieuInfo').textContent = ''; });

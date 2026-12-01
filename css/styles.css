@@ -533,11 +533,11 @@ body.pro-ouvert{overflow:hidden}
 .pro-bandeau{position:sticky;top:0;z-index:900;margin:0 -16px;padding:10px 16px;background:var(--accent);color:var(--accent-ink);font-weight:600;text-align:center}
 
 /* ---------- Logo et pied de page ---------- */
-h1 .logo{width:.9em;height:.9em;min-width:32px;min-height:32px;border-radius:9px;vertical-align:middle}
+h1 .logo{width:60px;height:60px;flex:none;border-radius:14px;vertical-align:middle}
 header.top h1{display:flex;align-items:center;gap:12px}
 footer.foot{max-width:none;display:grid;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:14px}
-.ft-brand{display:flex;gap:14px;align-items:flex-start}
-.ft-logo{width:36px;height:36px;flex:none;border-radius:8px}
+.ft-brand{display:flex;gap:16px;align-items:center}
+.ft-logo{width:60px;height:60px;flex:none;border-radius:14px}
 .ft-brand b{display:block;font-family:var(--font-d);font-size:17px;color:var(--ink);line-height:1.3}
 .ft-brand span{display:block;color:var(--muted);font-size:14px;line-height:1.45}
 .ft-grid{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:520px}
@@ -547,4 +547,24 @@ footer.foot{max-width:none;display:grid;gap:16px;margin-top:36px;padding-top:22p
 .ft-grid dd{margin:2px 0 0;font-size:15px;font-weight:600;color:var(--ink)}
 .ft-note{margin:0;color:var(--muted);max-width:60ch}
 .ft-links{margin:0;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted)}
+.ft-copy{margin:0;color:var(--muted);font-size:14px}
 .ft-links a{color:var(--accent)}
+
+/* ---------- Visite guidée ---------- */
+body.tour-ouvert{overflow:hidden}
+.tour{position:fixed;inset:0;z-index:1100}
+.tour[hidden]{display:none}
+.tour-fond{position:absolute;inset:0;background:rgba(6,12,9,.72)}
+.tour-anneau{position:fixed;border:3px solid var(--accent);border-radius:14px;pointer-events:none;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
+.tour-anneau[hidden]{display:none}
+.tour-carte{position:fixed;left:50%;transform:translateX(-50%);width:min(460px,calc(100% - 24px));max-height:80vh;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px 18px 14px;box-shadow:0 18px 48px rgba(0,0,0,.45);outline:none}
+.tour-carte.bas{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.tour-carte.haut{top:calc(12px + env(safe-area-inset-top,0px))}
+.tour-carte.centre{top:50%;transform:translate(-50%,-50%)}
+.tour-etape{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tour-carte h2{font-family:var(--font-d);font-size:20px;margin:4px 0 6px}
+.tour-carte p{margin:0 0 12px;color:var(--ink-2)}
+.tour-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tour-grow{flex:1}
+.tour-invite{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 14px;padding:12px 16px;border:1px solid var(--accent);border-radius:12px;background:var(--accent-soft)}
+.tour-invite p{flex:1 1 240px;margin:0}
