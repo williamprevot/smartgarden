@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "source": "Prix maximums de vente au détail en Guadeloupe fixés par arrêté préfectoral : décembre 2026, supercarburant 1,80 €/L et gazole 2,07 €/L toutes charges comprises (RCI Guadeloupe du 30/11/2026, recoupé avec France-Antilles). Un seul mois pour l'instant : l'historique reste à ajouter.",
+ "maj": "2026-12-01",
+ "unite": "EUR/L",
+ "mois": {
+  "2026-12": {
+   "essence": 1.8,
+   "gazole": 2.07
+  }
+ }
+}

@@ -22,9 +22,9 @@
 <div class="wrap">
   <header class="top">
     <div>
-      <div class="eyebrow">Pour les maraîchers et les producteurs de fruits de Guyane</div>
+      <div class="eyebrow">Pour les maraîchers et les producteurs de fruits <span data-terr="de">de Guyane</span></div>
       <h1>SmartGarden</h1>
-      <p class="lede">Que planter cette semaine, à côté de quoi, et sur quel marché vendre pour gagner le plus. L'appli suit pour vous la pluie, les prix des marchés et le prix du carburant.</p>
+      <p class="lede">Que planter cette semaine, à côté de quoi, et sur quel marché vendre pour gagner le plus. <span data-terr="sources">Pour vous conseiller, l’appli suit les prix relevés chaque semaine par la DAAF Guyane sur les marchés de Cayenne, de l’Île de Cayenne, de Kourou et de Saint-Laurent, la pluie, la température et le soleil mesurés par Météo-France, le prix du carburant fixé par la préfecture et la saison annoncée par la NOAA.</span></p>
     </div>
     <div class="status">
       <span class="pill" id="pillPrix"><span class="dot"></span><span id="pillPrixTxt">Prix : estimations</span></span>
@@ -113,7 +113,15 @@
   </section>
 
   <details class="settings" id="settings">
-    <summary><span class="set-l"><span class="eyebrow">Mes réglages</span><span id="profil"></span></span><span class="set-r">Modifier</span></summary>
+    <summary>
+      <span class="set-top"><span class="eyebrow">Mes réglages</span><span class="set-r"><span class="set-open">Modifier</span><span class="set-close">Fermer</span></span></span>
+      <span class="set-grid" id="profil">
+        <span class="set-cell"><span class="set-k">Lieu</span><b id="pLieu"></b><span class="set-s" id="pLieuS"></span></span>
+        <span class="set-cell"><span class="set-k">Façon de cultiver</span><b id="pCond"></b></span>
+        <span class="set-cell"><span class="set-k">Surface</span><b id="pSurf"></b></span>
+        <span class="set-cell"><span class="set-k">Véhicule</span><b id="pVeh"></b><span class="set-s" id="pVehS"></span></span>
+      </span>
+    </summary>
   <div class="controls" role="group" aria-label="Réglages">
     <div class="field wide">
       <label for="lieu">Emplacement de l'exploitation</label>
@@ -526,6 +534,8 @@
 <div id="tip" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="js/config.js" defer></script>
+<script src="js/territoires/guyane.js" defer></script>
+<script src="js/territoires/guadeloupe.js" defer></script>
 <script src="js/app.js" defer></script>
 <script src="js/cloud.js" defer></script>
 <script src="js/installer.js" defer></script>
