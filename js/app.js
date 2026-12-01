@@ -282,6 +282,7 @@ delete state.perso; delete state.tc;
 if (state.defautSec !== 1){ state.conduite = 'sec'; state.defautSec = 1; }
 if (!Array.isArray(state.parcelles)) state.parcelles = [];
 if (!Array.isArray(state.plantations)) state.plantations = [];
+if (!Array.isArray(state.arbres)) state.arbres = [];
 if (!state.lieu || !state.lieu.mode) state.lieu = {mode:'node', id:TERR.zoneNoeud[state.zone] || TERR.lieuDefaut};
 if (!['essence','gazole'].includes(state.fuel)) state.fuel = 'gazole';
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} window.dispatchEvent(new Event('cmg:save')); }
@@ -940,29 +941,51 @@ function initControls(){
   $('#parcSel').addEventListener('change', e=>{ state.parcelle = e.target.value; const pc = curParc(); if (pc){ state.surface = pc.surface; state.basse = pc.basse; } update(); });
   $('#plCult').innerHTML = Object.entries(CATS).map(([k,v])=>`<optgroup label="${esc(v.nom)}">${ALL.filter(c=>c.cat===k).map(c=>`<option value="${c.id}">${esc(c.nom)}</option>`).join('')}</optgroup>`).join('');
   $('#plDate').value = isoDay(new Date());
-  $('#pBasse').addEventListener('input', e=> $('#pBasseV').textContent = e.target.value+' %');
-  $('#parcForm').addEventListener('submit', e=>{ e.preventDefault(); const nom = $('#pNom').value.trim(), surf = parseFloat($('#pSurf').value), b = +$('#pBasse').value;
-    if (!nom || !(surf>0)) return; const id = uid(); state.parcelles.push({id, nom, surface:surf, basse:b}); state.parcelle = id; state.surface = surf; state.basse = b; $('#pNom').value = ''; $('#pSurf').value = ''; update(); });
-  $('#plForm').addEventListener('submit', e=>{ e.preventDefault(); const parc = $('#plParc').value, P = state.parcelles.find(q=>q.id===parc);
-    if (!P){ $('#plMsg').textContent = 'Ajoutez d’abord une parcelle à gauche.'; $('#pNom').focus(); return; }
-    const cult = $('#plCult').value, date = $('#plDate').value || isoDay(new Date()), surf = parseFloat($('#plSurf').value) || P.surface;
-    if (CROP[cult].perenne){ const c = CROP[cult], d1 = new Date(date+'T12:00:00'); d1.setMonth(d1.getMonth() + Math.round(c.ans*12));
-      state.plantations.push({id:uid(), parcelle:parc, culture:cult, date, surface:surf, recolteDate: isoDay(d1), ventes:[]});
-      $('#plMsg').textContent = `C’est noté : ${c.nom} sur « ${P.nom} ». Première récolte vers ${MOISL[d1.getMonth()]} ${d1.getFullYear()}.`; update(); return; }
+  /* Détails facultatifs de la fiche de plantation (plan Pro) : écartement choisi, orientation des rangs, soleil */
+  const extras = () => { const o = {}; if (!PRO.a('fiche_plantation')) return o;
+    const r = parseFloat($('#plR').value), p = parseFloat($('#plP').value); if (r>0 && p>0) o.ecart = {r, p};
+    if ($('#plOrient').value) o.orient = $('#plOrient').value; if ($('#plExpo').value) o.expo = $('#plExpo').value; return o; };
+  function planter(P, parc, cult, date, surf, ex){ // enregistre une plantation, renvoie la phrase qui dit quand récolter
+    const c = CROP[cult];
+    if (c.perenne){ const d1 = new Date(date+'T12:00:00'); d1.setMonth(d1.getMonth() + Math.round(c.ans*12));
+      state.plantations.push(Object.assign({id:uid(), parcelle:parc, culture:cult, date, surface:surf, recolteDate: isoDay(d1), ventes:[]}, ex));
+      return `première récolte vers ${MOISL[d1.getMonth()]} ${d1.getFullYear()}`; }
     const keep = {parcelle:state.parcelle, surface:state.surface, basse:state.basse};
     state.parcelle = parc; state.surface = surf; state.basse = P.basse; resolveLoc(); rotCache.clear(); priceCache.clear();
-    const pw = Math.round((new Date(date+'T12:00:00') - START)/(7*86400000)), sm = aggregate(CROP[cult], pw);
-    state.plantations.push({id:uid(), parcelle:parc, culture:cult, date, surface:surf, predRdt: sm.rdt/(PERSO_F[cult] ? PERSO_F[cult].f : 1), recolteDate: isoDay(weekDate(sm.h0)), ventes:[]});
+    const pw = Math.round((new Date(date+'T12:00:00') - START)/(7*86400000)), sm = aggregate(c, pw);
+    state.plantations.push(Object.assign({id:uid(), parcelle:parc, culture:cult, date, surface:surf, predRdt: sm.rdt/(PERSO_F[cult] ? PERSO_F[cult].f : 1), recolteDate: isoDay(weekDate(sm.h0)), ventes:[]}, ex));
     Object.assign(state, keep);
-    $('#plMsg').textContent = `C’est noté : ${CROP[cult].nom} sur « ${P.nom} ». Récolte vers le ${fd(weekDate(sm.h0))}, environ ${nf0.format(sm.rdt*surf)} kg.`; update(); });
-  $('#carnet').addEventListener('click', e=>{ const b = e.target.closest('[data-act]'); if (!b) return; const id = b.dataset.id, act = b.dataset.act;
+    return `récolte vers le ${fd(weekDate(sm.h0))}, environ ${nf0.format(sm.rdt*surf)} kg`;
+  }
+  $('#plForm').addEventListener('submit', e=>{ e.preventDefault(); const parc = $('#plParc').value, P = state.parcelles.find(q=>q.id===parc);
+    if (!P){ $('#plMsg').textContent = 'Ajoutez d’abord une parcelle (onglet Parcelles).'; return; }
+    const cult = $('#plCult').value, date = $('#plDate').value || isoDay(new Date()), surf = parseFloat($('#plSurf').value) || P.surface, ex = extras();
+    const as = PRO.a('fiche_plantation') ? $('#plAssoc').value : '';
+    if (as && as !== cult && !CROP[cult].perenne && !CROP[as].perenne){ // deux cultures sur la même planche : deux lignes du carnet reliées entre elles
+      const part = Math.min(90, Math.max(5, parseFloat($('#plPart').value) || 30)), s2 = Math.round(surf*part/100), s1 = surf - s2, gid = uid();
+      const m1 = planter(P, parc, cult, date, s1, Object.assign({assoc:gid}, ex)), m2 = planter(P, parc, as, date, s2, Object.assign({assoc:gid}, ex));
+      $('#plMsg').textContent = `C’est noté : ${CROP[cult].nom} (${nf0.format(s1)} m²) associé à ${CROP[as].nom} (${nf0.format(s2)} m²) sur « ${P.nom} ». ${CROP[cult].nom} : ${m1}. ${CROP[as].nom} : ${m2}.`;
+    } else $('#plMsg').textContent = `C’est noté : ${CROP[cult].nom} sur « ${P.nom} ». ${planter(P, parc, cult, date, surf, ex).replace(/^./, m=>m.toUpperCase())}.`;
+    update(); });
+  const plArbre = () => { const c = CROP[$('#plCult').value]; $('#plArbreInfo').hidden = !(c && c.perenne); };
+  const plAssocInfo = () => { const c = $('#plCult').value, a = $('#plAssoc').value, el = $('#plAssocInfo'); if (!el) return;
+    if (!a){ el.textContent = 'Laissez « Aucune » si vous ne plantez qu’une culture. Sinon, indiquez la part de la planche réservée à la culture associée.'; return; }
+    if (a === c){ el.textContent = 'Choisissez une culture différente.'; return; }
+    if (!CROP[c] || !CROP[a]){ el.textContent = ''; return; }
+    el.textContent = (BONS_DE[c]||[]).includes(a) ? `${CROP[a].nom} est un bon voisin de ${CROP[c].nom} : bonne association.` : (RAV_VOIS[c] && RAV_VOIS[c].has(a)) ? `Attention : ${CROP[a].nom} et ${CROP[c].nom} attirent les mêmes insectes. Séparez-les si vous le pouvez.` : `Pas d’effet particulier connu entre ${CROP[c].nom} et ${CROP[a].nom}.`; };
+  const plEcartInfo = () => { const d = DENS[$('#plCult').value], el = $('#plEcartInfo'); if (!el) return; $('#plR').placeholder = d ? `conseillé ${d.r}` : ''; $('#plP').placeholder = d ? `conseillé ${d.p}` : '';
+    el.textContent = d ? `Repère de l’appli pour ce légume : ${ecart(CROP[$('#plCult').value])}. Notez ce que vous avez réellement fait : cela aide à comparer les rendements.` : ''; };
+  $('#plAssoc').innerHTML = '<option value="">Aucune culture associée</option>' + Object.entries(CATS).filter(([k])=>k!=='verger').map(([k,v])=>`<optgroup label="${esc(v.nom)}">${ALL.filter(c=>c.cat===k).map(c=>`<option value="${c.id}">${esc(c.nom)}</option>`).join('')}</optgroup>`).join('');
+  $('#plCult').addEventListener('change', ()=>{ plAssocInfo(); plEcartInfo(); plArbre(); }); plArbre(); $('#plAssoc').addEventListener('change', plAssocInfo); plAssocInfo(); plEcartInfo();
+  $('#ferme').addEventListener('click', e=>{ const b = e.target.closest('[data-act]'); if (!b) return; const id = b.dataset.id, act = b.dataset.act;
     const confirm2 = () => { if (b.dataset.ok==='1') return true; b.dataset.ok = '1'; b.textContent = 'Confirmer la suppression'; return false; };
-    if (act==='usep'){ const pc = state.parcelles.find(q=>q.id===id); if (pc){ state.parcelle = id; state.surface = pc.surface; state.basse = pc.basse; update(); } }
-    else if (act==='delp'){ if (!confirm2()) return; state.parcelles = state.parcelles.filter(q=>q.id!==id); state.plantations = state.plantations.filter(x=>x.parcelle!==id); if (state.parcelle===id) state.parcelle = ''; update(); }
-    else if (act==='delpl'){ if (!confirm2()) return; state.plantations = state.plantations.filter(x=>x.id!==id); update(); }
-    else if (act==='rec'){ const kg = parseFloat(b.closest('.act').querySelector('[data-in="kg"]').value), x = state.plantations.find(q=>q.id===id); if (x && kg>=0){ x.recolteKg = kg; update(); } }
+    if (act==='delpl'){ if (!confirm2()) return; state.plantations = state.plantations.filter(x=>x.id!==id); update(); }
+    else if (act==='rec'){ const row = b.closest('.act'), kg = parseFloat(row.querySelector('[data-in="kg"]').value), fin = row.querySelector('[data-in="kfin"]').value, x = state.plantations.find(q=>q.id===id); if (x && kg>=0){ x.recolteKg = kg; if (fin) x.recolteFin = fin; update(); } }
     else if (act==='vente'){ const row = b.closest('.act'), kg = parseFloat(row.querySelector('[data-in="vkg"]').value), prix = parseFloat(String(row.querySelector('[data-in="vprix"]').value).replace(',','.')), x = state.plantations.find(q=>q.id===id);
-      if (x && kg>0 && prix>0){ (x.ventes = x.ventes || []).push({date:isoDay(new Date()), kg, prix, marche:row.querySelector('[data-in="vmar"]').value}); update(); } }
+      if (x && kg>0 && prix>0){ const date = row.querySelector('[data-in="vdate"]').value || isoDay(new Date()), marche = row.querySelector('[data-in="vmar"]').value;
+        const pp = prixAnnonce(x.culture, marche, date); // ce que l'appli annonçait pour ce marché à cette date, avant d'apprendre de cette vente
+        (x.ventes = x.ventes || []).push({date, kg, prix, marche, predPrix: pp > 0 ? Math.round(pp*100)/100 : undefined}); update(); } }
+    else if (act==='delv'){ if (!confirm2()) return; const x = state.plantations.find(q=>q.id===id); if (x && x.ventes){ x.ventes.splice(+b.dataset.i, 1); update(); } }
   });
   $('#vendu').addEventListener('input', e=>{ const v = parseFloat(e.target.value); if (v>=10 && v<=100){ state.vendu = v; deb(update); } });
   const numIn = (id, key, lo, hi) => $('#'+id).addEventListener('input', e=>{ const v = parseFloat(String(e.target.value).replace(',','.')); if (v>=lo && v<=hi){ state[key] = v; deb(update); } });
@@ -972,10 +995,10 @@ function initControls(){
   $('#goBest').addEventListener('click', ()=>{ state.week = bestWeek(state.crop); renderDetail(); markHeatSel(); });
   $('#ycal').addEventListener('click', e=>{ const b = e.target.closest('.yc'); if (!b) return; state.week = +b.dataset.week; renderDetail(); markHeatSel(); });
   $('#dVerger').addEventListener('click', e=>{ if (!e.target.closest('#vgPlante')) return; $('#plCult').value = state.crop; $('#plDate').value = isoDay(new Date()); $('#plSurf').value = state.surface; if (state.parcelle) $('#plParc').value = state.parcelle;
-    openAcc('accCarnet'); $('#carnet').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'}); (state.parcelles.length ? $('#plSurf') : $('#pNom')).focus({preventScroll:true}); });
+    allerCultures(); });
   $('#vgTable').addEventListener('click', e=>{ const el = e.target.closest('[data-crop]'); if (!el) return; state.crop = el.dataset.crop; state.week = 0; renderDetail(); markHeatSel(); save(); goDetail(); });
   $('#jePlante').addEventListener('click', ()=>{ $('#plCult').value = state.crop; $('#plDate').value = isoDay(sowDay(CROP[state.crop], state.week).d); $('#plSurf').value = state.surface; if (state.parcelle) $('#plParc').value = state.parcelle;
-    openAcc('accCarnet'); $('#carnet').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'}); (state.parcelles.length ? $('#plSurf') : $('#pNom')).focus({preventScroll:true}); });
+    allerCultures(); });
   const AK = {aRdt:'rdt',aPrix:'prix',aCout:'cout',aCycle:'cycle',aAnim:'anim',aH:'h'};
   Object.keys(AK).forEach(id=>{
     $('#'+id).addEventListener('change', e=>{ const key = AK[id]; let v = parseFloat(String(e.target.value).replace(',','.'));
@@ -1486,27 +1509,44 @@ function renderEnso(){
 }
 
 /* ---------- Carnet ---------- */
+const ORIENT = {ns:'rangs nord-sud', eo:'rangs est-ouest', nesw:'rangs nord-est / sud-ouest', nwse:'rangs nord-ouest / sud-est'};
+const EXPO = {plein:'plein soleil toute la journée', matin:'soleil le matin seulement', apres:'soleil l’après-midi seulement', mi:'mi-ombre', ombre:'ombre'};
+function prixAnnonce(cid, mid, iso){ // prix producteur que l'appli annonce pour ce légume, ce marché et cette date
+  const c = CROP[cid], m = MKT[mid]; if (!c || !m) return null;
+  const d = new Date(iso+'T12:00:00'); if (isNaN(d)) return null;
+  return (c.perenne ? 1 : PRIX_GROS) * priceW(c, m, Math.round((d - START)/(7*86400000)));
+}
 function renderCarnet(){
   const P = state.parcelles, L = state.plantations;
   $('#plParc').innerHTML = P.length ? P.map(q=>`<option value="${q.id}">${esc(q.nom)}</option>`).join('') : '<option value="">Ajoutez d’abord une parcelle</option>';
   if (state.parcelle && P.some(q=>q.id===state.parcelle)) $('#plParc').value = state.parcelle;
-  $('#parcList').innerHTML = P.length ? P.map(q=>{ const last = L.filter(x=>x.parcelle===q.id).sort((a,b)=>b.date.localeCompare(a.date))[0];
-    return `<li><div><b>${esc(q.nom)}</b>, ${nf0.format(q.surface)} m², ${q.basse} % en terre basse${q.id===state.parcelle?' <span class="badge">utilisée</span>':''}</div>
-      <div class="small muted">Terre : ${esc(SOLS[SOILFX.haut].court)} en haut, ${esc(SOLS[SOILFX.bas].court)} en bas.${last ? ` Dernière culture : ${esc(CROP[last.culture].nom)}, le ${fd(new Date(last.date+'T12:00:00'))}.` : ''}</div>
-      <div class="row-btns">${q.id===state.parcelle ? '' : `<button type="button" class="linkbtn" data-act="usep" data-id="${q.id}">Utiliser pour les calculs</button>`}<button type="button" class="linkbtn danger" data-act="delp" data-id="${q.id}">Supprimer</button></div></li>`; }).join('')
-    : '<li class="small muted">Aucune parcelle pour l’instant. Ajoutez-en une : l’appli tiendra compte de ses sols et de ce qui y a poussé.</li>';
+  $('#plNoParc').hidden = P.length > 0; $('#plForm').hidden = !P.length;
   const today = new Date();
   $('#plList').innerHTML = L.length ? L.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>{ const c = CROP[x.culture], q = P.find(r=>r.id===x.parcelle), d = new Date(x.date+'T12:00:00');
       const pr = x.predRdt ? x.predRdt*(PERSO_F[x.culture] ? PERSO_F[x.culture].f : 1)*x.surface : null, rd = x.recolteDate ? new Date(x.recolteDate+'T12:00:00') : null;
       const vs = x.ventes || [], vKg = vs.reduce((a,v)=>a+v.kg,0), vEur = vs.reduce((a,v)=>a+v.kg*v.prix,0);
       const statut = c && c.perenne && rd ? (rd <= today ? `<b>en production</b> depuis ${MOISL[rd.getMonth()]} ${rd.getFullYear()}` : `première récolte vers ${MOISL[rd.getMonth()]} ${rd.getFullYear()}`)
-        : x.recolteKg ? `récolté ${nf0.format(x.recolteKg)} kg${pr?` (${sgn((x.recolteKg/(x.predRdt*x.surface)-1)*100)} % par rapport à la prévision)`:''}` : (rd ? (rd <= today ? `<b>récolte en cours ou à venir</b> depuis le ${fd(rd)}` : `récolte prévue vers le ${fd(rd)}`) : '');
+        : x.recolteKg ? `récolté ${nf0.format(x.recolteKg)} kg, soit ${nf1.format(x.recolteKg/x.surface)} kg par m²${x.recolteFin ? ', récolte finie le '+fdy(new Date(x.recolteFin+'T12:00:00')) : ''}${pr?` (${sgn((x.recolteKg/(x.predRdt*x.surface)-1)*100)} % par rapport à la prévision)`:''}` : (rd ? (rd <= today ? `<b>récolte en cours ou à venir</b> depuis le ${fd(rd)}` : `récolte prévue vers le ${fd(rd)}`) : '');
+      const mates = x.assoc ? L.filter(y=>y.assoc===x.assoc && y.id!==x.id && CROP[y.culture]) : [];
+      const fiche = [mates.length ? `associé à ${mates.map(y=>CROP[y.culture].nom).join(', ')}` : '', x.ecart ? `plants espacés de ${x.ecart.r} cm entre les rangs et ${x.ecart.p} cm sur le rang` : '', x.orient ? ORIENT[x.orient] : '', x.expo ? EXPO[x.expo] : ''].filter(Boolean);
+      const vlist = vs.length ? `<details class="act"><summary>Mes ventes (${vs.length})</summary><ul class="small vlist">${vs.map((v,k)=>{ const pp = v.predPrix > 0 ? v.predPrix : prixAnnonce(x.culture, v.marche, v.date), m = MKT[v.marche];
+          return `<li>${fdy(new Date(v.date+'T12:00:00'))}${m ? ', '+esc(m.nom) : ''} : ${nf0.format(v.kg)} kg à ${nf2.format(v.prix)} € le kg${pp > 0 ? `, l’appli annonçait ${nf2.format(pp)} € (${sgn((v.prix/pp-1)*100)} %)` : ''} <button type="button" class="linkbtn danger" data-act="delv" data-id="${x.id}" data-i="${k}">Supprimer</button></li>`; }).join('')}</ul></details>` : '';
       return `<li style="border-left:4px solid ${c ? CAT_COL[c.cat] : 'var(--line)'}"><div><b>${esc(c ? c.nom : x.culture)}</b> sur ${q ? '« '+esc(q.nom)+' »' : 'une parcelle supprimée'}, mis en terre le ${fdy(d)}, ${nf0.format(x.surface)} m²</div>
-        <div class="small muted">${statut ? statut.charAt(0).toUpperCase()+statut.slice(1)+'.' : ''}${pr && !x.recolteKg ? ` Environ ${nf0.format(pr)} kg attendus.` : ''}${vKg ? ` Vendu ${nf0.format(vKg)} kg pour <span class="gain">${eur(vEur)}</span>.` : ''}</div>
-        <details class="act"><summary>Noter la récolte</summary><div class="locrow"><input type="number" min="0" step="1" placeholder="kg récoltés au total" data-in="kg" aria-label="Kilos récoltés au total"><button type="button" class="btn ghost" data-act="rec" data-id="${x.id}">Enregistrer</button></div></details>
-        <details class="act"><summary>Noter une vente</summary><div class="locrow"><input type="number" min="0" step="0.1" placeholder="kg" data-in="vkg" aria-label="Kilos vendus"><input type="number" min="0" step="0.01" placeholder="€ le kg" data-in="vprix" aria-label="Prix au kilo"><select data-in="vmar" aria-label="Marché">${MARCHES.map(m=>`<option value="${m.id}">${esc(m.nom)}</option>`).join('')}</select><button type="button" class="btn ghost" data-act="vente" data-id="${x.id}">Enregistrer</button></div></details>
+        <div class="small muted">${statut ? statut.charAt(0).toUpperCase()+statut.slice(1).replace(/\.$/,'')+'.' : ''}${pr && !x.recolteKg ? ` Environ ${nf0.format(pr)} kg attendus.` : ''}${vKg ? ` Vendu ${nf0.format(vKg)} kg pour <span class="gain">${eur(vEur)}</span>.` : ''}</div>
+        ${fiche.length ? `<div class="small muted">${esc(fiche.join(', ').replace(/^./, m=>m.toUpperCase()))}.</div>` : ''}
+        <details class="act"><summary>Noter la récolte</summary><div class="locrow"><input type="number" min="0" step="1" placeholder="kg récoltés au total" data-in="kg" aria-label="Kilos récoltés au total"><input type="date" data-lab="Fin de récolte" data-in="kfin" value="${isoDay(new Date())}" aria-label="Date de fin de récolte"><button type="button" class="btn ghost" data-act="rec" data-id="${x.id}">Enregistrer</button></div></details>
+        <details class="act"><summary>Noter une vente</summary><div class="locrow"><input type="number" min="0" step="0.1" placeholder="kg" data-in="vkg" aria-label="Kilos vendus"><input type="number" min="0" step="0.01" placeholder="€ le kg" data-in="vprix" aria-label="Prix au kilo"><input type="date" data-lab="Date de la vente" data-in="vdate" value="${isoDay(new Date())}" aria-label="Date de la vente"><select data-in="vmar" aria-label="Marché">${MARCHES.map(m=>`<option value="${m.id}">${esc(m.nom)}</option>`).join('')}</select><button type="button" class="btn ghost" data-act="vente" data-id="${x.id}">Enregistrer</button></div></details>
+        ${vlist}
         <button type="button" class="linkbtn danger" data-act="delpl" data-id="${x.id}">Supprimer</button></li>`; }).join('')
     : '<li class="small muted">Aucune plantation notée. Quand vous plantez, notez-le ici : l’appli vous rappellera la récolte et apprendra de vos résultats.</li>';
+  /* Vos prix comparés à ceux que l'appli annonçait pour le même marché et la même date */
+  const parC = {};
+  L.forEach(x=>(x.ventes||[]).forEach(v=>{ const pp = v.predPrix > 0 ? v.predPrix : prixAnnonce(x.culture, v.marche, v.date); if (!(pp > 0) || !CROP[x.culture]) return;
+    const o = parC[x.culture] = parC[x.culture] || {n:0, kg:0, eur:0, pre:0}; o.n++; o.kg += v.kg; o.eur += v.kg*v.prix; o.pre += v.kg*pp; }));
+  const lp = Object.entries(parC).sort((a,b)=>b[1].n-a[1].n);
+  $('#carnetPrix').innerHTML = lp.length ? lp.map(([id,o])=>{ const e = (o.eur/o.pre-1)*100;
+    return `<li>${esc(CROP[id].nom)} : ${o.n} vente${o.n>1?'s':''} à ${nf2.format(o.eur/o.kg)} € le kg en moyenne, l’appli annonçait ${nf2.format(o.pre/o.kg)} € aux mêmes dates et sur les mêmes marchés : ${Math.abs(e) < 3 ? 'vous êtes au même niveau.' : e > 0 ? `vous vendez ${nf0.format(e)} % plus cher.` : `vous vendez ${nf0.format(-e)} % moins cher.`}${o.n < 3 ? ' Encore peu de ventes, ce n’est pas un chiffre solide.' : ''}</li>`; }).join('')
+    : '<li class="muted">Notez vos ventes avec leur date et leur marché : l’appli compare votre prix réel avec le prix qu’elle annonçait, et ajuste ses prix pour vous.</li>';
   const res = CULTURES.map(c=>({c, p:PERSO_F[c.id]})).filter(x=>x.p && x.p.n);
   $('#carnetRes').innerHTML = res.length ? res.map(x=>`<li>${esc(x.c.nom)} : vos récoltes font ${sgn((x.p.brut-1)*100)} % par rapport au modèle (${x.p.n} culture${x.p.n>1?'s':''}). L’appli applique ${sgn((x.p.f-1)*100)} % pour votre ferme, et s’en rapprochera à chaque nouvelle récolte notée.</li>`).join('')
     : '<li class="muted">Rien pour l’instant. Dès que vous notez une récolte, l’appli compare avec sa prévision et s’ajuste à votre ferme.</li>';
@@ -1565,6 +1605,7 @@ function showTip(html, x, y){ tip.innerHTML = html; tip.hidden = false; const r 
 function hideTip(){ tip.hidden = true; }
 function cellTip(cid, w){ const s = GRID[cid][w]; return `<b>${esc(s.c.nom)}</b> planté la semaine du ${fd(weekDate(w))}<br>Récolte du ${fd(weekDate(s.h0))} au ${fd(weekDate(s.h1+1))}<br>Gain moyen : <b>${eur(total(s.marge))}</b> (${eur(total(s.parMois))} par mois)<br>Gain positif ${s.rentables} fois sur 10. Mauvaise année : ${eur(total(s.margeP20))}<br>Vendre à ${esc(s.best.m.nom)}, ${nf2.format(s.best.prix)} €/kg`; }
 function openAcc(id){ const d = document.getElementById(id); if (d) d.open = true; }
+function allerCultures(){ if (window.FERME && window.FERME.ouvrir) window.FERME.ouvrir(state.parcelles.length ? 'cult' : 'parc'); else openAcc('accFerme'); }
 const goDetail = () => { openAcc('accDetail'); $('#detail').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'}); };
 $('#heat').addEventListener('pointermove', e=>{ const el = e.target.closest('.c'); if (!el){ hideTip(); return; } showTip(cellTip(el.dataset.crop, +el.dataset.week), e.clientX, e.clientY); });
 $('#heat').addEventListener('pointerleave', hideTip);
@@ -1592,7 +1633,7 @@ document.addEventListener('pointerdown', e=>{ if (!e.target.closest('#heat, #bar
 window.addEventListener('scroll', hideTip, {passive:true});
 
 /* ---------- Mise à jour ---------- */
-function update(){ computeFuel(); resolveLoc(); syncControls(); buildCal(); computeAll(); renderStatus(); renderNow(); renderVendre(); renderPlanAnnee(); renderHeat(); renderDetail(); renderVerger(); renderClimate(); renderHyp(); renderEnso(); renderCarnet(); renderFooter(); save(); }
+function update(){ computeFuel(); resolveLoc(); syncControls(); buildCal(); computeAll(); renderStatus(); renderNow(); renderVendre(); renderPlanAnnee(); renderHeat(); renderDetail(); renderVerger(); renderClimate(); renderHyp(); renderEnso(); renderCarnet(); renderFooter(); if (window.FERME) window.FERME.rendre(); save(); }
 /* ---------- Guide de départ ---------- */
 const OB = {step:1, lieu:null, conduite:'sec', surface:1000, conso:10, fuel:'gazole'};
 function obRender(){
@@ -1659,8 +1700,11 @@ Promise.all([getJSON(TERR.dossier+'climat.json'), getJSON(TERR.dossier+'mercuria
 
 /* ---------- Passerelle avec js/cloud.js (comptes et sauvegarde) ---------- */
 window.CMG = {
+  territoire: TERR_ID,
   etat: () => JSON.parse(JSON.stringify(state)),
-  appliquer: (partiel) => { const keep = state.week; Object.assign(state, partiel); if (!Array.isArray(state.parcelles)) state.parcelles = []; if (!Array.isArray(state.plantations)) state.plantations = []; if (partiel.onboarded) $('#onboard').hidden = true; update(); state.week = keep; renderDetail(); markHeatSel(); },
+  /* Ce dont js/ferme.js (Ma ferme : plan, arbres, rendement réel) a besoin ; il lit et modifie le même état que l'appli */
+  api: {get state(){ return state; }, TERR, TERR_ID, VERGER, CROP, DENS, MOISL, SOLS, get SOILFX(){ return SOILFX; }, PRO, vergerCalc, esc, nf0, nf1, nf2, eur, sgn, fd, fdy, isoDay, uid, update, save, openAcc},
+  appliquer: (partiel) => { const keep = state.week; Object.assign(state, partiel); if (!Array.isArray(state.parcelles)) state.parcelles = []; if (!Array.isArray(state.plantations)) state.plantations = []; if (!Array.isArray(state.arbres)) state.arbres = []; if (partiel.onboarded) $('#onboard').hidden = true; update(); state.week = keep; renderDetail(); markHeatSel(); },
   archives: a => TERR.cloud ? appliquerArchives(a) : null // la base en ligne ne contient que les archives de la Guyane
 };
 })();

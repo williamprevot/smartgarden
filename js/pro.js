@@ -10,6 +10,7 @@
   const cfg = window.CMG_CONFIG || {}, P = cfg.pro || {};
   const supaOk = cfg.supabaseUrl && !/VOTRE/.test(cfg.supabaseUrl) && cfg.supabaseAnonKey && !/VOTRE/.test(cfg.supabaseAnonKey);
   const actif = !!(P.actif && supaOk);
+  if (actif){ const ci = document.getElementById('cIntro'); if (ci) ci.textContent = 'Créer un compte est gratuit. La sauvegarde en ligne de vos réglages et de votre ferme (parcelles, cultures, arbres) sur tous vos appareils fait partie de SmartGarden Pro, avec un essai offert à la création du compte.'; }
 
   /* Fonctions réservées au Pro. Pour en rendre une gratuite, ajoutez son nom à « gratuit » dans js/config.js. */
   const FONCTIONS = {
@@ -21,8 +22,9 @@
     calendrier_annee: {titre:'Calendrier de l’année', texte:'Tous les légumes, semaine par semaine, pour voir quand planter.'},
     detail_culture:   {titre:'Détail de chaque légume', texte:'Gain, récolte, prix et risques de chaque légume, pour chaque semaine de plantation.'},
     verger:           {titre:'Fruits et arbres fruitiers', texte:'Combien rapporte un verger sur plusieurs années, avec l’attente avant la première récolte.'},
-    carnet:           {titre:'Mon carnet de culture', texte:'Notez vos plantations et vos récoltes : l’appli ajuste ses prévisions à votre ferme.'},
-    sync:             {titre:'Sauvegarde en ligne', texte:'Retrouvez vos réglages et votre carnet sur tous vos appareils.'}
+    fiche_plantation: {titre:'Fiche détaillée de chaque plantation', texte:'Culture seule ou associée, écartement, orientation, soleil reçu, et vos prix de vente comparés à ceux de l’appli.'},
+    ferme:            {titre:'Ma ferme : parcelles, cultures, arbres et plan', texte:'Notez vos parcelles, vos plantations, vos récoltes et vos ventes, placez vos arbres sur un plan, et comparez avec les prévisions de l’appli.'},
+    sync:             {titre:'Sauvegarde en ligne', texte:'Retrouvez vos réglages et votre ferme sur tous vos appareils.'}
   };
   (P.gratuit || []).forEach(f => { if (FONCTIONS[f]) FONCTIONS[f].libre = true; });
 

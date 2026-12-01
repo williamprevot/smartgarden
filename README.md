@@ -8,7 +8,7 @@ des distances routières jusqu'aux marchés et des prix DAAF. L'appli compte 37 
 des mercuriales DAAF, seuls les œufs, le couac, le radis et les petits avocats n'ont pas de prix suivi.
 
 Elle s'installe sur le téléphone comme une application et fonctionne hors connexion au champ.
-Les comptes (gratuits) sauvegardent les réglages et le carnet de chaque agriculteur.
+Les comptes (gratuits) sauvegardent les réglages et la ferme (parcelles, cultures, arbres) de chaque agriculteur.
 
 ## Publier sur le Play Store
 
@@ -32,7 +32,7 @@ Sans Supabase configuré, l'appli marche quand même : les données restent sur 
 ```
 index.html               — la page (structure uniquement)
 css/styles.css           — tous les styles
-js/app.js                — calculs et affichage (modèle climat, marchés, fruits, rotation, carnet…)
+js/app.js                — calculs et affichage (modèle climat, marchés, fruits, rotation, Ma ferme…)
                            généré depuis la page maître de l'artifact ; css/styles.css et index.html aussi
 js/territoires/*.js      — tout ce qui est propre à un territoire (Guyane prête, Guadeloupe, Martinique et La Réunion en brouillon) : voir TERRITOIRES.md
 js/cloud.js              — comptes et sauvegarde en ligne (Supabase)
@@ -52,6 +52,8 @@ stores/                  — fiche, bannière et guide pour le Play Store
 confidentialite.html     — politique de confidentialité (à compléter : contact)
 supabase/schema.sql      — tables et règles de sécurité
 supabase/pro.sql         — abonnements, essai gratuit, sauvegarde réservée au Pro
+supabase/ferme.sql       — arbres de « Ma ferme » et résultats anonymes regroupés (3 agriculteurs minimum, refus respecté)
+supabase/AUTH.md         — connexion Google, Apple et lien par e-mail, pas à pas
 supabase/functions/      — paiement Stripe (create-checkout, stripe-webhook, billing-portal)
 supabase/PRO.md          — guide pas à pas pour ouvrir l'abonnement
 cgv.html, mentions-legales.html — modèles à compléter avant d'encaisser

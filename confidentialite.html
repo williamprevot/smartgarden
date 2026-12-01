@@ -14,6 +14,8 @@
   h2{margin-top:32px;font-size:20px}
   a{color:var(--accent)}
   p,li{color:var(--ink)} .muted{color:var(--muted)}
+  .bt{margin-top:8px;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+  .bt:hover,.bt:focus-visible{border-color:var(--accent)} .bt.confirm{border-color:#e07a5f;color:#e07a5f}
 </style>
 </head>
 <body>
@@ -23,21 +25,24 @@
   <p class="muted">Dernière mise à jour : novembre 2026</p>
 
   <h2>En bref</h2>
-  <p>L'appli a une version gratuite et, lorsqu'elle est proposée, une formule payante SmartGarden Pro. Elle ne contient ni publicité ni outil de mesure d'audience. Sans compte, rien ne quitte votre téléphone. Avec un compte, vos réglages et votre carnet sont sauvegardés pour vous seul.</p>
+  <p>L'appli a une version gratuite et, lorsqu'elle est proposée, une formule payante SmartGarden Pro. Elle ne contient ni publicité ni outil de mesure d'audience. Sans compte, rien ne quitte votre téléphone. Avec un compte, vos réglages et votre ferme sont sauvegardés pour vous seul.</p>
 
   <h2>Sans compte</h2>
-  <p>Vos réglages et votre carnet sont enregistrés uniquement dans votre navigateur (stockage local). Ils ne sont envoyés nulle part.</p>
+  <p>Vos réglages et votre ferme (parcelles, cultures, arbres) sont enregistrés uniquement dans votre navigateur (stockage local). Ils ne sont envoyés nulle part.</p>
 
   <h2>Avec un compte</h2>
   <ul>
-    <li><b>Ce qui est enregistré :</b> votre adresse e-mail, vos réglages (commune ou position choisie, surface, véhicule et autres réglages), vos parcelles, plantations, récoltes et ventes notées.</li>
+    <li><b>Ce qui est enregistré :</b> votre adresse e-mail, vos réglages (commune ou position choisie, surface, véhicule et autres réglages), vos parcelles, plantations, récoltes et ventes notées (avec les prix et les dates), et ce que vous notez dans « Ma ferme » : forme et position de vos parcelles, arbres (espèce, année de plantation, hauteur, tronc, ramure, récoltes) et leurs positions en latitude et longitude.</li>
     <li><b>Pourquoi :</b> pour retrouver vos données sur tous vos appareils et adapter les conseils à votre ferme.</li>
     <li><b>Qui les voit :</b> vous seul. Des règles de sécurité empêchent tout autre compte de les lire.</li>
-    <li><b>Amélioration du modèle :</b> seuls des résultats anonymes et regroupés (écart moyen entre récolte réelle et prévision, par légume, à partir de 3 récoltes) sont utilisés. Aucune adresse, position ni identité n'y figure.</li>
+    <li><b>Amélioration du modèle :</b> sauf si vous la refusez, vos récoltes, vos prix de vente et les mesures de vos arbres entrent dans des résultats regroupés (par légume, ou par espèce et tranche d'âge). Une ligne n'existe que si au moins 3 agriculteurs différents y contribuent. Aucune adresse e-mail, aucun nom, aucune position n'y figure. Pour refuser : « Mon compte », case « Contribuer aux résultats anonymes ». Vos données n'entrent alors plus dans les calculs suivants.</li>
     <li><b>Où :</b> base de données Supabase hébergée dans l'Union européenne.</li>
     <li><b>Sauvegarde en ligne :</b> elle fait partie de la formule Pro. Sans abonnement valide, vos données restent lisibles et récupérables, mais ne sont plus mises à jour en ligne.</li>
     <li><b>Durée :</b> tant que votre compte existe. Sur simple demande, votre compte et toutes vos données sont supprimés.</li>
   </ul>
+
+  <h2>Connexion avec Google ou Apple</h2>
+  <p>Si vous choisissez Google ou Apple, c'est lui qui vérifie votre identité : SmartGarden ne reçoit jamais votre mot de passe. Nous recevons votre adresse e-mail (avec Apple, vous pouvez choisir une adresse relais) et, avec Google, le nom et la photo de votre profil, que l'appli n'utilise pas. Google ou Apple savent que vous vous êtes connecté à SmartGarden, selon leurs propres règles. Vous pouvez aussi vous connecter sans eux, avec un lien reçu par e-mail ou un mot de passe.</p>
 
   <h2>Abonnement et paiement</h2>
   <ul>
@@ -48,17 +53,31 @@
   </ul>
 
   <h2>Localisation</h2>
-  <p>Le bouton « Me localiser » n'est utilisé que si vous le touchez. La position sert à calculer les distances aux marchés et à choisir le climat et le sol de votre zone. Elle n'est enregistrée dans votre compte que si vous êtes connecté.</p>
+  <p>Le bouton « Me localiser » n'est utilisé que si vous le touchez. La position sert à calculer les distances aux marchés et à choisir le climat et le sol de votre zone. Elle n'est enregistrée dans votre compte que si vous êtes connecté. Les positions de vos parcelles et de vos arbres (« Ma ferme ») n'existent que si vous les tapez ou touchez « Ma position » : elles sont visibles de vous seul et ne figurent jamais dans les résultats anonymes.</p>
 
   <h2 id="suppression">Supprimer votre compte SmartGarden</h2>
   <p>Vous pouvez supprimer votre compte et toutes les données qui y sont liées (adresse e-mail, réglages, parcelles, plantations, récoltes et ventes notées) à tout moment :</p>
   <ul>
     <li><b>Dans l’appli</b> : touchez « Mon compte », puis « Supprimer mon compte » et confirmez. La suppression est immédiate et définitive.</li>
+    <li><b>Ce qui est dans votre téléphone</b> : touchez le bouton ci-dessous, ou « Supprimer mon compte » dans l’appli puis « Effacer les données de cet appareil ». Cela vide les réglages, la ferme et la connexion gardés dans ce navigateur, sans toucher à votre compte en ligne.<br><button type="button" id="effacerLocal" class="bt">Effacer les données de cet appareil</button> <span id="effacerMsg" role="status" class="muted"></span></li>
     <li><b>Sans l’appli</b> : écrivez à <b>CONTACT_A_COMPLETER</b> depuis l’adresse de votre compte, avec pour objet « Supprimer mon compte SmartGarden ». Le compte et ses données sont supprimés dans un délai d’un mois au plus, comme le prévoit le RGPD, et vous recevez une confirmation.</li>
   </ul>
-  <p>Les résultats anonymes et regroupés (écart moyen entre récolte réelle et prévision, par légume) ne permettent pas de vous identifier et sont conservés. Ce qui est enregistré dans le navigateur de votre téléphone y reste jusqu’à ce que vous effaciez les données du site ou désinstalliez l’appli.</p>
+  <p>Les résultats anonymes et regroupés (écart moyen entre récolte réelle et prévision, prix obtenus, mesures des arbres) ne permettent pas de vous identifier et sont conservés ; si vous aviez refusé la contribution, vos données n'en font pas partie.</p>
   <h2>Vos droits</h2>
   <p>Vous pouvez accéder à vos données, les corriger, les exporter ou demander leur suppression, conformément au RGPD. Contact : <b>CONTACT_A_COMPLETER</b>.</p>
 </main>
+<script src="js/effacer.js"></script>
+<script>
+(function(){
+  var b = document.getElementById('effacerLocal'), m = document.getElementById('effacerMsg'), pret = false;
+  if (!b) return;
+  b.addEventListener('click', function(){
+    if (!pret){ pret = true; b.textContent = 'Confirmer : tout effacer sur cet appareil'; b.className = 'bt confirm'; return; }
+    var n = window.CMG_EFFACER ? window.CMG_EFFACER() : 0;
+    pret = false; b.textContent = 'Effacer les données de cet appareil'; b.className = 'bt';
+    m.textContent = n ? 'Fait : les données de cet appareil sont effacées.' : 'Rien à effacer sur cet appareil.';
+  });
+})();
+</script>
 </body>
 </html>

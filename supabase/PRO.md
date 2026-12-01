@@ -11,10 +11,12 @@ Tout est déjà écrit dans l'appli. Il reste à créer les comptes chez Supabas
 | Prix, météo, carburant, méthode de calcul | Alertes marché saturé et légumes à éviter |
 | Usage hors ligne, réglages, compte | Où vendre (comparaison des marchés, transport compris) |
 | | Plan de l'année, calendrier de l'année, détail de chaque légume |
-| | Fruits et arbres fruitiers, carnet de culture |
+| | Fruits et arbres fruitiers |
+| | Ma ferme : parcelles, cultures, récoltes et ventes, arbres sur un plan, résultats comparés aux prévisions |
+| | Fiche détaillée de chaque plantation : cultures associées, écartement, orientation, exposition au soleil, prix de vente comparé à celui de l'appli |
 | | Sauvegarde en ligne sur tous les appareils |
 
-Pour rendre une fonction gratuite, ajoutez son nom à `gratuit` dans `js/config.js`, par exemple `gratuit: ['carnet']`. Les noms possibles sont écrits à côté.
+Pour rendre une fonction gratuite, ajoutez son nom à `gratuit` dans `js/config.js`, par exemple `gratuit: ['ferme']`. Les noms possibles sont écrits à côté (dont `fiche_plantation`, qui garde les détails de plantation et les prix comparés).
 
 Prix proposés pour départ : 5,99 € par mois ou 49 € par an, essai de 14 jours sans carte à la création du compte. À vérifier avec de vrais agriculteurs avant d'imprimer quoi que ce soit.
 
@@ -23,7 +25,7 @@ Prix proposés pour départ : 5,99 € par mois ou 49 € par an, essai de 14 jo
 - Le droit « Pro » vit dans la table `abonnements` de Supabase. **Seul Stripe, par la fonction `stripe-webhook`, peut la modifier.**
 - L'appli lit sa ligne, la garde sur l'appareil et la revérifie à chaque ouverture. Sans réseau, le Pro reste valable `graceJours` jours (14 par défaut) après la dernière vérification.
 - Un verrou dans la page peut être contourné par quelqu'un qui sait bricoler. Ce qui est réellement protégé, c'est la sauvegarde en ligne : les règles de la base (`supabase/pro.sql`) refusent l'écriture sans abonnement valide.
-- On ne retient jamais les données d'un agriculteur : si son Pro s'arrête, il peut toujours lire et récupérer son carnet.
+- On ne retient jamais les données d'un agriculteur : si son Pro s'arrête, il peut toujours lire et récupérer sa ferme.
 
 ## Étapes (dans cet ordre)
 

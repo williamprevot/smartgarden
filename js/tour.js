@@ -26,7 +26,7 @@
     {sel: '#planAn > .block-head', titre: 'Mon plan de l’année',
      texte: () => 'Que planter, où et quand pendant douze mois, planche par planche, en alternant les familles de légumes et en étalant les récoltes.' + pro('plan_annuel')},
     {sel: '#plus > h2', titre: 'En savoir plus',
-     texte: () => 'Le détail de chaque légume, le calendrier de l’année, le climat et la méthode de calcul. Et votre carnet : notez vos récoltes, l’appli ajuste ses prévisions à votre ferme.' + pro('carnet')},
+     texte: () => 'Le détail de chaque légume, le calendrier de l’année, le climat et la méthode de calcul. Et Ma ferme : vos parcelles, vos cultures, vos arbres, vos récoltes et vos ventes. L’appli ajuste ses prévisions à votre ferme.' + pro('ferme')},
     {sel: null, titre: 'Bon à savoir',
      texte: () => 'Les gains sont des estimations pour comparer des dates et des marchés, pas une promesse de revenu. Variez vos légumes et étalez vos semis : si tout le monde plante la même chose, le prix baisse. Vous pouvez revoir cette visite dans les réglages.'}
   ];
