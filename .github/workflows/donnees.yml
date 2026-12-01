@@ -1,0 +1,20 @@
+# Après chaque mise à jour des prix, de la météo ou du carburant (fichiers de data/) :
+# vérifie en quelques secondes que les fichiers sont du JSON valide et que rien n'est cassé.
+name: Données
+
+on:
+  push:
+    branches: [main]
+    paths: ['data/**']
+  workflow_dispatch:
+
+jobs:
+  donnees:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/statique.js

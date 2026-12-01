@@ -1,0 +1,40 @@
+pression moyenne surface 1000 conduite irrigue
+id | rdt potentiel | rdt effectif moyen 52 sem | meilleur | gain/mois meilleure sem (1000 m²) | rentable x/10 (meilleure sem) | prix utilisé
+cive | 2 | 1.87 | 1.9 | 2168 | 10 | 10.11 | anim 0.05 | occ 18 sem
+bredes | 2.5 | 2.27 | 2.3 | 1193 | 10 | 3 | anim 0.08 | occ 9 sem
+chou_chinois | 3 | 2.32 | 2.4 | 1137 | 10 | 2.83 | anim 0.2 | occ 8 sem
+persil | 1.5 | 1.17 | 1.2 | 1014 | 8 | 15.28 | anim 0.2 | occ 19 sem
+laitue | 2 | 1.48 | 1.6 | 731 | 8 | 4.61 | anim 0.2 | occ 9 sem
+radis | 2.5 | 2.22 | 2.3 | 689 | 7 | 2.14 | anim 0.08 | occ 6 sem
+packchoi | 2.5 | 1.93 | 2 | 630 | 8 | 2.64 | anim 0.2 | occ 8 sem
+tomate | 5 | 3.19 | 3.48 | 621 | 7 | 5.3 | anim 0.3 | occ 19 sem
+courgette | 3.5 | 2.33 | 2.45 | 479 | 8 | 3.17 | anim 0.3 | occ 13 sem
+pasteque | 3.5 | 2.63 | 2.78 | 477 | 9 | 1.96 | anim 0.2 | occ 15 sem
+navet | 2.5 | 2.17 | 2.25 | 472 | 8 | 2.54 | anim 0.1 | occ 10 sem
+igname_jaune | 2 | 1.75 | 1.75 | 230 | 10 | 4.32 | anim 0.12 | occ 51 sem
+igname | 2.5 | 2.18 | 2.19 | 219 | 10 | 3.24 | anim 0.12 | occ 46 sem
+haricot | 2 | 1.77 | 1.8 | 185 | 7 | 3.7 | anim 0.1 | occ 15 sem
+igname_violet | 2.5 | 2.18 | 2.19 | 162 | 8 | 2.88 | anim 0.12 | occ 46 sem
+gombo | 1.8 | 1.64 | 1.65 | 140 | 7 | 4.18 | anim 0.08 | occ 19 sem
+christophine | 4 | 3.58 | 3.62 | 115 | 7 | 2.35 | anim 0.08 | occ 43 sem
+concombre_piquant | 2.5 | 1.72 | 1.75 | 45 | 6 | 2.82 | anim 0.3 | occ 15 sem
+tayove | 2 | 1.79 | 1.79 | 35 | 7 | 2.27 | anim 0.1 | occ 51 sem
+mais | 1.2 | 0.89 | 0.9 | -2 | 5 | 1.77 | anim 0.25 | occ 14 sem
+gingembre | 1.5 | 1.41 | 1.41 | -15 | 4 | 4.03 | anim 0.05 | occ 46 sem
+manioc | 1.65 | 1.15 | 1.15 | -64 | 0 | 1 | anim 0.3 | occ 53 sem
+giraumon | 1.7 | 1.24 | 1.27 | -87 | 2 | 1.23 | anim 0.25 | occ 18 sem
+aubergine | 5.6 | 3.84 | 3.91 | -113 | 4 | 2.49 | anim 0.3 | occ 26 sem
+poivron | 2.5 | 1.67 | 1.74 | -120 | 4 | 4.13 | anim 0.3 | occ 26 sem
+piment_veg | 1.5 | 1.21 | 1.24 | -187 | 3 | 6.33 | anim 0.17 | occ 31 sem
+concombre_torchon | 3 | 2.06 | 2.1 | -201 | 3 | 1.85 | anim 0.3 | occ 19 sem
+dachine | 0.55 | 0.47 | 0.47 | -203 | 0 | 1.99 | anim 0.15 | occ 42 sem
+patate | 0.75 | 0.6 | 0.6 | -210 | 0 | 1.42 | anim 0.2 | occ 23 sem
+chou | 3.5 | 2.65 | 2.79 | -216 | 3 | 1.95 | anim 0.2 | occ 18 sem
+piment | 1.2 | 0.97 | 0.99 | -243 | 3 | 7.25 | anim 0.17 | occ 33 sem
+sorossi | 2 | 1.37 | 1.4 | -275 | 1 | 2.71 | anim 0.3 | occ 19 sem
+oseille | 0.8 | 0.74 | 0.75 | -299 | 0 | 3.25 | anim 0.06 | occ 24 sem
+concombre_long | 4 | 2.71 | 2.8 | -310 | 3 | 1.58 | anim 0.3 | occ 13 sem
+melon | 2 | 1.18 | 1.29 | -421 | 0 | 2.18 | anim 0.35 | occ 15 sem
+concombre | 4 | 2.71 | 2.8 | -525 | 1 | 1.54 | anim 0.3 | occ 12 sem
+haricot_vert | 1.2 | 1.04 | 1.08 | -631 | 0 | 3.75 | anim 0.1 | occ 12 sem
+Semaine 0, légumes rentables : 16 cive 1343€/mois, bredes 922€/mois, chou_chinois 780€/mois, persil 511€/mois, pasteque 450€/mois, radis 397€/mois, packchoi 341€/mois, navet 235€/mois, igname_jaune 162€/mois

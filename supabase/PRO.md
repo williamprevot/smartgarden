@@ -10,7 +10,7 @@ Tout est déjà écrit dans l'appli. Il reste à créer les comptes chez Supabas
 | Les 3 meilleurs légumes de la semaine, avec leur gain, leur récolte, où les vendre et la lune | Liste complète des légumes rentables, tri « moins de concurrence » |
 | Prix, météo, carburant, méthode de calcul | Alertes marché saturé et légumes à éviter |
 | Usage hors ligne, réglages, compte | Où vendre (comparaison des marchés, transport compris) |
-| | Plan de l'année, calendrier de l'année, détail de chaque légume |
+| | Plan de l'année, calendrier annuel des plantations, planter un légume en détail |
 | | Fruits et arbres fruitiers |
 | | Ma ferme : parcelles, cultures, récoltes et ventes, arbres sur un plan, résultats comparés aux prévisions |
 | | Fiche détaillée de chaque plantation : cultures associées, écartement, orientation, exposition au soleil, prix de vente comparé à celui de l'appli |

@@ -127,8 +127,8 @@ section.block{background:var(--surface);border:1px solid var(--line);border-radi
 .heat .grp{grid-column:1 / -1;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600;padding:8px 0 2px}
 .heat .c{height:22px;border-radius:3px;background:var(--cell-0);cursor:pointer;position:relative}
 .heat .c.best::after{content:"";position:absolute;inset:0;margin:auto;width:10px;height:10px;box-sizing:border-box;border-radius:50%;border:2px solid var(--best-ring)}
-.heat .c.sel{outline:2px solid var(--ink);outline-offset:-1px}
-.heat .c:hover{outline:2px solid var(--accent);outline-offset:-1px}
+.heat .c.sel{outline:2px solid var(--ink);outline-offset:1px;z-index:2}
+.heat .c:hover{outline:2px solid var(--accent);outline-offset:1px;z-index:2}
 .legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12.5px;color:var(--muted)}
 .legend .sw{display:inline-flex;gap:2px;align-items:center}
 .legend .sw i{display:inline-block;width:7px;height:14px;border-radius:3px}
@@ -198,6 +198,22 @@ section.block{background:var(--surface);border:1px solid var(--line);border-radi
 .ycal .yc.best::after{content:"";position:absolute;inset:0;margin:auto;width:10px;height:10px;box-sizing:border-box;border-radius:50%;border:2px solid var(--best-ring)}
 .ycal .yh{height:18px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;padding:0 6px}
 .ycal .mo{font-size:11px;color:var(--muted);white-space:nowrap}
+.ycap{margin:6px 0 0;font-size:13px;color:var(--ink-2)} .ycap b{color:var(--ink)}
+.ycal .mo .ms{display:none}
+.ycal .yh{container-type:inline-size;padding:0;box-sizing:border-box;min-width:0}
+.ycal .yh>span{display:none;padding:0 6px}
+@container (min-width:54px){.ycal .yh>span{display:inline}}
+@media (max-width:640px){
+  .ycal{min-width:0;grid-template-columns:54px repeat(52,minmax(0,1fr));gap:4px 0}
+  .ycal .lbl{font-size:11px}
+  .ycal .yc{height:38px;border-radius:1px;touch-action:pan-y}
+  .ycal .yc.sel{outline-offset:0;outline-width:3px}
+  .ycal .yc.best::after{width:5px;height:5px;border-width:1.5px}
+  .ycal .yh{height:22px;border-radius:11px}
+  .ycal .mo{font-size:10px;overflow:hidden}
+  .ycal .mo .ml{display:none} .ycal .mo .ms{display:inline}
+}
+@media (max-width:340px){.ycal .mo{font-size:8.5px}}
 .chart-legend .yl{width:7px;height:14px;border-radius:3px}
 .chart-legend .yl.bon{background:var(--yc-bon)} .chart-legend .yl.pos{background:var(--yc-pos)} .chart-legend .yl.evit{background:var(--n3)} .chart-legend .yl.rec{background:var(--accent);width:16px;height:8px;border-radius:4px}
 .choice{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;background:var(--surface)}
@@ -570,10 +586,10 @@ body.tour-ouvert{overflow:hidden}
 .tour-invite p{flex:1 1 240px;margin:0}
 
 /* ---------- Calendrier : meilleures semaines de chaque culture, cultures sans gain ---------- */
-.heat .c.win::before{content:"";position:absolute;left:2px;right:2px;bottom:1px;height:3px;border-radius:2px;background:var(--best-ring);opacity:.95}
+.heat .c.win{box-shadow:inset 0 0 0 2px var(--best-ring)}
 .heat .rlabel.jamais{color:var(--muted)}
 .heat .rlabel.jamais[aria-current="true"]{color:var(--accent)}
-.winmk{display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--best-ring);vertical-align:middle;margin-right:6px}
+.winmk{display:inline-block;width:11px;height:16px;box-sizing:border-box;border-radius:3px;border:2px solid var(--best-ring);vertical-align:middle;margin-right:6px}
 .jamais-note{flex:1 1 100%;color:var(--muted);font-size:12.5px}
 .facons{margin:16px 0}
 .facons table{font-size:13.5px}

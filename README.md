@@ -151,6 +151,13 @@ Plus il y a de semaines (idéalement depuis 2023), plus l'appli connaît la vrai
 de chaque légume : dès 9 mois couverts, elle utilise la courbe de prix réelle mois par mois.
 La correspondance entre les légumes de l'appli et les libellés DAAF est en tête du script.
 
+## Tests automatiques
+
+Le dossier `tests/` contient les tests de l'appli (calcul, calendrier sur téléphone, Ma ferme, comptes, visite guidée,
+verrou Pro, 4 territoires). GitHub les lance tout seul à chaque `git push` (onglet *Actions* du dépôt).
+Pour les lancer chez vous : `pip install -r tests/requirements.txt`, `python -m playwright install chromium`, puis
+`python tests/run.py`. Détails dans `tests/README.md`.
+
 ## Limites de l'offre gratuite
 
 - **Supabase** : 500 Mo de base (des milliers d'agriculteurs), 50 000 utilisateurs actifs par mois.

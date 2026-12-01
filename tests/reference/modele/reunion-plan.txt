@@ -1,0 +1,5 @@
+planche 1 bredes(0-8) > cive(11-28) > igname_jaune(31-81)
+planche 2 chou_chinois(0-7) > bredes(10-18) > packchoi(21-28) > igname_violet(31-76)
+planche 3 radis(8-13) > pasteque(16-30) > igname(35-80)
+planche 4 haricot(5-20) > tayove(30-80)
+total gain 12 mois 2761 | légumes distincts 11 | répétitions {"bredes":2}

@@ -27,6 +27,7 @@ for (const n of NODES) if (ADJ[n.id]){ const d = {[n.id]:0}, done = new Set(); f
 
 const STN = TERR.stations;
 const MOIS = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const MOIS3 = ['jan','fév','mar','avr','mai','jun','jul','aoû','sep','oct','nov','déc']; // sur téléphone, 12 mois tiennent dans la largeur
 
 const ZONES = TERR.zones;
 
@@ -993,7 +994,14 @@ function initControls(){
   $('#dCrop').addEventListener('change', e=>{ state.crop = e.target.value; state.week = 0; renderDetail(); markHeatSel(); save(); });
   $('#dWeek').addEventListener('input', e=>{ state.week = +e.target.value; renderDetail(); markHeatSel(); });
   $('#goBest').addEventListener('click', ()=>{ state.week = bestWeek(state.crop); renderDetail(); markHeatSel(); });
-  $('#ycal').addEventListener('click', e=>{ const b = e.target.closest('.yc'); if (!b) return; state.week = +b.dataset.week; renderDetail(); markHeatSel(); });
+  $('#ycal').addEventListener('click', e=>{ const b = e.target.closest('.yc'); if (!b) return; if (e.detail && drag.fait) { drag.fait = false; return; } pickWeek(+b.dataset.week); });
+  // Sur téléphone les 52 semaines tiennent dans l'écran : on choisit en posant le doigt, et on le glisse pour ajuster
+  const drag = {on:false, fait:false};
+  const weekAt = e => { const cs = $('#ycal').querySelectorAll('.yc'); if (cs.length < 52) return -1; const a = cs[0].getBoundingClientRect(), z = cs[51].getBoundingClientRect(); const x = (e.clientX - a.left) / (z.right - a.left); return Math.max(0, Math.min(51, Math.floor(x * 52))); };
+  const pickWeek = w => { if (w < 0 || w === state.week) return; state.week = w; renderDetail(); markHeatSel(); };
+  $('#ycal').addEventListener('pointerdown', e=>{ if (e.pointerType === 'mouse' || !e.target.closest('.yc')) return; drag.on = true; drag.fait = false; });
+  $('#ycal').addEventListener('pointermove', e=>{ if (!drag.on || e.pointerType === 'mouse') return; const w = weekAt(e); if (w >= 0 && w !== state.week){ drag.fait = true; pickWeek(w); } });
+  ['pointerup','pointercancel'].forEach(t => window.addEventListener(t, ()=>{ drag.on = false; }));
   $('#dVerger').addEventListener('click', e=>{ if (!e.target.closest('#vgPlante')) return; $('#plCult').value = state.crop; $('#plDate').value = isoDay(new Date()); $('#plSurf').value = state.surface; if (state.parcelle) $('#plParc').value = state.parcelle;
     allerCultures(); });
   $('#vgTable').addEventListener('click', e=>{ const el = e.target.closest('[data-crop]'); if (!el) return; state.crop = el.dataset.crop; state.week = 0; renderDetail(); markHeatSel(); save(); goDetail(); });
@@ -1157,7 +1165,7 @@ function renderHeat(){
     <span class="sw"><i style="background:var(--cell-0)"></i></span><span>≈ 0 (moins de ${eur(seuilZero(Math.max(mx, -mn)))})</span>
     <span class="sw"><i style="background:var(--p1)"></i><i style="background:var(--p3)"></i><i style="background:var(--p5)"></i></span><span>gain jusqu'à <b class="gain">${eur(mx)}</b></span>
     <span><span class="bestmk"></span>meilleure semaine pour planter</span>
-    <span><span class="winmk"></span>meilleures semaines de chaque culture, même si elle rapporte peu</span>${nbJamais?`<span class="jamais-note">Les noms en gris sont des cultures qui ne rapportent jamais avec votre façon de cultiver. Touchez-les pour voir ce qui change avec l’arrosage ou l’abri.</span>`:''}`;
+    <span><span class="winmk"></span>semaines idéales de chaque culture (cadre jaune), même si elle rapporte peu</span>${nbJamais?`<span class="jamais-note">Les noms en gris sont des cultures qui ne rapportent jamais avec votre façon de cultiver. Touchez-les pour voir ce qui change avec l’arrosage ou l’abri.</span>`:''}`;
 }
 function markHeatSel(){
   document.querySelectorAll('#heat .c.sel').forEach(el=>el.classList.remove('sel'));
@@ -1296,7 +1304,7 @@ function runs(ok){ // plages de semaines consécutives (l'année boucle : fin et
 const inRun = (r, w) => (w >= r[0] && w <= r[1]) || (w+52 >= r[0] && w+52 <= r[1]);
 const wd = w => weekDate(w);
 const pt = t => /\.$/.test(t) ? t : t + '.';
-const plage = r => r[0]===r[1] ? `la semaine du ${fd(wd(r[0]))}` : `du ${fd(wd(r[0]))} au ${fd(new Date(wd(r[1]).getTime()+6*864e5))}`;
+const plage = r => r[0]===r[1] ? `la semaine du ${fd(wd(r[0]))}` : r[1]-r[0] >= 51 ? 'toute l’année' : `du ${fd(wd(r[0]))} au ${fd(new Date(wd(r[1]).getTime()+6*864e5))}`;
 function renderPlan(c, arr, s, bw){
   const parMois = state.metric==='mois', unit = parMois ? ' par mois' : ' sur la culture';
   const vmax = Math.max(...arr.map(x=>x.val)), cls = classes(arr);
@@ -1332,10 +1340,11 @@ function renderPlan(c, arr, s, bw){
   arr.forEach((x,w)=>{ y += `<button type="button" class="yc ${cls[w]}${w===state.week?' sel':''}${w===bw?' best':''}" data-week="${w}" style="${cw(w)};grid-row:1" aria-label="Planter la semaine du ${fd(weekDate(w))} : ${CLS_TXT[cls[w]]}, ${eur(total(x.val))}${unit}"></button>`; });
   y += '<span class="lbl" style="grid-column:1;grid-row:2">Récolter</span>';
   const a0 = Math.min(51, s.h0), a1 = Math.min(51, s.h1);
-  if (s.h0 <= 51) y += `<div class="yh" style="grid-column:${a0+2} / ${a1+3};grid-row:2">${a1-a0 >= 4 ? 'récolte' : ''}</div>`;
+  if (s.h0 <= 51) y += `<div class="yh" style="grid-column:${a0+2} / ${a1+3};grid-row:2" title="Récolte ${plage([s.h0, s.h1])}"><span>récolte</span></div>`;
   else y += `<span class="small muted" style="grid-column:2 / 54;grid-row:2">récolte dans plus d’un an (${fd(weekDate(s.h0))})</span>`;
-  for (let w=0; w<52; w++){ const d = weekDate(w), pv = weekDate(w-1); if ((w===0 && d.getDate()<=21) || (w>0 && d.getMonth()!==pv.getMonth())) y += `<span class="mo" style="grid-column:${w+2} / span 4;grid-row:3">${MOIS[d.getMonth()]}</span>`; }
+  for (let w=0; w<52; w++){ const d = weekDate(w), pv = weekDate(w-1); if ((w===0 && d.getDate()<=21) || (w>0 && d.getMonth()!==pv.getMonth())) if (w <= 49) y += `<span class="mo" style="grid-column:${w+2} / span ${Math.min(4, 52-w)};grid-row:3"><span class="ml">${MOIS[d.getMonth()]}</span><span class="ms">${MOIS3[d.getMonth()]}</span></span>`; }
   $('#ycal').innerHTML = y;
+  $('#ycap').innerHTML = s.h0 <= 51 ? `Récolte <b>${plage([s.h0, s.h1])}</b>` : `Récolte dans plus d’un an (${fd(weekDate(s.h0))})`;
   // Semaine choisie
   const k = cls[state.week], box = document.querySelector('.choice');
   box.classList.toggle('evit', k==='evit'); box.classList.toggle('pos', k==='pos');

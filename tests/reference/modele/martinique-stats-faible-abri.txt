@@ -1,0 +1,40 @@
+pression faible surface 1000 conduite abri
+id | rdt potentiel | rdt effectif moyen 52 sem | meilleur | gain/mois meilleure sem (1000 m²) | rentable x/10 (meilleure sem) | prix utilisé
+chou_chinois | 3 | 3.03 | 3.49 | 1301 | 10 | 2.36 | anim 0.07 | occ 8 sem
+bredes | 2.5 | 2.35 | 2.4 | 1279 | 10 | 3 | anim 0.04 | occ 9 sem
+cive | 2 | 2.47 | 2.55 | 1185 | 10 | 5.59 | anim 0.02 | occ 17 sem
+courgette | 3.5 | 3.84 | 4.1 | 1114 | 10 | 3.17 | anim 0.1 | occ 13 sem
+packchoi | 2.5 | 2.52 | 2.91 | 665 | 10 | 2.2 | anim 0.07 | occ 8 sem
+radis | 2.5 | 2.62 | 3.05 | 573 | 10 | 1.84 | anim 0.03 | occ 6 sem
+aubergine | 5.6 | 6.42 | 6.55 | 454 | 10 | 2.45 | anim 0.1 | occ 25 sem
+tomate | 5 | 4.5 | 5.41 | 442 | 8 | 3.53 | anim 0.1 | occ 19 sem
+concombre | 4 | 4.46 | 4.69 | 377 | 9 | 2.02 | anim 0.1 | occ 12 sem
+laitue | 2 | 1.78 | 2.15 | 366 | 9 | 3.42 | anim 0.07 | occ 9 sem
+igname_jaune | 2 | 1.85 | 1.86 | 265 | 10 | 4.32 | anim 0.06 | occ 51 sem
+pasteque | 3.5 | 2.74 | 3.15 | 247 | 10 | 1.25 | anim 0.1 | occ 15 sem
+haricot | 2 | 1.84 | 1.9 | 245 | 9 | 3.7 | anim 0.05 | occ 15 sem
+concombre_piquant | 2.5 | 2.05 | 2.12 | 244 | 9 | 2.82 | anim 0.15 | occ 15 sem
+igname_violet | 2.5 | 2.32 | 2.32 | 194 | 10 | 2.88 | anim 0.06 | occ 47 sem
+gombo | 1.8 | 1.69 | 1.73 | 180 | 8 | 4.18 | anim 0.04 | occ 18 sem
+christophine | 4 | 3.57 | 3.68 | 118 | 10 | 2.29 | anim 0.04 | occ 43 sem
+igname | 2.5 | 2.32 | 2.32 | 99 | 10 | 2.3 | anim 0.06 | occ 47 sem
+tayove | 2 | 1.89 | 1.89 | 61 | 10 | 2.27 | anim 0.05 | occ 51 sem
+mais | 1.2 | 1.03 | 1.05 | 46 | 8 | 1.77 | anim 0.13 | occ 14 sem
+giraumon | 1.7 | 1.42 | 1.49 | 45 | 8 | 1.62 | anim 0.13 | occ 18 sem
+gingembre | 1.5 | 1.43 | 1.44 | 0 | 5 | 4.03 | anim 0.03 | occ 47 sem
+chou | 3.5 | 3.4 | 4.01 | -1 | 5 | 2.11 | anim 0.07 | occ 17 sem
+manioc | 1.65 | 1.39 | 1.39 | -46 | 0 | 1 | anim 0.15 | occ 54 sem
+poivron | 2.5 | 2.63 | 2.86 | -56 | 4 | 4.09 | anim 0.1 | occ 26 sem
+concombre_torchon | 3 | 2.45 | 2.55 | -84 | 3 | 1.85 | anim 0.15 | occ 19 sem
+concombre_long | 4 | 4.47 | 4.69 | -120 | 3 | 1.58 | anim 0.1 | occ 12 sem
+navet | 2.5 | 2.61 | 3.02 | -122 | 3 | 1.31 | anim 0.03 | occ 10 sem
+sorossi | 2 | 1.64 | 1.7 | -162 | 1 | 2.71 | anim 0.15 | occ 19 sem
+patate | 0.75 | 0.67 | 0.67 | -166 | 0 | 1.68 | anim 0.1 | occ 23 sem
+dachine | 0.55 | 0.51 | 0.51 | -178 | 0 | 2 | anim 0.08 | occ 43 sem
+melon | 2 | 2.09 | 2.3 | -220 | 1 | 2.52 | anim 0.11 | occ 14 sem
+oseille | 0.8 | 0.75 | 0.77 | -303 | 0 | 3.24 | anim 0.03 | occ 24 sem
+piment_veg | 1.5 | 1.76 | 1.81 | -341 | 0 | 5.91 | anim 0.06 | occ 31 sem
+piment | 1.2 | 1.41 | 1.45 | -380 | 0 | 6.89 | anim 0.06 | occ 33 sem
+persil | 1.5 | 1.53 | 1.77 | -419 | 0 | 6.15 | anim 0.07 | occ 19 sem
+haricot_vert | 1.2 | 1.24 | 1.45 | -965 | 0 | 3.57 | anim 0.03 | occ 12 sem
+Semaine 0, légumes rentables : 21 chou_chinois 1172€/mois, bredes 1001€/mois, cive 816€/mois, packchoi 665€/mois, courgette 662€/mois, radis 522€/mois, aubergine 374€/mois, laitue 268€/mois, igname_jaune 191€/mois

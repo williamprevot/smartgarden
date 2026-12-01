@@ -1,0 +1,5 @@
+planche 1 pasteque(2-16) > bredes(23-31) > cive(34-51)
+planche 2 cive(6-22) > chou_chinois(25-32) > persil(35-53)
+planche 3 bredes(10-18) > navet(21-30) > tomate(33-51)
+planche 4 courgette(14-26) > radis(29-34) > laitue(37-46) > igname_jaune(49-99)
+total gain 12 mois 7561 | légumes distincts 11 | répétitions {"bredes":2,"cive":2}

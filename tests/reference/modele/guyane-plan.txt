@@ -1,0 +1,5 @@
+planche 1 bredes(0-8) > cive(11-28) > laitue(31-40) > persil(43-61)
+planche 2 chou_chinois(0-8) > bredes(11-19) > packchoi(28-35) > cive(38-54)
+planche 3 chou(0-16) > mais(19-33) > radis(36-41) > tayove(44-96)
+planche 4 laitue(1-9) > igname_jaune(12-64)
+total gain 12 mois 14394 | légumes distincts 11 | répétitions {"bredes":2,"cive":2,"laitue":2}

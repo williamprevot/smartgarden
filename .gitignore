@@ -4,3 +4,4 @@ Thumbs.db
 *.log
 mercuriales_pdf/
 __pycache__/
+node_modules/

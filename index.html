@@ -312,7 +312,7 @@
   <div class="plus" id="plus">
     <h2>En savoir plus</h2>
     <details class="acc" id="accDetail" data-pro="detail_culture">
-      <summary><span><b>Un légume ou un fruit en détail</b><span class="s">Quand le planter, ce qu’il rapporte, où le vendre, avec quoi l’associer</span></span></summary>
+      <summary><span><b>Planter un légume ou un fruit en détail</b><span class="s">Quand le planter, ce qu’il rapporte, où le vendre, avec quoi l’associer</span></span></summary>
     <section class="block" id="detail">
       <div class="detail-head">
         <div>
@@ -330,8 +330,9 @@
       <div id="dAnn">
       <div class="plan" id="plan"></div>
       <div>
-        <div class="chart-title">Calendrier de plantation <span>touchez une semaine pour voir ce qu’elle donne</span></div>
+        <div class="chart-title">Calendrier de plantation <span>sélectionnez une semaine pour voir quand récolter</span></div>
         <div class="scroll-x"><div class="ycal" id="ycal" role="group" aria-label="Semaines de plantation"></div></div>
+        <p class="ycap" id="ycap" aria-live="polite"></p>
         <div class="chart-legend"><span><i class="yl bon"></i>bon moment pour planter</span><span><i class="yl pos"></i>possible</span><span><i class="yl evit"></i>à éviter</span><span><i class="lbest"></i>meilleure semaine pour planter</span><span><i class="yl rec"></i>récolte de la semaine choisie</span></div>
       </div>
       <div class="choice">
@@ -402,6 +403,17 @@
       </div>
     </section>
     </details>
+    <details class="acc" id="accAnnee" data-pro="calendrier_annee">
+      <summary><span><b>Calendrier annuel des plantations</b><span class="s">Tous les légumes, semaine par semaine</span></span></summary>
+    <section class="block" id="annee">
+      <div class="block-head">
+        <h2>Calendrier annuel des plantations</h2>
+        <p>Une ligne par légume, une case par semaine de plantation. Vert : ça rapporte, d’autant plus que c’est foncé. Ocre : ça fait perdre de l'argent. Cadre jaune : les semaines idéales de chaque légume. Cercle jaune : la meilleure semaine pour planter. Chaque case est une semaine de plantation, la récolte vient plus tard. Touchez une case pour voir le détail.</p>
+      </div>
+      <div class="legend" id="heatLegend"></div>
+      <div class="scroll-x"><div class="heat" id="heat" role="group" aria-label="Marge attendue par culture et semaine de plantation"></div></div>
+    </section>
+    </details>
     <details class="acc" id="accVerger" data-pro="verger">
       <summary><span><b>Fruits et arbres fruitiers</b><span class="s">Bananes, agrumes, ananas, papaye, mangue et les autres. Quand planter, quand ça rapporte, où vendre</span></span></summary>
     <section class="block" id="verger">
@@ -469,17 +481,6 @@
         <div id="fRdtArb"></div>
       </div>
       <p class="note">Vos notes restent sur cet appareil.</p>
-    </section>
-    </details>
-    <details class="acc" id="accAnnee" data-pro="calendrier_annee">
-      <summary><span><b>Calendrier de l’année</b><span class="s">Tous les légumes, semaine par semaine</span></span></summary>
-    <section class="block" id="annee">
-      <div class="block-head">
-        <h2>Calendrier de l'année</h2>
-        <p>Une ligne par légume, une case par semaine de plantation. Vert : ça rapporte, d’autant plus que c’est foncé. Ocre : ça fait perdre de l'argent. Cercle jaune : la meilleure semaine pour planter. Chaque case est une semaine de plantation, la récolte vient plus tard. Touchez une case pour voir le détail.</p>
-      </div>
-      <div class="legend" id="heatLegend"></div>
-      <div class="scroll-x"><div class="heat" id="heat" role="group" aria-label="Marge attendue par culture et semaine de plantation"></div></div>
     </section>
     </details>
     <details class="acc" id="accClimat">
