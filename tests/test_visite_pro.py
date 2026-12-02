@@ -18,11 +18,12 @@ def visite(t):
     for _ in range(3): pg.locator('#obNext').click(); pg.wait_for_timeout(250)
     pg.wait_for_timeout(1500)
     suite = []
-    for _ in range(9):
+    for _ in range(10):
         s = pg.evaluate(ETAT_TOUR)
         if not s: break
         suite.append(s); pg.locator('#tourSuiv').click(); pg.wait_for_timeout(450)
-    ok(len(suite) == 8 and suite[0]['n'] == '1 sur 8' and suite[-1]['n'] == '8 sur 8', 'la visite compte 8 étapes (%d : %s)' % (len(suite), [s['titre'] for s in suite]))
+    ok(len(suite) == 9 and suite[0]['n'] == '1 sur 9' and suite[-1]['n'] == '9 sur 9', 'la visite compte 9 étapes (%d : %s)' % (len(suite), [s['titre'] for s in suite]))
+    ok('Détails de mes fruits et légumes' in [s['titre'] for s in suite], 'la visite présente « Détails de mes fruits et légumes »')
     ok(all(s['titre'] for s in suite) and suite[0]['titre'] == 'Vos réglages' and suite[-1]['titre'] == 'Bon à savoir', 'première étape « Vos réglages », dernière « Bon à savoir »')
     mal = [s['titre'] for s in suite if s['carte'][1] > s['H'] or s['carte'][0] < 0 or (s['anneau'] and (s['anneau'][1] < 0 or s['anneau'][0] < 0))]
     ok(not mal, 'chaque étape tient dans l’écran du téléphone, carte et anneau %s' % mal)
@@ -41,9 +42,9 @@ def visite(t):
     ok(pg.locator('.tour-invite').count() == 0 and pg.evaluate("() => localStorage.getItem('cmg-tour-v1')") == '1', '« Non merci » ferme l’invitation et s’en souvient')
     pg.evaluate("() => { document.getElementById('settings').open = true; }"); pg.wait_for_timeout(200)
     pg.locator('#tourAgain').click(); pg.wait_for_timeout(700)
-    ok((pg.evaluate(ETAT_TOUR) or {}).get('n') == '1 sur 8', '« Revoir la visite guidée » (réglages) relance la visite')
+    ok((pg.evaluate(ETAT_TOUR) or {}).get('n') == '1 sur 9', '« Revoir la visite guidée » (réglages) relance la visite')
     pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(500); pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(500)
-    ok((pg.evaluate(ETAT_TOUR) or {}).get('n') == '3 sur 8', 'flèche droite deux fois : étape 3')
+    ok((pg.evaluate(ETAT_TOUR) or {}).get('n') == '3 sur 9', 'flèche droite deux fois : étape 3')
     pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
     ok(pg.evaluate(ETAT_TOUR) is None and pg.evaluate("() => getComputedStyle(document.body).overflow") != 'hidden', 'Échap ferme la visite et rend le défilement')
     ok(errs == [], 'aucune erreur %s' % errs[:2]); ctx.close()
@@ -74,7 +75,7 @@ LECTURE = """() => ({
   verrous: [...document.querySelectorAll('.pro-lock')].map(e => e.id).sort(), gates: document.querySelectorAll('.pro-gate').length,
   estPro: window.PRO && PRO.estPro(), actif: window.PRO && PRO.actif, compteBloc: !document.querySelector('#proCompte').hidden, statut: document.querySelector('#proStatut').textContent })"""
 MODALE = "() => { const m = document.querySelector('.pro-modal'); return !!m && !m.hidden; }"
-FONCTIONS = {'accAnnee', 'accDetail', 'accFerme', 'accVerger', 'planAn', 'vendre'}
+FONCTIONS = {'accAnnee', 'accFerme', 'accPlan', 'detail', 'vendre'}   # « detail » : la fiche détaillée d'une culture (les chiffres de référence restent gratuits)
 
 
 def futur(jours): return INSTANT_S + jours * 86400
@@ -101,6 +102,9 @@ def pro(t):
     ok(r['cartes'] == 3 and r['btnVisible'] and (r['btnPlus'] or '').startswith('Voir les ') and (r['btnPlus'] or '').endswith(' autres légumes avec Pro'), 'déconnecté : 3 cartes et bouton « Voir les N autres légumes avec Pro » (%s)' % r['btnPlus'])
     ok(FONCTIONS <= set(r['verrous']) and r['gates'] >= 6 and not r['estPro'] and r['actif'], 'déconnecté : les fonctions Pro sont verrouillées (%s)' % [v for v in r['verrous'] if v])
     ok(not r['compteBloc'], 'déconnecté : pas de bloc abonnement')
+    t.fiche(pg, 'tomate'); pg.wait_for_timeout(200)
+    ref = pg.evaluate("() => ({identite: document.querySelectorAll('#dIdent > dl.refs > .rf').length, visible: document.getElementById('dIdent').offsetParent !== null, chiffresCaches: document.getElementById('dRef').offsetParent === null, verrou: document.getElementById('detail').classList.contains('pro-lock'), porte: !!document.querySelector('#detail > .pro-gate'), calendrierCache: getComputedStyle(document.getElementById('dAnn')).display === 'none'})")
+    ok(ref['identite'] == 3 and ref['visible'] and ref['verrou'] and ref['porte'] and ref['calendrierCache'] and ref['chiffresCaches'], 'déconnecté : la fiche d’identité de la tomate est visible ; « quand planter » et « Tous les chiffres » (dont les chiffres de référence) sont derrière la porte Pro (%s)' % ref)
     pg.locator('#recoMoreBtn').click(); pg.wait_for_timeout(300)
     m = pg.evaluate("() => ({ouvert: !document.querySelector('.pro-modal').hidden, bouton: document.querySelector('#proGo').textContent, essai: document.querySelector('#proEssai').textContent, liste: document.querySelectorAll('#proList li').length})")
     ok(m['ouvert'] and m['bouton'] == 'Créer un compte gratuit' and '14 jours' in m['essai'] and m['liste'] >= 5, 'fenêtre Pro : « Créer un compte gratuit », 14 jours offerts, %d avantages' % m['liste'])
@@ -141,7 +145,11 @@ def pro(t):
 
     # ---- 8. fonctions rendues gratuites par la configuration
     ctx, pg, r = scen({'user': None}, gratuit="['carnet','verger']")
-    ok('accVerger' not in r['verrous'] and 'accFerme' in r['verrous'], 'config « gratuit: [verger] » : le verger s’ouvre, Ma ferme reste verrouillée'); ctx.close()
+    ok('accFerme' in r['verrous'], 'config « gratuit: [verger] » : Ma ferme reste verrouillée')
+    t.fiche(pg, 'ananas'); verrou = lambda: pg.evaluate("() => document.getElementById('detail').classList.contains('pro-lock')")
+    ok(not verrou(), 'config « gratuit: [verger] » : la fiche détaillée d’un fruit s’ouvre')
+    t.fiche(pg, 'tomate'); ok(verrou(), 'config « gratuit: [verger] » : la fiche détaillée d’un légume reste verrouillée')
+    ctx.close()
 
     # ---- 9. essai gratuit
     ctx, pg, r = scen({'user': U, 'abo': dict(ab, source='essai', plan=None)})

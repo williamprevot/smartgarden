@@ -1,6 +1,6 @@
 """Calendrier : ordre et titres des sections, calendrier de plantation d'un légume sur téléphone
 (la zone de récolte reste visible), calendrier annuel des plantations (cadre jaune des semaines idéales)."""
-ORDRE = ['accDetail', 'accAnnee', 'accVerger', 'accFerme', 'accClimat', 'accHyp', 'accData']
+ORDRE = ['accPlan', 'accAnnee', 'accFerme', 'accClimat']   # « En savoir plus » (le détail des cultures est dans « Détails de mes fruits et légumes »)
 GEO = """() => { const y = document.getElementById('ycal'), s = y.parentElement, h = y.querySelector('.yh'); if (!h) return null;
   const hr = h.getBoundingClientRect(), sr = s.getBoundingClientRect();
   return {dedans: hr.left >= sr.left - .5 && hr.right <= sr.right + .5 && hr.width > 2, sw: s.scrollWidth, cw: s.clientWidth, w: hr.width}; }"""
@@ -11,16 +11,23 @@ def tester(t):
 
     # ---- téléphones de 3 largeurs : tout l'année tient à l'écran, la récolte est toujours visible
     for (w, h) in ((390, 844), (360, 780), (320, 640)):
-        ctx, pg, errs = t.nouveau(cloud=False, scheme='dark', w=w, h=h); t.ouvrir(pg, 'accDetail', 'accAnnee')
+        ctx, pg, errs = t.nouveau(cloud=False, scheme='dark', w=w, h=h); t.ouvrir(pg, 'accAnnee')
         ids = pg.evaluate("() => [...document.querySelectorAll('#plus > details.acc')].map(d => d.id)")
-        if w == 390: ok(ids[:7] == ORDRE, 'ordre des sections : détail, calendrier annuel, verger, ferme… (%s)' % ids[:3])
-        ok('Planter un légume ou un fruit en détail' in pg.locator('#accDetail > summary').inner_text(), '%d px : section « Planter un légume ou un fruit en détail »' % w)
+        if w == 390:
+            ok(ids == ORDRE, 'En savoir plus : mon plan de l’année, calendrier annuel, ferme, climat ; la méthode est dans « À propos » en bas de page (%s)' % ids)
+            sections = pg.evaluate("() => [...document.querySelectorAll('#now, #fiches, #vendre, #plus')].map(e => e.id)")
+            ok(sections == ['now', 'fiches', 'vendre', 'plus'], 'ordre de la page : quoi planter, détails de mes fruits et légumes, où vendre, en savoir plus (%s)' % sections)
+            liens = pg.evaluate("() => [...document.querySelectorAll('nav.quick a')].map(a => a.getAttribute('href') + ' ' + a.textContent)")
+            ok(liens == ['#now Quoi planter', '#fiches Fruits et légumes', '#vendre Où vendre', '#plus En savoir plus'], 'barre de rubriques : « Fruits et légumes » avant « Où vendre » (%s)' % liens)
+        ok(pg.locator('#fiches h2').inner_text() == 'Détails de mes fruits et légumes', '%d px : section « Détails de mes fruits et légumes »' % w)
         ok('Calendrier annuel des plantations' in pg.locator('#accAnnee > summary').inner_text(), '%d px : section « Calendrier annuel des plantations »' % w)
-        ok('sélectionnez une semaine pour voir quand récolter' in pg.locator('#accDetail').inner_text() and 'ce qu’elle donne' not in pg.content(), '%d px : texte d’aide « voir quand récolter »' % w)
-        cultures = pg.evaluate("() => [...document.querySelectorAll('#dCrop option')].map(o => o.value)")
+        anciens = [i for i in ('accDetail', 'accVerger', 'accHyp', 'fichesListe', 'ficheStock') if pg.locator('#' + i).count()]
+        ok(not anciens and pg.locator('#dCrop').count() == 1 and 'Chiffres de chaque légume' not in pg.content() and 'Un légume ou un fruit en détail' not in pg.content(), '%d px : un seul menu « Légume ou fruit », plus d’ancienne section en double %s' % (w, anciens))
+        cultures = t.cultures(pg)
         mauvais = []; nb = 0
         for c in cultures:
-            pg.select_option('#dCrop', c); pg.wait_for_timeout(60)
+            t.fiche(pg, c, 60)
+            if nb == 0: ok('sélectionnez une semaine pour voir quand récolter' in pg.locator('#fiche').inner_text() and 'ce qu’elle donne' not in pg.content(), '%d px : texte d’aide « voir quand récolter »' % w)
             if pg.locator('#dAnn').is_hidden(): continue            # arbres fruitiers : autre fiche
             for sem in (0, 7, 15, 26, 40, 51):
                 pg.locator('#ycal .yc').nth(sem).evaluate("e => e.click()"); nb += 1
@@ -31,8 +38,8 @@ def tester(t):
         ok(errs == [], '%d px : aucune erreur dans la page %s' % (w, errs[:1])); ctx.close()
 
     # ---- tactile : toucher une semaine, glisser le doigt
-    ctx, pg, errs = t.nouveau(cloud=False, scheme='dark', touch=True); t.ouvrir(pg, 'accDetail', 'accAnnee')
-    pg.select_option('#dCrop', 'gombo'); pg.wait_for_timeout(200)
+    ctx, pg, errs = t.nouveau(cloud=False, scheme='dark', touch=True); t.ouvrir(pg, 'accAnnee')
+    t.fiche(pg, 'gombo', 200)
     pg.locator('#ycal').scroll_into_view_if_needed(); pg.evaluate("() => window.scrollBy(0, -300)"); pg.wait_for_timeout(200)
     cs = pg.evaluate("() => [...document.querySelectorAll('#ycal .yc')].map(e => { const r = e.getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom]; })")
     y = (cs[0][2] + cs[0][3]) / 2
@@ -50,8 +57,8 @@ def tester(t):
 
     # ---- ordinateur, clair et sombre : pastille « récolte », cadre jaune, légende
     for scheme in ('light', 'dark'):
-        ctx, pg, errs = t.nouveau(cloud=False, scheme=scheme, w=1280, h=900); t.ouvrir(pg, 'accDetail', 'accAnnee')
-        pg.select_option('#dCrop', 'gombo'); pg.wait_for_timeout(150); pg.locator('#ycal .yc').nth(5).evaluate("e => e.click()"); pg.wait_for_timeout(200)
+        ctx, pg, errs = t.nouveau(cloud=False, scheme=scheme, w=1280, h=900); t.ouvrir(pg, 'accAnnee')
+        t.fiche(pg, 'gombo', 150); pg.locator('#ycal .yc').nth(5).evaluate("e => e.click()"); pg.wait_for_timeout(200)
         ok(pg.locator('#ycal .yh > span').is_visible(), '%s, ordinateur : le mot « récolte » est dans la pastille verte' % scheme)
         cap, carte = pg.locator('#ycap').inner_text(), pg.locator('#chTxt').inner_text()
         ok(cap.startswith('Récolte ') and cap.replace('Récolte ', '') in carte, 'ligne de récolte sous le calendrier = texte de la carte : « %s »' % cap)
@@ -63,17 +70,19 @@ def tester(t):
         ok(info['n'] > 20 and 'inset' in info['ombre'] and info['avant'] in ('none', 'normal'), '%s : %d semaines idéales entourées d’un cadre jaune, plus de tiret' % (scheme, info['n']))
         ok(info['nbest'] == info['nrang'] and info['toutesCadrees'], '%s : un cercle jaune par légume, toujours dans un cadre (%d/%d)' % (scheme, info['nbest'], info['nrang']))
         ok('semaines idéales de chaque culture (cadre jaune)' in info['legende'] and 'meilleure semaine pour planter' in info['legende'], '%s : légende du cadre jaune et du cercle' % scheme)
-        ok('Cadre jaune' in pg.locator('#annee .block-head p').inner_text(), '%s : introduction du calendrier annuel à jour' % scheme)
+        intro = pg.locator('#annee .block-head p').inner_text()
+        ok('une case par semaine' in intro and len(intro) < 200, '%s : introduction courte du calendrier annuel (le cadre jaune et le rond jaune sont expliqués par la légende)' % scheme)
         pg.locator('#heat .c.win').nth(3).evaluate("e => e.click()"); pg.wait_for_timeout(500)
-        ok(pg.locator('#accDetail').evaluate("e => e.open"), '%s : toucher une case du calendrier annuel ouvre le détail, juste au-dessus' % scheme)
+        ouv = pg.evaluate("() => document.getElementById('dCrop').value")
+        ok(ouv == pg.evaluate("() => window.CMG.etat().crop") and ouv != 'gombo' and pg.locator('#dTitle').is_visible(), '%s : toucher une case du calendrier annuel affiche la fiche de cette culture dans le menu (%s)' % (scheme, ouv))
         ok(errs == [], '%s : aucune erreur %s' % (scheme, errs[:1])); ctx.close()
 
     # ---- les 4 territoires
     for terr in ('guyane', 'guadeloupe', 'martinique', 'reunion'):
-        ctx, pg, errs = t.nouveau(cloud=False, scheme='light', q='' if terr == 'guyane' else '?t=%s&test=1' % terr); t.ouvrir(pg, 'accDetail', 'accAnnee')
-        cultures = pg.evaluate("() => [...document.querySelectorAll('#dCrop option')].map(o => o.value)"); mauvais = []
+        ctx, pg, errs = t.nouveau(cloud=False, scheme='light', q='' if terr == 'guyane' else '?t=%s&test=1' % terr); t.ouvrir(pg, 'accAnnee')
+        cultures = t.cultures(pg); mauvais = []
         for c in cultures[::3]:
-            pg.select_option('#dCrop', c); pg.wait_for_timeout(50)
+            t.fiche(pg, c, 50)
             if pg.locator('#dAnn').is_hidden(): continue
             pg.locator('#ycal .yc').nth(26).evaluate("e => e.click()"); g = pg.evaluate(GEO)
             if g is not None and (not g['dedans'] or g['sw'] > g['cw'] + 1): mauvais.append((c, g))

@@ -1,0 +1,1 @@
+(function(){"use strict";const t=["calendrier-maraicher-","cmg-","sb-"];window.CMG_EFFACER=function(){let o=0;try{Object.keys(localStorage).forEach(e=>{t.some(c=>e.indexOf(c)===0)&&(localStorage.removeItem(e),o++)}),Object.keys(sessionStorage).forEach(e=>{e.indexOf("cmg-")===0&&sessionStorage.removeItem(e)})}catch{}return o}})();

@@ -1,0 +1,119 @@
+{
+ "version": 1,
+ "source": "DAAF Réunion : prix payés aux producteurs (marché de gros), relevé du 29 novembre 2026, lu via MFL Réunion (mflreunion.re, données ouvertes DAAF).",
+ "maj": "2026-12-01",
+ "unite": "€/kg",
+ "notes": "Un seul relevé par produit pour l'instant (29/11/2026) : l'historique reste à ajouter produit par produit. Il sert à caler le niveau des prix de l'appli (coefPrix), pas à dessiner une saison. Seuls les produits vendus au kilo et sans ambiguïté sont repris ; ceux vendus à la pièce ou à la botte (salades, persil, ananas...) et les fruits de saison (mangue, letchi) sont laissés de côté.",
+ "marches": {
+  "gros": "Marché de gros (prix producteurs)"
+ },
+ "correspondance": {
+  "aubergine": "Aubergine",
+  "christophine": "Chouchou",
+  "citron": "Citron vert",
+  "giraumon": "Citrouille giraumon",
+  "courgette": "Courgette",
+  "maracudja": "Fruit de la passion",
+  "gingembre": "Gingembre",
+  "haricot_vert": "Haricot vert",
+  "manioc": "Manioc",
+  "papaye": "Papaye",
+  "pasteque": "Pasteque",
+  "patate": "Patate douce",
+  "piment": "Piment vert petit",
+  "poivron": "Poivron vert",
+  "tomate": "Tomate petite plein champ"
+ },
+ "releves": [
+  {
+   "date": "2026-11-29",
+   "produit": "aubergine",
+   "prix": 2.0,
+   "daaf": "Aubergine"
+  },
+  {
+   "date": "2026-11-29",
+   "produit": "christophine",
+   "prix": 2.5,
+   "daaf": "Chouchou"
+  },
+  {
+   "date": "2026-11-29",
+   "produit": "citron",
+   "prix": 4.0,
+   "daaf": "Citron vert"
+  },
+  {
+   "date": "2026-11-29",
+   "produit": "giraumon",
+   "prix": 2.0,
+   "daaf": "Citrouille giraumon"
+  },
+  {
+   "date": "2026-11-29",
+   "produit": "courgette",
+   "prix": 2.0,
+   "daaf": "Courgette"
+  },
+  {
+   "date": "2026-11-29",
+   "produit": "maracudja",
+   "prix": 8.0,
+   "daaf": "Fruit de la passion"
+  },
+  {
+   "date": "2026-11-29",
+   "produit": "gingembre",
+   "prix": 6.0,
+   "daaf": "Gingembre"
+  },
+  {
+   "date": "2026-11-29",
+   "produit": "haricot_vert",
+   "prix": 3.0,
+   "daaf": "Haricot vert"
+  },
+  {
+   "date": "2026-11-29",
+   "produit": "manioc",
+   "prix": 1.0,
+   "daaf": "Manioc"
+  },
+  {
+   "date": "2026-11-29",
+   "produit": "papaye",
+   "prix": 1.5,
+   "daaf": "Papaye"
+  },
+  {
+   "date": "2026-11-29",
+   "produit": "pasteque",
+   "prix": 2.0,
+   "daaf": "Pasteque"
+  },
+  {
+   "date": "2026-11-29",
+   "produit": "patate",
+   "prix": 1.4,
+   "daaf": "Patate douce"
+  },
+  {
+   "date": "2026-11-29",
+   "produit": "piment",
+   "prix": 12.0,
+   "daaf": "Piment vert petit"
+  },
+  {
+   "date": "2026-11-29",
+   "produit": "poivron",
+   "prix": 3.5,
+   "daaf": "Poivron vert"
+  },
+  {
+   "date": "2026-11-29",
+   "produit": "tomate",
+   "prix": 1.65,
+   "daaf": "Tomate petite plein champ"
+  }
+ ]
+}

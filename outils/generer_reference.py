@@ -1,0 +1,83 @@
+# Génère js/reference.js : fiche d'identité de chaque culture (nom botanique, famille, origine, usages, multiplication,
+# conditions idéales relevées dans la base FAO EcoCrop, description des arbres suivant l'ICRAF Agroforestree Database / Useful Trees).
+import json
+E = lambda ids, t, p=None, ph=None, alt=None: {'ids': ids if isinstance(ids, list) else [ids], 't': t, 'p': p, 'ph': ph, 'alt': alt}
+D = {}
+def add(cid, sci, fam, orig, port, util, multi, eco=None, agro=None, icraf=None):
+    d = {'sci': sci, 'fam': fam, 'orig': orig, 'port': port, 'util': util, 'multi': multi}
+    if eco: d['eco'] = eco
+    if agro: d['agro'] = agro
+    if icraf: d['icraf'] = icraf
+    D[cid] = d
+
+# ---------------- légumes ----------------
+add('laitue', 'Lactuca sativa', 'Astéracées', 'Bassin méditerranéen', 'Herbe annuelle en rosette', 'Feuilles crues, en salade', 'Semis en pépinière puis repiquage, ou semis direct', E(1313, [12, 21, 5, 30], [1100, 1400], [6, 7], 3000))
+add('chou_chinois', 'Brassica rapa subsp. pekinensis', 'Brassicacées', 'Chine', 'Herbe bisannuelle cultivée comme annuelle, en pomme allongée', 'Feuilles crues ou cuites', 'Semis en pépinière puis repiquage, ou semis direct')
+add('packchoi', 'Brassica rapa subsp. chinensis', 'Brassicacées', 'Chine', 'Herbe bisannuelle cultivée comme annuelle, en rosette dressée', 'Feuilles et pétioles, crus ou cuits', 'Semis direct ou en pépinière', E(3878, [20, 25, 10, 32], [900, 1400], [5.5, 7]))
+add('chou', 'Brassica oleracea var. capitata', 'Brassicacées', 'Europe de l’Ouest et du Sud', 'Herbe bisannuelle cultivée comme annuelle, en pomme', 'Pomme crue ou cuite', 'Semis en pépinière puis repiquage', E(554, [15, 24, 7, 32], [500, 1000], [6, 7.5], 2000))
+add('bredes', 'Amaranthus dubius', 'Amaranthacées', 'Amérique tropicale', 'Herbe annuelle dressée', 'Jeunes feuilles et tiges, cuites', 'Semis direct (graines très fines) ou repiquage', E(2188, [22, 30, 12, 45], [2100, 2400], [6, 7.5], 1200))
+add('cive', 'Allium schoenoprasum ou Allium fistulosum', 'Amaryllidacées (alliacées)', 'Eurasie pour la ciboulette, Asie de l’Est pour la ciboule', 'Herbe vivace en touffe, à feuilles creuses', 'Feuilles, crues ou cuites, en aromate', 'Division de touffes, ou semis')
+add('persil', 'Petroselinum crispum', 'Apiacées', 'Bassin méditerranéen', 'Herbe bisannuelle, souvent cultivée comme annuelle', 'Feuilles, en aromate', 'Semis direct (germination lente)', E(1661, [11, 20, 7, 28], [900, 1500], [6, 7.5], 2400))
+add('tomate', 'Solanum lycopersicum', 'Solanacées', 'Andes d’Amérique du Sud', 'Herbe à tiges retombantes ou tuteurées, cultivée comme annuelle', 'Fruits, crus ou cuits', 'Semis en pépinière puis repiquage', E(1379, [20, 27, 7, 35], [600, 1300], [5.5, 6.8], 2400))
+for cid in ('concombre', 'concombre_long'):
+    add(cid, 'Cucumis sativus', 'Cucurbitacées', 'Inde (pied de l’Himalaya)', 'Herbe grimpante annuelle', 'Fruits, crus ou cuits', 'Semis direct ou en godets, sur treille', E(817, [18, 32, 6, 38], [1000, 1200], [6, 7.5], 2000))
+add('concombre_piquant', 'Cucumis anguria', 'Cucurbitacées', 'Afrique tropicale', 'Herbe grimpante annuelle', 'Petits fruits épineux, crus, cuits ou au vinaigre', 'Semis direct', E(5008, [21, 28, 8, 32], [800, 1000], [6, 7.5]))
+add('concombre_torchon', 'Luffa cylindrica', 'Cucurbitacées', 'Asie tropicale', 'Liane annuelle', 'Jeunes fruits cuits en légume, fruits mûrs séchés pour l’éponge végétale', 'Semis direct ou en godets, sur treille', E(2475, [23, 27, 10, 38], [1200, 2000], [5.5, 6.5], 1000))
+add('sorossi', 'Momordica charantia', 'Cucurbitacées', 'Asie tropicale', 'Liane annuelle', 'Fruits amers cuits, jeunes feuilles', 'Semis direct ou en godets, sur treille', E(7795, [22, 30, 15, 38], [2000, 2500], [6, 6.5], 1000))
+add('poivron', 'Capsicum annuum', 'Solanacées', 'Mexique et Amérique centrale', 'Arbuste herbacé, annuel (vivace sous les tropiques)', 'Fruits, crus ou cuits', 'Semis en pépinière puis repiquage', E(618, [17, 30, 8, 35], [600, 1250], [5.5, 6.8], 3000))
+add('aubergine', 'Solanum melongena', 'Solanacées', 'Asie du Sud (Inde)', 'Herbe dressée, annuelle', 'Fruits cuits', 'Semis en pépinière puis repiquage', E(1965, [20, 35, 9, 40], [1200, 1600], [5.5, 6.8]))
+add('gombo', 'Abelmoschus esculentus', 'Malvacées', 'Afrique tropicale ou Asie du Sud-Est (origine discutée)', 'Herbe dressée de 2 à 4 m, annuelle', 'Jeunes fruits cuits, frits ou séchés', 'Semis direct', E(289, [20, 30, 12, 35], [600, 1200], [5.5, 7], 1000))
+add('oseille', 'Hibiscus sabdariffa', 'Malvacées', 'Afrique de l’Ouest tropicale', 'Herbe dressée, annuelle', 'Calices charnus pour la boisson et la confiture, feuilles cuites', 'Semis direct ou en pépinière', E(1216, [16, 32, 10, 36], [1000, 3000], [5.5, 7.5], 900))
+add('piment', 'Capsicum chinense ou C. frutescens', 'Solanacées', 'Amazonie', 'Arbuste herbacé vivace, cultivé comme annuel', 'Fruits très forts, frais, séchés ou en sauce', 'Semis en pépinière puis repiquage', E(4178, [20, 26, 15, 32], [600, 1250], [6, 6.5]))
+add('piment_veg', 'Capsicum chinense', 'Solanacées', 'Amazonie', 'Arbuste herbacé vivace, cultivé comme annuel', 'Fruits parfumés, très peu piquants, frais ou en cuisine', 'Semis en pépinière puis repiquage', E(4178, [20, 26, 15, 32], [600, 1250], [6, 6.5]))
+add('giraumon', 'Cucurbita maxima ou C. moschata', 'Cucurbitacées', 'Amériques', 'Liane rampante, annuelle', 'Chair du fruit cuite (soupe, gratin), graines', 'Semis direct', E([819, 820], [20, 30, 10, 38], None, [5.5, 7.5]))
+add('courgette', 'Cucurbita pepo', 'Cucurbitacées', 'Mexique et Amérique centrale', 'Herbe en touffe ou rampante, annuelle', 'Jeunes fruits, cuits', 'Semis direct ou en godets', E(821, [17, 30, 6, 40], [600, 1500], [5.5, 6.8], 1000))
+add('christophine', 'Sechium edule', 'Cucurbitacées', 'Mexique et Amérique centrale', 'Liane vivace, sur treille', 'Fruits cuits, jeunes pousses, racines', 'Plantation du fruit entier germé', E(1930, [19, 30, 12, 40], [800, 2000], [5.5, 7], 2000))
+add('pasteque', 'Citrullus lanatus', 'Cucurbitacées', 'Afrique australe', 'Herbe rampante, annuelle', 'Chair du fruit, crue ; graines', 'Semis direct ou en godets', E(708, [20, 35, 15, 40], [500, 700], [6, 7], 1000))
+add('melon', 'Cucumis melo', 'Cucurbitacées', 'Afrique tropicale et Asie du Sud', 'Herbe rampante, annuelle', 'Fruits, crus', 'Semis direct ou en godets', E(815, [18, 30, 9, 35], [1000, 1300], [6, 7.5], 1000))
+add('haricot', 'Vigna unguiculata subsp. sesquipedalis', 'Fabacées', 'Asie', 'Plante volubile, annuelle', 'Gousses très longues, cuites', 'Semis direct, avec tuteurs', E(10834, [20, 35, 14, 38], [1500, 2000], [5.5, 7], 1000))
+add('haricot_vert', 'Phaseolus vulgaris', 'Fabacées', 'Mexique et Amérique centrale', 'Plante annuelle, naine ou volubile', 'Gousses vertes, cuites', 'Semis direct', E(1668, [16, 25, 7, 32], [500, 2000], [5.5, 7.5], 3000))
+add('mais', 'Zea mays', 'Poacées', 'Mexique', 'Graminée annuelle dressée de 1,5 à 3 m', 'Épis cuits ou grillés', 'Semis direct', E(2175, [18, 33, 10, 47], [600, 1200], [5, 7], 4000))
+add('patate', 'Ipomoea batatas', 'Convolvulacées', 'Amérique centrale et du Sud', 'Liane rampante, cultivée en annuelle', 'Racines tubérisées, jeunes feuilles', 'Boutures de bouts de lianes', E(1265, [18, 28, 10, 38], [750, 2000], [5, 7], 2800))
+add('navet', 'Brassica rapa subsp. rapa', 'Brassicacées', 'Europe et Asie', 'Herbe bisannuelle cultivée comme annuelle', 'Racine renflée et feuilles', 'Semis direct', E(3881, [10, 17, 7, 30], [900, 1400], [6, 6.8], 2000))
+add('radis', 'Raphanus sativus', 'Brassicacées', 'Asie occidentale et Méditerranée (origine incertaine)', 'Herbe annuelle à racine renflée', 'Racine crue, feuilles et jeunes gousses', 'Semis direct', E(1839, [12, 26, 10, 37], [1000, 1500], [6, 7]))
+add('dachine', 'Colocasia esculenta', 'Aracées', 'Asie du Sud-Est', 'Herbe vivace à gros tubercule', 'Tubercules et feuilles, toujours cuits', 'Plantation de cormes ou de rejets', E(758, [21, 28, 10, 35], [1800, 2700], [5.5, 6.5], 2700))
+add('tayove', 'Xanthosoma sagittifolium', 'Aracées', 'Amérique tropicale', 'Herbe vivace à gros cormes', 'Cormes et jeunes feuilles, toujours cuits', 'Plantation de rejets ou de morceaux de cormes', E(2168, [20, 28, 10, 35], [1000, 2000], [5.5, 7], 1900))
+add('igname', 'Dioscorea rotundata', 'Dioscoréacées', 'Afrique de l’Ouest', 'Liane vivace volubile, à tubercule', 'Tubercules, cuits', 'Plantation de morceaux de tubercule ou de petits tubercules entiers', E(942, [25, 32, 15, 38], [1000, 1500], [6.4, 6.7]))
+add('igname_jaune', 'Dioscorea cayenensis', 'Dioscoréacées', 'Afrique de l’Ouest', 'Liane vivace volubile, à tubercule', 'Tubercules à chair jaune, cuits', 'Plantation de morceaux de tubercule ou de petits tubercules entiers', E(5369, [20, 32, 12, 40], [1200, 1900], [6, 6.7]))
+add('igname_violet', 'Dioscorea alata', 'Dioscoréacées', 'Asie du Sud-Est', 'Liane vivace volubile, à tubercule', 'Tubercules à chair violette, cuits', 'Plantation de morceaux de tubercule ou de petits tubercules entiers', E(936, [20, 32, 14, 40], [1200, 4000], [5.5, 6.5], 2500))
+add('manioc', 'Manihot esculenta', 'Euphorbiacées', 'Amazonie (Brésil)', 'Arbuste vivace de 1 à 3 m', 'Racines cuites. Les variétés amères sont toxiques crues : on les râpe et on les presse (couac, cassave)', 'Boutures de tiges', E(1420, [20, 29, 10, 35], [1000, 1500], [5.5, 8], 2000))
+add('gingembre', 'Zingiber officinale', 'Zingibéracées', 'Asie du Sud-Est', 'Herbe vivace à rhizome', 'Rhizomes frais ou séchés, en épice', 'Plantation de morceaux de rhizome portant des yeux', E(2177, [19, 29, 13, 35], [1400, 3000], [6, 7], 1900))
+
+# ---------------- fruits et arbres fruitiers ----------------
+bana = lambda cid, util, eco: add(cid, 'Musa spp. (hybrides de Musa acuminata et de M. balbisiana)', 'Musacées', 'Asie du Sud-Est', 'Grande herbe vivace, faux tronc de 3 à 6 m', util, 'Rejets (« fils ») ou vitroplants', eco, 'Ses feuilles couvrent et protègent le sol. Gros besoin d’eau.')
+bana('banane_cuire', 'Fruits verts cuits (plantain)', E(7849, [25, 35, 15, 40], [1400, 2400], [5.5, 6.5], 2400))
+bana('bacove_beurre', 'Fruits mûrs, crus', E(7848, [23, 33, 12, 42], [1200, 3600], [5.5, 7.5], 2400))
+bana('bacove_pomme', 'Fruits mûrs, crus', E(7848, [23, 33, 12, 42], [1200, 3600], [5.5, 7.5], 2400))
+bana('bacove_vert', 'Fruits cueillis verts, cuits', E(7848, [23, 33, 12, 42], [1200, 3600], [5.5, 7.5], 2400))
+add('ananas', 'Ananas comosus', 'Broméliacées', 'Amérique du Sud (Brésil, Paraguay)', 'Herbe vivace en rosette de 0,6 à 1 m', 'Fruit frais, jus, conserve', 'Rejets, bulbilles ou couronne du fruit', E(402, [21, 30, 10, 36], [800, 2500], [4.5, 8], 1800))
+add('papaye', 'Carica papaya', 'Caricacées', 'Amérique centrale', 'Grande herbe en forme d’arbre, de 3 à 10 m, non ramifiée', 'Fruit mûr cru, fruit vert cuit en légume', 'Semis de graines fraîches', E(630, [21, 30, 12, 44], [1500, 2500], [5.5, 7], 2100))
+add('maracudja', 'Passiflora edulis', 'Passifloracées', 'Amérique du Sud tropicale (Brésil)', 'Liane vivace, à palisser', 'Jus et pulpe du fruit', 'Semis, ou bouture, avec palissage sur treille', E(1633, [20, 30, 18, 34], [900, 2000], [6, 8], 1300))
+add('pitaya', 'Hylocereus undatus', 'Cactacées', 'Amérique centrale', 'Cactus grimpant, vivace', 'Fruit frais', 'Boutures de tiges, sur tuteur robuste', E(14639, [18, 28, 12, 34], [350, 3500], [5.3, 6.7]))
+add('mangue', 'Mangifera indica', 'Anacardiacées', 'Inde du Nord et Birmanie', 'Arbre toujours vert, 10 à 15 m (jusqu’à 25 m)', 'Fruit ; bois ; ombrage ; brise-vent ; feuilles et noyaux en fourrage ; miel', 'Semis du noyau (porte-greffe) puis greffage des variétés', E(1416, [24, 30, 8, 48], [600, 1500], [5.5, 7.5], 1200), 'Ombre dense et forte demande en eau : peu de cultures en dessous. Les feuilles font un bon paillage. Il lui faut une saison sèche de plus de 3 mois pour bien fleurir.', 'Mangifera_indica_KEN')
+add('avocat', 'Persea americana', 'Lauracées', 'Amérique centrale', 'Arbre toujours vert dense, 10 m et plus', 'Fruit, huile, ombrage, bois', 'Greffage des variétés. Les porte-greffes tolérants à la pourriture des racines se multiplient par voie végétative', E(1659, [14, 40, 10, 45], [500, 2000], [5, 5.8], 2800), 'Ombre dense et racines concurrentes : on cultive peu en dessous, sauf des haricots qui supportent l’ombre. Écorce, feuilles et noyau toxiques pour les animaux.', 'Persea_americana_KEN')
+add('orange', 'Citrus sinensis', 'Rutacées', 'Chine du Sud et Asie du Sud-Est', 'Arbre toujours vert, 5 à 10 m', 'Fruit, jus, zeste', 'Greffage sur porte-greffe', E(720, [20, 30, 13, 38], [1200, 2000], [5, 6], 2100))
+add('mandarine', 'Citrus reticulata', 'Rutacées', 'Asie du Sud-Est', 'Arbre toujours vert, 3 à 6 m', 'Fruit, jus, zeste', 'Greffage sur porte-greffe', E(718, [23, 34, 12, 38], [1200, 1800], [6, 6.8], 2300))
+add('citron', 'Citrus aurantiifolia', 'Rutacées', 'Asie du Sud-Est', 'Petit arbre épineux, 3 à 5 m', 'Jus et zeste du fruit acide', 'Semis (les pépins sont fidèles) ou greffage', E(2242, [26, 32, 13, 38], [2200, 2700], [6, 6.5], 2200))
+add('chadeque', 'Citrus maxima', 'Rutacées', 'Asie du Sud-Est', 'Arbre toujours vert, 5 à 15 m', 'Gros fruit à chair acidulée ou douce', 'Greffage ou semis', E(712, [23, 32, 12, 40], [1500, 2500], [5.5, 7], 1500))
+add('pamplemousse', 'Citrus × paradisi', 'Rutacées', 'Antilles (hybride apparu à la Barbade)', 'Arbre toujours vert, 5 à 10 m', 'Fruit frais, jus', 'Greffage sur porte-greffe', E(717, [18, 32, 13, 42], [1500, 2300], [6.5, 7.3], 800))
+add('corossol', 'Annona muricata', 'Annonacées', 'Antilles et Amérique tropicale', 'Arbre toujours vert élancé, 5 à 7 m', 'Fruit, jus, feuilles en tisane', 'Semis (les graines se conservent longtemps) ou greffage', E(411, [20, 30, 13, 36], [1200, 2200], [5.5, 6.5], 1200), 'Croissance lente : du fumier au début, un paillage contre les herbes, la couronne conduite au-dessus de 1 m pour bien ramifier. Protéger les fruits des oiseaux.', 'Annona_muricata_KEN')
+add('goyave', 'Psidium guajava', 'Myrtacées', 'Amérique centrale et du Sud', 'Petit arbre, 3 à 8 m', 'Fruit frais, jus, confiture, feuilles en tisane, bois', 'Semis, drageons, marcottes ou greffage (greffe conseillée pour le fruit frais)', E(1804, [20, 33, 10, 45], [1000, 3000], [5.5, 7.5], 2000), 'Pousse vite, supporte la taille. Elle drageonne et peut devenir envahissante : surveillez-la. Taillez branches et racines si elle concurrence les cultures voisines.', 'Psidium_guajava_KEN')
+add('prune_cythere', 'Spondias dulcis (Spondias cytherea)', 'Anacardiacées', 'Mélanésie et Polynésie', 'Arbre de 10 à 25 m', 'Fruit frais, jus, jeunes feuilles', 'Boutures de branches, ou semis', E(2000, [22, 27, 12, 35], [900, 1800], [5.5, 6.5], 1000))
+add('ramboutan', 'Nephelium lappaceum', 'Sapindacées', 'Malaisie et Indonésie', 'Arbre toujours vert, 10 à 20 m', 'Fruit frais, en conserve', 'Greffage ou marcottage (les semis donnent souvent des pieds mâles)', E(1528, [21, 35, 10, 42], [2000, 3000], [5, 6.5], 1950))
+add('parepou', 'Bactris gasipaes', 'Arécacées', 'Amazonie', 'Palmier à plusieurs troncs épineux, 10 à 20 m', 'Fruits cuits, riches en amidon ; cœur de palmier', 'Semis de graines fraîches, ou rejets', E(2307, [18, 28, 12, 35], [2000, 4000], [5, 6.5], 2000))
+add('comou', 'Oenocarpus bataua', 'Arécacées', 'Amazonie et Guyanes', 'Palmier à tronc unique, 10 à 25 m', 'Pulpe des fruits pour la boisson épaisse et l’huile', 'Semis de graines fraîches')
+add('coco', 'Cocos nucifera', 'Arécacées', 'Pacifique (origine discutée)', 'Palmier à tronc élancé, souvent courbé, jusqu’à 20 m', 'Noix, eau, lait, huile (coprah), fibre, bois, palmes', 'Semis de noix mûres, en pépinière pendant 4 mois', E(744, [22, 34, 14, 38], [1200, 2400], [5, 8], 1500), 'Climat chaud et humide du littoral, sols sableux légers.', 'Cocos_nucifera_KEN')
+
+assert len(D) == 59, len(D)
+out = '/* Fiche d’identité de chaque culture : nom botanique, famille, origine, usages, multiplication, conditions idéales.\n' \
+      '   Conditions (température, pluie, pH, altitude) : base FAO EcoCrop (ecocrop.apps.fao.org), numéro de fiche dans « eco.ids ».\n' \
+      '   Arbres : description suivant l’ICRAF Agroforestree Database et Useful Trees (fichier PDF dans « icraf ») quand l’espèce y figure.\n' \
+      '   Fichier généré par outils/generer_reference.py (python3 outils/generer_reference.py) ; on peut aussi le modifier à la main, culture par culture. */\nwindow.REFERENCE = ' + json.dumps(D, ensure_ascii=False, indent=1) + ';\n'
+import os; open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'js', 'reference.js'), 'w', encoding='utf-8').write(out)
+print(len(D), 'cultures,', len(out), 'octets')

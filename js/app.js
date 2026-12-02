@@ -73,7 +73,7 @@ const CULTURES = [
   {id:'igname',nom:'Igname blanche',cat:'racine',lune:'bas',cycle:270,recS:6,rdt:2.5,prix:4.0,cout:2.0,anim:.12,nuis:'agoutis, cochons-bois, cochenilles',pluieMax:450,besoin:110,sP:.3,sS:.4,sH:.2,tmin:22,tmax:32,tcrit:36,amp:.5,paques:false,abri:false},
   {id:'igname_jaune',nom:'Igname jaune',cat:'racine',lune:'bas',cycle:300,recS:6,rdt:2.0,prix:7.5,cout:1.0,anim:.12,nuis:'agoutis, cochons-bois, cochenilles',pluieMax:450,besoin:110,sP:.3,sS:.4,sH:.2,tmin:22,tmax:32,tcrit:36,amp:.5,paques:false,abri:false},
   {id:'igname_violet',nom:'Igname violette',cat:'racine',lune:'bas',cycle:270,recS:6,rdt:2.5,prix:5.0,cout:1.0,anim:.12,nuis:'agoutis, cochons-bois, cochenilles',pluieMax:450,besoin:110,sP:.3,sS:.4,sH:.2,tmin:22,tmax:32,tcrit:36,amp:.5,paques:false,abri:false},
-  {id:'manioc',nom:'Manioc (racines fraîches)',cat:'racine',lune:'bas',cycle:300,recS:8,rdt:1.65,prix:1.8,cout:.8,anim:0.3,nuis:'agoutis, pakiras, cochons-bois, fourmis-manioc',pluieMax:450,besoin:90,sP:.3,sS:.2,sH:.1,tmin:22,tmax:33,tcrit:37,amp:.3,paques:false,abri:false},
+  {id:'manioc',nom:'Manioc',cat:'racine',lune:'bas',cycle:300,recS:8,rdt:1.65,prix:1.8,cout:.8,anim:0.3,nuis:'agoutis, pakiras, cochons-bois, fourmis-manioc',pluieMax:450,besoin:90,sP:.3,sS:.2,sH:.1,tmin:22,tmax:33,tcrit:37,amp:.3,paques:false,abri:false},
   {id:'gingembre',nom:'Gingembre',cat:'racine',lune:'bas',cycle:270,recS:6,rdt:1.5,prix:7.0,cout:3.0,anim:.05,nuis:'rongeurs, nématodes',pluieMax:400,besoin:120,sP:.4,sS:.6,sH:.3,tmin:22,tmax:30,tcrit:34,amp:.5,paques:false,abri:false}
 ];
 /* Intrants hors main-d'œuvre (cout, €/m², prix 2026), dont semences ou plants (pl), heures de travail pour 100 m² et par culture hors vente (h), famille botanique (fam) */
@@ -113,12 +113,9 @@ const DENS = {laitue:{r:25,p:25,n:16,u:'plants',src:'G'}, chou_chinois:{r:30,p:3
   piment_veg:{r:100,p:50,n:2,u:'plants',src:'R'}, courgette:{r:100,p:80,n:1.25,u:'plants',src:'R'}, christophine:{r:300,p:200,n:.17,u:'pieds sur treille',src:'R'},
   haricot_vert:{r:50,p:10,n:20,u:'graines',src:'R'}, navet:{r:30,p:10,n:33,u:'plants',src:'R'}, radis:{r:20,p:5,n:100,u:'graines',src:'R'},
   tayove:{r:100,p:60,n:1.7,u:'plants',src:'R'}, igname_jaune:{r:100,p:80,n:1.25,u:'semenceaux',src:'R'}, igname_violet:{r:100,p:80,n:1.25,u:'semenceaux',src:'R'}};
-const DENS_SRC = {F:'fiche FREDON Guyane', G:'référentiel CGER Guyane', P:'fiche DAG Polynésie', R:'repère agronomique courant'};
 const nfD = v => (Math.abs(v - Math.round(v)) < 1e-9 ? nf0 : nf1).format(v);
 const ecart = c => { const d = DENS[c.id]; return d ? `${d.r} cm entre les rangs × ${d.p} cm sur le rang` : ''; };
 const nbPl = (c, m2) => { const d = DENS[c.id]; return d ? Math.round(d.n*m2) : 0; };
-const densTxt = (c, m2) => { const d = DENS[c.id]; if (!d) return ''; const n = nbPl(c, m2);
-  return `${ecart(c)}, soit ${nfD(d.n)} ${d.u} par m² : environ ${nf0.format(n)} pour ${nf0.format(m2)} m² (prévoir ${nf0.format(Math.ceil(n*1.1/10)*10)} avec 10 % de réserve)`; };
 const FAM = {asteracees:'astéracées', brassicacees:'choux (brassicacées)', amaranthacees:'amarantes', alliacees:'alliacées', apiacees:'apiacées', solanacees:'solanacées', cucurbitacees:'cucurbitacées',
   malvacees:'malvacées', fabacees:'légumineuses', poacees:'graminées', convolvulacees:'convolvulacées', aracees:'aracées', dioscoreacees:'ignames', euphorbiacees:'euphorbiacées', zingiberacees:'zingibéracées',
   musacees:'bananiers', bromeliacees:'ananas', caricacees:'papayer', passifloracees:'passiflores', cactacees:'cactus', anacardiacees:'anacardiacées (manguier, prunier)', lauracees:'avocatier', rutacees:'agrumes', annonacees:'annones', myrtacees:'myrtacées (goyavier)', sapindacees:'sapindacées (ramboutan)', arecacees:'palmiers'};
@@ -214,10 +211,10 @@ const BONS = [
   {c:['tomate','cive'], x:'la cive en bordure gêne une partie des insectes de la tomate'},
   {c:['chou','cive'], x:'l’odeur de la cive éloigne en partie les papillons dont les chenilles mangent les choux'},
   {c:['chou','persil'], x:'le persil attire les petites guêpes qui parasitent les chenilles du chou'},
-  {c:['chou_chinois','cive'], x:'l’odeur de la cive éloigne en partie les papillons des choux'},
-  {c:['packchoi','cive'], x:'l’odeur de la cive éloigne en partie les papillons des choux'},
-  {c:['laitue','gombo'], x:'en saison sèche, la laitue souffre moins de la chaleur à l’ombre du gombo'},
-  {c:['laitue','mais'], x:'en saison sèche, la laitue souffre moins de la chaleur à l’ombre du maïs'},
+  {c:['chou_chinois','cive'], x:'l’odeur de la cive éloigne en partie les papillons dont les chenilles mangent les choux'},
+  {c:['packchoi','cive'], x:'l’odeur de la cive éloigne en partie les papillons dont les chenilles mangent les choux'},
+  {c:['laitue','gombo'], x:'en saison sèche, la laitue souffre moins de la chaleur à l’ombre d’une culture haute'},
+  {c:['laitue','mais'], x:'en saison sèche, la laitue souffre moins de la chaleur à l’ombre d’une culture haute'},
   {c:['manioc','patate'], x:'la patate douce entre les rangs couvre le sol et limite les mauvaises herbes'},
   {c:['manioc','haricot'], x:'le haricot entre les jeunes boutures couvre le sol et enrichit en azote'},
   {c:['aubergine','haricot_vert'], x:'le haricot vert enrichit le sol en azote sans partager les maladies de l’aubergine'},
@@ -267,7 +264,7 @@ const LUNE_BONUS = .03;
 
 /* ---------- État ---------- */
 const DEF = {zone:TERR.zoneDefaut, lieu:{mode:'node', id:TERR.lieuDefaut}, conso:10, fuel:'gazole', trips:2, place:15, usure:0.10, conduite:'sec', surface:1000, vendu:80, basse:30, mo:'smic', taux:12.31, parcelle:'', parcelles:[], plantations:[], pression:'moyenne', metric:'mois', scenario:'moyenne', tri:'gain',
-  cats:{feuille:true,fruit:true,courge:true,racine:true,verger:true}, crop:'tomate', week:0, overrides:{}, planches:4, planMode:'max'};
+  cats:{feuille:true,fruit:true,courge:true,racine:true,verger:true}, crop:'tomate', week:0, overrides:{}, planches:4, planMode:'max', suivi:null};
 let state = JSON.parse(JSON.stringify(DEF));
 const KEY = TERR.cle;
 try { const s = JSON.parse(localStorage.getItem(KEY)||'null'); if (s && typeof s==='object') state = Object.assign(state, s, {week:0}); } catch(e){}
@@ -284,6 +281,7 @@ if (state.defautSec !== 1){ state.conduite = 'sec'; state.defautSec = 1; }
 if (!Array.isArray(state.parcelles)) state.parcelles = [];
 if (!Array.isArray(state.plantations)) state.plantations = [];
 if (!Array.isArray(state.arbres)) state.arbres = [];
+if (state.suivi && !(state.suivi.debut && Array.isArray(state.suivi.steps) && state.suivi.steps.length)) state.suivi = null;
 if (!state.lieu || !state.lieu.mode) state.lieu = {mode:'node', id:TERR.zoneNoeud[state.zone] || TERR.lieuDefaut};
 if (!['essence','gazole'].includes(state.fuel)) state.fuel = 'gazole';
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} window.dispatchEvent(new Event('cmg:save')); }
@@ -319,7 +317,6 @@ const zone = () => ZONE[state.zone];
 function eff(c, k){ const o = state.overrides[c.id]; return (o && o[k] != null && isFinite(o[k])) ? o[k] : c[k]; }
 
 /* ---------- Emplacement de l'exploitation ---------- */
-const nf3 = new Intl.NumberFormat('fr-FR',{minimumFractionDigits:3,maximumFractionDigits:3});
 function hav(a1,o1,a2,o2){ const r = Math.PI/180, da = (a2-a1)*r, dO = (o2-o1)*r; const x = Math.sin(da/2)**2 + Math.cos(a1*r)*Math.cos(a2*r)*Math.sin(dO/2)**2; return 2*6371*Math.asin(Math.sqrt(x)); }
 const inTerr = (lat, lon) => lat>TERR.boite.latMin && lat<TERR.boite.latMax && lon>TERR.boite.lonMin && lon<TERR.boite.lonMax;
 function locate(lat, lon){
@@ -662,8 +659,8 @@ function renderFacons(c){
   else lead = 'Votre façon de cultiver est la plus rentable pour ce légume.';
   el.innerHTML = `<div class="chart-title">Et avec une autre façon de cultiver ?</div><p class="small" style="margin:0 0 8px">${lead}</p>
     <div class="scroll-x"><table><thead><tr><th>Façon</th><th>Planter vers le</th><th class="r">Gain par mois</th><th class="r">Sur la culture</th></tr></thead><tbody>` +
-    rows.map(r=>`<tr class="${r===best && best.parMois>0 ? 'best' : ''}"><td>${r.court}${r.cur?'<span class="badge est">votre choix</span>':''}</td><td class="nw">${fd(weekDate(r.w))}</td><td class="r num nw ${r.parMois<0?'perte':'gain'}">${eur(total(r.parMois))}<span class="small muted fac-s">gagnant ${r.rent} an${r.rent>1?'s':''} sur 10</span></td><td class="r num nw ${r.marge<0?'perte':'gain'}">${eur(total(r.marge))}</td></tr>`).join('') +
-    `</tbody></table></div>${c.abri ? '' : '<p class="small muted" style="margin:6px 0 0">Ce légume pousse mal sous abri.</p>'}`;
+    rows.map(r=>`<tr class="${r===best && best.parMois>0 ? 'best' : ''}"><td>${r.court}${r.cur?'<span class="badge est">votre choix</span>':''}</td><td class="nw">${fd(weekDate(r.w))}</td><td class="r num nw ${r.parMois<0?'perte':'gain'}">${eur(total(r.parMois))}<span class="fac-s">${dots10(r.rent)}</span></td><td class="r num nw ${r.marge<0?'perte':'gain'}">${eur(total(r.marge))}</td></tr>`).join('') +
+    `</tbody></table></div><p class="small muted" style="margin:6px 0 0">Barres : années gagnantes sur 10 simulées.${c.abri ? '' : ' Ce légume pousse mal sous abri.'}</p>`;
 }
 function computeAll(){
   climCache.clear(); priceCache.clear(); rotCache.clear(); satCache.clear(); yrCache.clear(); vergerCache.clear(); facCache.clear(); GRID = {};
@@ -730,29 +727,28 @@ function pestChip(c){
   const y = r[0], g = y.g.map(k=>RAV[k].nom).join(', ');
   return `<span class="sat pest"><span class="sat-ic" aria-hidden="true"></span><span><b>Mêmes insectes</b> que ${esc(nomL(y.pc))} en place sur « ${esc(y.parc)} » (${esc(g)}) : plantez loin de cette culture.</span></span>`;
 }
-function suiteTxt(prev, c){
-  const r = suite(prev, c, 0);
-  if (!r.why.length) return `Après ${nomL(prev)} : pas de famille ni d’ennemis en commun.`;
-  return `Après ${nomL(prev)} : ${r.why.join(', ')}${r.pen < -.005 ? ` (+${pct(-r.pen)} de récolte)` : r.pen > .005 ? ` (−${pct(r.pen)} de récolte)` : ''}.`;
-}
 function voisinsHTML(c){
-  const autres = CULTURES.filter(o=>o.id!==c.id), li = (o, t) => `<li><b>${esc(nomCourt(o))}</b>${t ? ' : '+esc(t) : ''}</li>`;
-  const bons = bonsVoisins(c);
+  const autres = CULTURES.filter(o=>o.id!==c.id), pil = (t, k) => `<span class="bd ${k}">${esc(t)}</span>`;
+  const liste = (items, k) => {      // un même motif n'est écrit qu'une fois, suivi des cultures concernées
+    const groupes = new Map();
+    items.forEach(x => groupes.set(x.t, [...(groupes.get(x.t) || []), x.o]));
+    return [...groupes].map(([t, os]) => `<li><span class="bd-row">${os.map(o => pil(nomCourt(o), k)).join('')}</span><span class="vwhy">${esc(t)}</span></li>`).join('');
+  };
+  const bons = bonsVoisins(c).slice(0,5).map(v => ({o: v.o, t: v.x}));
   let h = `<div class="vois">`;
-  h += `<div class="vcol good"><h4>Bons voisins</h4><ul>${bons.length ? bons.slice(0,5).map(v=>li(v.o, v.x)).join('') : '<li class="muted">Pas d’association particulière connue : séparez-le simplement des cultures qui ont les mêmes ennemis.</li>'}</ul></div>`;
+  h += `<div class="vcol good"><h4>Bons voisins</h4><ul class="vgrp">${bons.length ? liste(bons, 'g') : '<li class="muted">Pas d’association particulière connue : séparez-le simplement des cultures qui ont les mêmes ennemis.</li>'}</ul></div>`;
   if (!c.perenne){
     const loin = autres.map(o=>{ const g = ravCommuns(c, o, true); return {o, g, sc:(o.fam===c.fam ? 1 : 0) + g.length}; }).filter(x=>x.g.length).sort((a,b)=>b.sc-a.sc);
     const gN = [...new Set(loin.flatMap(x=>x.g))].map(k=>RAV[k].nom), sol = (RAV_DE[c.id]||[]).filter(k=>!RAV[k].vole);
-    h += `<div class="vcol warn"><h4>À éloigner</h4>${loin.length ? `<p>${esc(loin.slice(0,8).map(x=>nomCourt(x.o)).join(', '))}${loin.length>8?' et d’autres':''}</p><p class="small muted">Mêmes insectes : ${esc(gN.join(', '))}. Une culture déjà en place leur sert de réservoir : plantez à distance ou sur une autre parcelle.</p>` : '<p>Aucune culture de l’appli n’attire les mêmes insectes.</p>'}
-      ${sol.length ? `<p class="small muted">Dans le sol : ${esc(sol.map(k=>`${RAV[k].nom} (${RAV[k].mois} mois sans ${RAV[k].c.length > 1 ? 'culture du groupe' : 'cette culture'} au même endroit)`).join(', '))}.</p>` : ''}</div>`;
+    h += `<div class="vcol warn"><h4>À éloigner</h4>${loin.length ? `<div class="bd-row">${loin.slice(0,8).map(x=>pil(nomCourt(x.o), 'w')).join('')}${loin.length>8 ? pil('et d’autres', 'n') : ''}</div><p class="small muted">Mêmes insectes : ${gN.map(n=>pil(n, 'n')).join('')}</p><p class="small muted">En place, elle leur sert de réservoir : plantez à distance ou sur une autre parcelle.</p>` : '<p>Aucune culture de l’appli n’attire les mêmes insectes.</p>'}
+      ${sol.length ? `<p class="small muted">Dans le sol, au même endroit :</p><div class="bd-row">${sol.map(k=>pil(`${RAV[k].nom} : ${RAV[k].mois} mois sans ${RAV[k].c.length > 1 ? 'culture du groupe' : 'cette culture'}`, 'n')).join('')}</div>` : ''}</div>`;
     const tri = arr => arr.sort((a,b)=>a.r.pen-b.r.pen);
     let avant = tri(autres.map(o=>({o, r:suite(o, c, 0)})).filter(x=>x.r.pen < -.005)), apres = tri(autres.map(o=>({o, r:suite(c, o, 0)})).filter(x=>x.r.pen < -.005));
     const neutre = (f) => autres.filter(o=>o.fam!==c.fam && Math.abs(f(o).pen) < .005 && !f(o).why.length).slice(0,4).map(o=>({o, r:{why:['ni même famille ni mêmes ennemis'], pen:0}}));
     if (!avant.length) avant = neutre(o=>suite(o, c, 0));
     if (!apres.length) apres = neutre(o=>suite(c, o, 0));
-    const lr = x => li(x.o, x.r.why.join(', ') + (x.r.pen < -.005 ? ` (+${pct(-x.r.pen)})` : ''));
-    h += `<div class="vcol"><h4>À planter avant</h4><ul>${avant.slice(0,4).map(lr).join('')}</ul></div>`;
-    h += `<div class="vcol"><h4>À planter après</h4><ul>${apres.slice(0,4).map(lr).join('')}</ul></div>`;
+    const col = (titre, arr) => `<div class="vcol"><h4>${titre}</h4><ul class="vgrp">${liste(arr.slice(0,4).map(x => ({o: x.o, t: x.r.why.join(', ') + (x.r.pen < -.005 ? ` (+${pct(-x.r.pen)})` : '')})), 'n')}</ul></div>`;
+    h += col('À planter avant', avant) + col('À planter après', apres);
   }
   h += '</div>';
   const r = risqueVoisins(c);
@@ -761,10 +757,10 @@ function voisinsHTML(c){
 }
 
 /* ---------- Un fruit en détail ---------- */
+const ansTxt = a => a < 1 ? `${Math.round(a*12)} mois` : `${nfD(a)} an${a>=2?'s':''}`;
 function renderVergerDetail(c){
   const V = vergerCalc(c), pm = V.plant, d0 = prochainMois(pm.m), d1 = new Date(d0); d1.setMonth(d1.getMonth() + Math.round(c.ans*12));
-  const nb = Math.max(1, Math.round(c.d.n*state.surface)), parAn = total(V.rdt), mk = V.mkAn.slice().sort((a,b)=>b.net-a.net), maxNet = Math.max(...mk.map(m=>m.net), .01);
-  const ansTxt = a => a < 1 ? `${Math.round(a*12)} mois` : `${nfD(a)} an${a>=2?'s':''}`;
+  const nb = Math.max(1, Math.round(c.d.n*state.surface)), parAn = total(V.rdt);
   const plantTxt = V.irrig ? `Avec arrosage, vous pouvez planter toute l’année. Au début des pluies (${MOISL[pm.m]}, ${nf0.format(pm.mm)} mm en moyenne), l’arrosage coûte moins.`
     : `Plantez au début des pluies, quand la terre reste humide plusieurs mois : ${MOISL[pm.m]} dans votre zone (${nf0.format(pm.mm)} mm en moyenne, après ${MOISL[pm.dry]}, le mois le plus sec).`;
   const maint = d0.getFullYear()===START.getFullYear() && d0.getMonth()===START.getMonth();
@@ -782,17 +778,8 @@ function renderVergerDetail(c){
     <div><span class="k">Prix de revient</span><span class="v">${nf2.format(V.prixRevient)} ${Up(c)}</span><span class="s">prix minimum pour couvrir entretien, travail et transport en pleine production</span></div>
   </div>
   <div class="choice-btns"><button type="button" class="btn" id="vgPlante">Je plante ce fruit</button></div>
-  <div class="two">
-    <div>
-      <div class="chart-title">Où vendre <span>sur l’année, une fois en production</span></div>
-      <div class="scroll-x"><table class="vg-mkt"><thead><tr><th>Marché</th><th class="r">Distance</th><th class="r">Prix attendu</th><th class="r">Transport</th><th class="r">Net ${Upar(c)}</th><th style="width:20%"></th></tr></thead><tbody>${mk.map(m=>`<tr class="${m===V.best?'best':''}"><td>${esc(m.m.nom)}${m===V.best?'<span class="badge">meilleur</span>':''}</td>
-        <td class="r num">${m.m.local ? 'sur place' : (m.km==null ? 'fret' : nf0.format(m.km)+' km')}</td><td class="r num">${nf2.format(m.prix)}</td><td class="r num${m.tr>0?' perte':''}">${m.tr>0?'−'+nf2.format(m.tr):'0'}</td>
-        <td class="r num ${m.net<0?'perte':'gain'}">${nf2.format(m.net)}</td><td><div class="netbar" style="width:${Math.max(0,m.net)/maxNet*100}%"></div></td></tr>`).join('')}</tbody></table></div>
-      <p class="small muted" style="margin:8px 0 0">${DERNIER[c.id] ? `Mercuriale DAAF du ${fd(DERNIER[c.id].d)} : ${nf2.format(DERNIER[c.id].prix)} ${Up(c)} en moyenne ${TERR.en}${DERNIER[c.id].min && DERNIER[c.id].max ? ` (de ${nf2.format(DERNIER[c.id].min)} à ${nf2.format(DERNIER[c.id].max)} €)` : ''}.` : 'Pas encore de relevé DAAF pour ce fruit : prix estimé.'} ${V.trips} jours de marché par an, environ ${nf0.format(VENTE_JOUR)} ${Uq(c)} vendus par jour.</p>
-    </div>
-    <div>
-      <div class="chart-title">Pourquoi ce chiffre <span>par an, en pleine production</span></div>
-      <ul class="factors">
+  `;
+  const pourquoi = `
         <li><span>Rendement de référence en pleine production</span><span class="mono">${nf1.format(V.rdtPot)} ${Uq(c)}/m²</span></li>
         ${V.L.sec > .005 ? `<li><span>Manque d’eau en saison sèche sans arrosage</span><span class="neg">−${pct(V.L.sec)}</span></li>` : ''}
         ${V.L.pluie > .005 ? `<li><span>Excès de pluie (fruits abîmés, maladies)</span><span class="neg">−${pct(V.L.pluie)}</span></li>` : ''}
@@ -802,33 +789,87 @@ function renderVergerDetail(c){
         <li><span>Entretien (engrais, taille, traitements)${V.eau > .005 ? ', arrosage '+nf2.format(V.eau)+' €/m²' : ''}</span><span class="neg">−${eur(total(V.coutAn + V.eau))}</span></li>
         <li><span>Main-d’œuvre${state.mo==='smic' ? '' : ', non comptée'} : entretien, récolte et vente</span><span class="neg">${V.moC + V.moV > 0 ? '−'+eur(total(V.moC + V.moV)) : '0 €'}</span></li>
         <li><span><b>Gain par an en pleine production</b></span><span class="${V.margeAn>=0?'pos':'neg'}"><b>${eur(total(V.margeAn))}</b></span></li>
-      </ul>
-    </div>
-  </div>
-  <div>
-    <div class="chart-title">Voisins et associations <span>ce qui pousse bien avec ce fruit</span></div>
-    ${voisinsHTML(c)}
-  </div>`;
-  $('#dVerger').innerHTML = h;
+  `;
+  $('#vgBody').innerHTML = h; $('#vgFactors').innerHTML = pourquoi; $('#vgVoisBody').innerHTML = voisinsHTML(c);
 }
 
-/* ---------- Liste des fruits ---------- */
-function renderVerger(){
-  const on = state.cats.verger, rows = VERGER.map(c=>({c, V:vergerCalc(c)})).sort((a,b)=>b.V.margeAn-a.V.margeAn);
-  $('#vgSub').textContent = `On plante une fois, on récolte plusieurs années. Chiffres pour ${nf0.format(state.surface)} m² en pleine production, dans vos conditions (${CONDUITE_TXT[state.conduite]}). Touchez un fruit pour le détail.`;
-  $('#vgTable').innerHTML = `<thead><tr><th>Fruit</th><th class="r">1re récolte</th><th class="r">Récolte par an</th><th class="r">Gain par an</th><th class="r">Rentabilisé</th><th>Vendre à</th></tr></thead><tbody>` +
-    rows.map(({c, V})=>`<tr data-crop="${c.id}"><td><span class="cat-dot" style="background:${CAT_COL.verger}"></span>${esc(nomCourt(c))}</td>
-      <td class="r">${c.ans < 1 ? Math.round(c.ans*12)+' mois' : nfD(c.ans)+' an'+(c.ans>=2?'s':'')}</td><td class="r num">${nf0.format(total(V.rdt))} ${Uq(c)}</td>
-      <td class="r num ${V.margeAn<0?'perte':'gain'}">${eur(total(V.margeAn))}</td><td class="r">${V.retour ? V.retour+'e année' : 'jamais'}</td><td>${esc(V.best.m.nom)}</td></tr>`).join('') + '</tbody>';
-  $('#vgNote').textContent = (on ? '' : 'Les fruits sont masqués dans « Où vendre » et dans les listes : activez « Fruits et cultures pérennes » dans Mes réglages. ') +
-    `Planter au début des pluies (${MOISL[moisPlantation().m]} dans votre zone). Prix : mercuriales DAAF quand le fruit est relevé, sinon estimation. Rendements, entretien et années avant la 1re récolte sont des ordres de grandeur : comparez avec vos arbres.`;
-  $('#vgHyp').innerHTML = `<thead><tr><th scope="col">Fruit</th><th class="r">1re récolte</th><th class="r">Production</th><th class="r">Plants</th><th class="r">Rendement</th><th class="r">Prix moyen à Cayenne</th><th class="r">Mise en place</th><th class="r">Entretien par an</th><th class="r">Travail pour 100 m²</th><th>Récolte</th><th>Ennemis</th></tr></thead><tbody>` +
-    VERGER.map(c=>`<tr><th scope="row"><span class="cat-bar" style="background:${CAT_COL.verger}"></span>${esc(c.nom)}<small>${esc(FAM[c.fam]||'')}</small></th>
-      <td class="r num">${c.ans < 1 ? Math.round(c.ans*12)+' mois' : nfD(c.ans)+' an'+(c.ans>=2?'s':'')}</td><td class="r num">${nfD(c.vie)} ans</td>
-      <td class="r num">${nfD(Math.round(c.d.n*10000))} /ha<span class="hbar-t small muted">${nfD(c.d.r/100)} × ${nfD(c.d.p/100)} m</span></td>
-      <td class="r num">${nf1.format(c.rdtAn)} ${Uq(c)}/m²/an</td>
-      <td class="r num">${nf2.format(baseEstim(c))} ${Up(c)}${DERNIER[c.id] ? `<span class="hbar-t small muted">relevé DAAF ${nf2.format(DERNIER[c.id].prix)} € le ${fd(DERNIER[c.id].d)}</span>` : '<span class="hbar-t small muted">estimation</span>'}</td>
-      <td class="r num">${nf1.format(c.coutPl)} €/m²</td><td class="r num">${nf2.format(c.coutAn)} €/m²</td><td class="r num">${nf0.format(c.h)} h</td><td class="wrap">${esc(c.saison)}</td><td class="wrap">${esc(c.nuis)}</td></tr>`).join('') + '</tbody>';
+/* ---------- Détails de mes fruits et légumes ----------
+   Un menu déroulant « Légume ou fruit » (légumes par famille, puis fruits), et sous lui la fiche de la culture choisie, dans cet ordre :
+   1. sa fiche d'identité (nom botanique, famille, origine, usages, multiplication, conditions idéales, nuisibles),
+   2. quand la planter et ce qu'elle rapporte (réservé à Pro), puis, dans cet ordre : « Tous les chiffres » (qui contient ses chiffres de référence
+      et « D'où viennent ces chiffres »), « Ajuster à ma ferme », « Voisins et rotation ». « Où vendre » est une section à part, qui suit ce choix.
+   Il n'y a qu'une seule fiche dans la page (#fiche) : les identifiants restent uniques. */
+const trierNom = L => L.slice().sort((a,b)=>a.nom.localeCompare(b.nom,'fr'));
+function renderFiches(){
+  const sel = $('#dCrop');
+  if (!sel.options.length) sel.innerHTML = Object.entries(CATS).map(([k,v])=>`<optgroup label="${esc(v.nom)}">${trierNom(ALL.filter(c=>c.cat===k)).map(c=>`<option value="${c.id}">${esc(c.nom)}</option>`).join('')}</optgroup>`).join('');
+  if (CROP[state.crop]) sel.value = state.crop;
+}
+function choisirCulture(id){ state.crop = id; state.week = 0; renderDetail(); markHeatSel(); renderVendre(); save(); }   // le menu de la fiche et celui d'« Où vendre » partagent le même choix
+$('#dCrop').addEventListener('change', e=>choisirCulture(e.target.value));
+
+/* ---------- Fiche d'identité d'une culture ----------
+   Données : js/reference.js. Conditions idéales : base FAO EcoCrop. Arbres : ICRAF Agroforestree Database et Useful Trees quand l'espèce y figure. */
+const REFS = window.REFERENCE || {};
+const ECOCROP = 'https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=', ICRAF = 'https://apps.worldagroforestry.org/usefultrees/pdflib/';
+const rfCard = (t, v, s, m, cls) => `<div class="rf${m ? ' mine' : ''}${cls ? ' ' + cls : ''}"><dt>${t}${m ? ' <span class="badge">vos valeurs</span>' : ''}</dt><dd><b>${v}</b>${s ? `<span>${s}</span>` : ''}</dd></div>`;
+function renderIdent(c){
+  const r = REFS[c.id] || {}, e = r.eco, plage = (a, b, u) => `${nfD(a)} à ${nfD(b)}${u}`;
+  const premiere = rfCard('Nom botanique', r.sci ? `<i>${esc(r.sci)}</i>` : '—', '', false, 'txt') +
+    rfCard('Famille', esc(r.fam || FAM[c.fam] || ''), c.perenne ? '' : 'sert à la rotation', false, 'txt') +
+    rfCard('Origine', esc(r.orig || '—'), '', false, 'txt');
+  const suite = (r.port ? rfCard('Type de plante', esc(r.port), '', false, 'txt') : '') +
+    (r.util ? rfCard('À quoi ça sert', esc(r.util), '', false, 'txt') : '') +
+    (r.multi ? rfCard('Multiplication', esc(r.multi), '', false, 'txt') : '') +
+    (r.agro ? rfCard('Dans la ferme (agroforesterie)', esc(r.agro), '', false, 'txt') : '') +
+    rfCard(c.perenne ? 'Principaux ennemis' : 'Principaux nuisibles', esc(c.nuis), '', false, 'txt');
+  let eco = '';
+  if (e){
+    const cond = rfCard('Température idéale', plage(e.t[0], e.t[1], ' °C'), e.t.length > 3 ? `tolérée de ${nfD(e.t[2])} à ${nfD(e.t[3])} °C` : '') +
+      (e.p ? rfCard('Pluie par an', plage(e.p[0], e.p[1], ' mm'), '') : '') +
+      (e.ph ? rfCard('Acidité du sol (pH)', plage(e.ph[0], e.ph[1], ''), '') : '') +
+      (e.alt >= 300 ? rfCard('Altitude maximale', `${nfD(e.alt)} m`, '') : '');
+    eco = `<h5>Conditions idéales</h5><dl class="refs">${cond}</dl><p class="small muted">Repères généraux de la FAO pour cette espèce, pas des mesures ${TERR.de} : la rubrique « quand planter » ci-dessous tient compte de votre climat.</p>`;
+  } else eco = '<h5>Conditions idéales</h5><p class="small muted">La FAO n’a pas de fiche pour cette culture : voyez « quand planter » ci-dessous et vos propres observations.</p>';
+  const liens = [e ? `FAO EcoCrop (fiche ${e.ids.map(i=>`<a href="${ECOCROP}${i}" target="_blank" rel="noopener">${i}</a>`).join(' et ')})` : '',
+    r.icraf ? `<a href="${ICRAF}${r.icraf}.pdf" target="_blank" rel="noopener">ICRAF Useful Trees</a>` : ''].filter(Boolean);
+  const ouvert = $('#identMore') && $('#identMore').open;                  // on garde le volet ouvert quand on change de culture
+  $('#dIdent').innerHTML = `<h4>Fiche d’identité</h4><dl class="refs">${premiere}</dl>
+    <details class="more" id="identMore"${ouvert ? ' open' : ''}><summary>Toute la fiche d’identité</summary><div class="inner"><dl class="refs">${suite}</dl>${eco}${liens.length ? `<p class="small muted">Sources : ${liens.join(', ')}.</p>` : ''}</div></details>`;
+}
+
+/* ---------- Chiffres de référence d'une culture : durée, rendement, prix, travail, pertes ---------- */
+function renderRef(c){
+  const o = state.overrides[c.id] || {}, mine = k => o[k] != null && isFinite(o[k]);
+  const rf = rfCard;
+  const prix = DERNIER[c.id] ? `relevé DAAF ${nf2.format(DERNIER[c.id].prix)} € le ${fd(DERNIER[c.id].d)}` : 'estimation';
+  let h;
+  if (c.perenne){
+    h = rf('Première récolte', `après ${ansTxt(c.ans)}`, `puis ${nfD(c.vie)} ans de production`) +
+      rf('Plants', `${nfD(Math.round(c.d.n*10000))} /ha`, `${nfD(c.d.r/100)} × ${nfD(c.d.p/100)} m`) +
+      rf('Rendement', `${nf1.format(c.rdtAn)} ${Uq(c)}/m²/an`, 'en pleine production') +
+      rf('Prix moyen sur l’année', `${nf2.format(baseEstim(c))} ${Up(c)}`, prix) +
+      rf('Mise en place', `${nf1.format(c.coutPl)} €/m²`, 'plants et plantation') +
+      rf('Entretien par an', `${nf2.format(c.coutAn)} €/m²`, 'engrais, taille, traitements') +
+      rf('Travail pour 100 m²', `${nf0.format(c.h)} h`, 'par an') +
+      rf('Récolte', esc(c.saison), '', false, 'wide');
+  } else {
+    const an = eff(c,'anim'), pc = c.pluieMax >= 400 ? ['ok','Supporte bien'] : c.pluieMax >= 250 ? ['mid','Moyen'] : ['no','Craint la pluie'];
+    h = rf('De la plantation à la récolte', `${eff(c,'cycle')} jours`, `récolte pendant ${c.recS} semaine${c.recS>1?'s':''}`, mine('cycle')) +
+      (DENS[c.id] ? rf('Plants', `${nfD(DENS[c.id].n)} /m²`, `${DENS[c.id].r} × ${DENS[c.id].p} cm`) : '') +
+      rf('Rendement', `${nf1.format(eff(c,'rdt'))} kg/m²`, 'bonnes conditions, avant les pertes', mine('rdt')) +
+      rf('Prix moyen sur l’année', `${nf2.format(baseEstim(c))} €/kg`, prix, mine('prix')) +
+      rf('Achats', `${nf1.format(eff(c,'cout'))} €/m²`, `dont plants ${nf1.format(eff(c,'pl'))} €`, mine('cout')) +
+      rf('Travail pour 100 m²', `${nf0.format(eff(c,'h'))} h`, '', mine('h')) +
+      rf('Pertes animaux et ravageurs', `${nf0.format(an*100)} %`, `<span class="verdict ${an <= .08 ? 'faible' : an <= .12 ? 'mid' : 'no'}">${an <= .08 ? 'faibles' : an <= .12 ? 'moyennes' : 'fortes'}</span>`, mine('anim')) +
+      rf('Pluie', `<span class="verdict ${pc[0]}">${pc[1]}</span>`, '') +
+      rf('Soleil', `<span class="verdict faible">${c.sol>=170?'Plein soleil':c.sol>=140?'Bon soleil':c.sol>=115?'Soleil moyen':'Supporte l’ombre'}</span>`, '');
+  }
+  $('#dRef').innerHTML = `<h4>Chiffres de référence</h4><p class="small muted">${c.perenne ? 'Ordres de grandeur : comparez avec vos arbres.' : 'En plein champ, sol moyen, pression moyenne des animaux. Ce sont des ordres de grandeur : remplacez-les par vos chiffres dans « Ajuster à ma ferme » plus bas.'}</p><dl class="refs">${h}</dl>`;
+}
+function gatePanel(c){ // la fiche détaillée est réservée au Pro : « détail » pour les légumes, « verger » pour les fruits
+  const det = $('#detail'), f = c.perenne ? 'verger' : 'detail_culture'; if (det.dataset.pro === f) return;
+  det.dataset.pro = f; const g = det.querySelector(':scope > .pro-gate'); if (g) g.remove(); if (PRO.verrous) PRO.verrous();
 }
 
 /* ---------- Marché saturé ----------
@@ -885,7 +926,7 @@ function satChip(s){
 /* ---------- Où vendre ---------- */
 function renderVendre(){
   const vis = visible(), top = vis.map(c=>GRID[c.id][0]).sort((a,b)=>b.score-a.score)[0];
-  const id = (state.vcrop && CROP[state.vcrop] && state.cats[CROP[state.vcrop].cat]) ? state.vcrop : (top ? top.c.id : vis[0].id);
+  const id = (CROP[state.crop] && state.cats[CROP[state.crop].cat]) ? state.crop : (top ? top.c.id : vis[0].id);   // même choix que « Détails de mes fruits et légumes »
   $('#vCrop').innerHTML = Object.entries(CATS).filter(([k])=>state.cats[k]).map(([k,v])=>`<optgroup label="${esc(v.nom)}">${ALL.filter(c=>c.cat===k).map(c=>`<option value="${c.id}">${esc(c.nom)}</option>`).join('')}</optgroup>`).join('');
   $('#vCrop').value = id;
   const c = CROP[id], V = c.perenne ? vergerCalc(c) : null;
@@ -896,24 +937,30 @@ function renderVendre(){
   const mcard = m=>{
     const temps = Math.max(0, m.prix - m.tr - m.net);
     let trajet;
-    if (m.m.local) trajet = 'Vente à la ferme, pas de trajet';
-    else if (LOC.mode==='fret') trajet = `Transport ${nf2.format(FRET_KG)} €/kg et ${eur(state.place)} de place par marché`;
-    else { const fuelE = 2*m.km*state.conso/100*s.fuelP; trajet = `${nf0.format(m.km)} km, soit ${eur(2*m.km*(state.conso/100*s.fuelP + state.usure) + state.place)} par jour de marché${fuelE >= .5 ? ` dont ${eur(fuelE)} de ${carb}` : ''}`; }
-    const ux = U(c)==='kg' ? 'kg' : 'pièce';
+    if (m.m.local) trajet = ['Vente à la ferme', 'pas de trajet'];
+    else if (LOC.mode==='fret') trajet = [`Transport ${nf2.format(FRET_KG)} €/kg`, `${eur(state.place)} de place par marché`];
+    else { const fuelE = 2*m.km*state.conso/100*s.fuelP; trajet = [`${nf0.format(m.km)} km`, `${eur(2*m.km*(state.conso/100*s.fuelP + state.usure) + state.place)} par jour de marché`, fuelE >= .5 && `dont ${eur(fuelE)} de ${carb}`]; }
+    const ux = U(c)==='kg' ? 'kg' : 'pièce', cal = CAL[c.id] && CAL[c.id][m.m.id];
+    const rang = (...b) => `<span class="bd-row">${b.filter(Boolean).map(([t, k]) => `<span class="bd ${k || 'n'}">${esc(t)}</span>`).join('')}</span>`;
     return `<li class="mcard${m===best?' best':''}">
       <span class="m-top"><span class="m-name">${esc(m.m.nom)}</span>${m===best?'<span class="badge">le meilleur</span>':''}</span>
       <span class="m-net ${m.net<0?'perte':'gain'}">${nf2.format(m.net)} €<small> ${Upar(c)} pour vous</small></span>
-      <span class="m-row">Vendu ${nf2.format(m.prix)} €/${ux}${m.tr>0 || temps>.005 ? ', moins ' + [m.tr>0 ? `${nf2.format(m.tr)} € de transport` : '', temps>.005 ? `${nf2.format(temps)} € pour votre temps de vente` : ''].filter(Boolean).join(' et ') : ''}</span>
-      <span class="m-row muted">${esc(trajet)}</span></li>`; };
+      ${rang([`Vendu ${nf2.format(m.prix)} €/${ux}`], m.tr>0 && [`Transport −${nf2.format(m.tr)} €`, 'w'], temps>.005 && [`Temps de vente −${nf2.format(temps)} €`, 'w'])}
+      ${rang(...trajet.map(t => t && [t]))}${cal ? rang([`Relevé DAAF : ${nf2.format(cal.last.prix)} €/${ux} (${fd(cal.last.date)})`]) : ''}</li>`; };
   $('#vList').innerHTML = mk.slice(0,3).map(mcard).join(''); $('#vList2').innerHTML = mk.slice(3).map(mcard).join('');
   $('#vMore').hidden = mk.length <= 3; $('#vMoreSum').textContent = `Voir les ${mk.length-3} autres marchés`;
   const r = saturation(s);
   $('#vSat').innerHTML = r.on ? `<p class="sat big"><span class="sat-ic" aria-hidden="true"></span><span><b>Marché saturé pour ${esc(nomCourt(c).toLowerCase())}.</b> ${esc(satText(s, r))}. ${esc(satAlt(s, r))}</span></p>`
-    : (r.tr ? `<p class="small muted" style="margin:0">Le ${fd(r.tr.d)}, la DAAF a relevé ${nf2.format(r.tr.prix)} ${Up(c)} en moyenne ${TERR.en}, ${pct(Math.abs(r.tr.ch))} ${r.tr.ch>=0?'de plus':'de moins'} que les semaines d’avant${r.now ? '. Le marché est chargé en ce moment' : ''}. ${V ? 'Pas de marché saturé en vue ces prochaines semaines.' : `Pas de marché saturé en vue pour une récolte ${esc(plage([s.h0, s.h1]))}.`}</p>` : '');
+    : (r.tr ? `<div class="bd-row">${[`<span class="bd ${r.tr.ch>=0 ? 'g' : 'w'}">DAAF : ${pct(Math.abs(r.tr.ch))} ${r.tr.ch>=0?'de plus':'de moins'} que les semaines d’avant</span>`, r.now && '<span class="bd w">Marché chargé en ce moment</span>', `<span class="bd g">${V ? 'Pas de marché saturé en vue ces prochaines semaines' : `Pas de marché saturé en vue pour une récolte ${esc(plage([s.h0, s.h1]))}`}</span>`].filter(Boolean).join('')}</div>` : '');
   const second = mk[1], F = FUEL[state.fuel];
-  $('#vNote').textContent = (second && best.net > second.net ? `À ${best.m.nom}, il vous reste environ ${eur((best.net-second.net)*sold)} de plus qu’à ${second.m.nom} ${V ? 'par an' : 'sur toute la récolte'}. ` : '') +
-    (LOC.mode==='fret' ? '' : `Carburant : ${nf1.format(state.conso)} L/100 km, ${carb} à ${nf2.format(F.last.v)} €/L en ${moisCle(F.last.k)} (prix préfectoral), prolongé jusqu’à la récolte. `) +
-    'Réglez votre véhicule et vos frais dans « Mes réglages ».';
+  const dn = DERNIER[c.id], anyReal = s.mk.some(m=>m.src!=='estim');
+  const bd = (t, k = 'n') => `<span class="bd ${k}">${esc(t)}</span>`, rangee = (...b) => `<div class="bd-row">${b.filter(Boolean).join('')}</div>`;
+  const ecartM = second && best.net > second.net ? `${eur((best.net-second.net)*sold)} de plus que ${second.m.nom} ${V ? 'par an' : 'sur toute la récolte'}` : '';
+  $('#vNote').innerHTML = rangee(bd(`Meilleur : ${best.m.nom}`, 'g'), ecartM && bd(ecartM)) +
+    (LOC.mode==='fret' ? '' : rangee(bd(`Carburant : ${nf1.format(state.conso)} L/100 km`), bd(`${carb.charAt(0).toUpperCase() + carb.slice(1)} à ${nf2.format(F.last.v)} €/L en ${moisCle(F.last.k)} (prix préfectoral), prolongé jusqu’à la récolte`))) +
+    rangee(...(dn ? [bd(`DAAF le ${fd(dn.d)} : ${nf2.format(dn.prix)} ${Up(c)} en moyenne ${TERR.en}`), dn.min && dn.max && bd(`de ${nf2.format(dn.min)} à ${nf2.format(dn.max)} €`), dn.min && dn.max && dn.obs && bd(`le plus souvent ${nf2.format(dn.obs)} €`)] : [bd('Prix estimés : pas encore de relevé DAAF pour ce produit', 'w')]),
+      !anyReal && bd('Sans mercuriales, les marchés côtiers ont le même prix estimé : le transport les départage', 'w')) +
+    '<p class="small muted">Réglez votre véhicule et vos frais dans « Mes réglages ».</p>';
 }
 function bestWeek(id){ const a = GRID[id]; let b = 0; for (let i=1;i<52;i++) if (a[i].score > a[b].score) b = i; return b; }
 const visible = () => CULTURES.filter(c=>state.cats[c.cat]);
@@ -923,7 +970,6 @@ const total = v => v*state.surface;
 function initControls(){
   $('#lieu').innerHTML = ZONES.map(z=>`<optgroup label="${esc(z.nom)}">${NODES.filter(n=>n.zone===z.id).map(n=>`<option value="${n.id}">${esc(n.nom)}</option>`).join('')}</optgroup>`).join('') + '<option value="__pos" hidden>Position choisie</option>';
   $('#cats').innerHTML = Object.entries(CATS).map(([k,v])=>`<button type="button" class="chip" data-v="${k}"><span class="cat-dot" style="background:${CAT_COL[k]}"></span>${esc(v.nom)}</button>`).join('');
-  $('#dCrop').innerHTML = Object.entries(CATS).map(([k,v])=>`<optgroup label="${esc(v.nom)}">${ALL.filter(c=>c.cat===k).map(c=>`<option value="${c.id}">${esc(c.nom)}</option>`).join('')}</optgroup>`).join('');
   $('#lieu').addEventListener('change', e=>{ if (e.target.value==='__pos') return; state.lieu = {mode:'node', id:e.target.value}; update(); });
   const setPos = (mode, lat, lon) => { if (!inTerr(lat, lon)){ $('#lieuInfo').textContent = `Cette position est hors ${TERR.de} : choisissez votre commune dans la liste.`; return; } state.lieu = {mode, lat, lon}; update(); };
   $('#gps').addEventListener('click', ()=>{
@@ -991,7 +1037,6 @@ function initControls(){
   $('#vendu').addEventListener('input', e=>{ const v = parseFloat(e.target.value); if (v>=10 && v<=100){ state.vendu = v; deb(update); } });
   const numIn = (id, key, lo, hi) => $('#'+id).addEventListener('input', e=>{ const v = parseFloat(String(e.target.value).replace(',','.')); if (v>=lo && v<=hi){ state[key] = v; deb(update); } });
   numIn('taux','taux',0,300); numIn('conso','conso',2,60); numIn('trips','trips',1,14); numIn('place','place',0,500); numIn('usure','usure',0,2);
-  $('#dCrop').addEventListener('change', e=>{ state.crop = e.target.value; state.week = 0; renderDetail(); markHeatSel(); save(); });
   $('#dWeek').addEventListener('input', e=>{ state.week = +e.target.value; renderDetail(); markHeatSel(); });
   $('#goBest').addEventListener('click', ()=>{ state.week = bestWeek(state.crop); renderDetail(); markHeatSel(); });
   $('#ycal').addEventListener('click', e=>{ const b = e.target.closest('.yc'); if (!b) return; if (e.detail && drag.fait) { drag.fait = false; return; } pickWeek(+b.dataset.week); });
@@ -1004,7 +1049,6 @@ function initControls(){
   ['pointerup','pointercancel'].forEach(t => window.addEventListener(t, ()=>{ drag.on = false; }));
   $('#dVerger').addEventListener('click', e=>{ if (!e.target.closest('#vgPlante')) return; $('#plCult').value = state.crop; $('#plDate').value = isoDay(new Date()); $('#plSurf').value = state.surface; if (state.parcelle) $('#plParc').value = state.parcelle;
     allerCultures(); });
-  $('#vgTable').addEventListener('click', e=>{ const el = e.target.closest('[data-crop]'); if (!el) return; state.crop = el.dataset.crop; state.week = 0; renderDetail(); markHeatSel(); save(); goDetail(); });
   $('#jePlante').addEventListener('click', ()=>{ $('#plCult').value = state.crop; $('#plDate').value = isoDay(sowDay(CROP[state.crop], state.week).d); $('#plSurf').value = state.surface; if (state.parcelle) $('#plParc').value = state.parcelle;
     allerCultures(); });
   const AK = {aRdt:'rdt',aPrix:'prix',aCout:'cout',aCycle:'cycle',aAnim:'anim',aH:'h'};
@@ -1016,7 +1060,7 @@ function initControls(){
       update(); });
   });
   $('#aReset').addEventListener('click', ()=>{ delete state.overrides[state.crop]; update(); });
-  $('#vCrop').addEventListener('change', e=>{ state.vcrop = e.target.value; renderVendre(); save(); });
+  $('#vCrop').addEventListener('change', e=>choisirCulture(e.target.value));
 }
 function syncControls(){
   $('#lieu').value = state.lieu.mode==='node' ? state.lieu.id : '__pos';
@@ -1049,21 +1093,11 @@ function syncControls(){
 }
 
 /* ---------- Cette semaine ---------- */
-function mainReason(s){
-  const f = [[s.L.pluie,'trop de pluie pendant la culture ou à la récolte'],[s.L.hum,'humidité élevée, risque de maladies'],[s.L.sec,'manque d’eau sans irrigation'],[s.L.chaleur,'chaleur trop forte'],[s.L.soleil,'pas assez de soleil (ciel couvert)']].sort((a,b)=>b[0]-a[0])[0];
-  if (f[0] > .12) return `${f[1]} (rendement −${pct(f[0])})`;
-  if (s.si < .95) return `prix bas à la récolte (${pct(s.si-1)} par rapport à la moyenne)`;
-  return 'récolte à une période moins favorable';
-}
 function nextFav(c, from){ for (let i=0;i<30;i++){ const d = new Date(from); d.setDate(d.getDate()+i); if (moonFav(c,d)) return d; } return null; }
 function sowLine(s){
   const sd = sowDay(s.c, s.p);
   if (!sd.fav){ const n = nextFav(s.c, weekDate(s.p)); return `Lune défavorable cette semaine${n?' : prochain jour favorable le '+fd(n):''}`; }
   return `Planter le ${JOURS[sd.d.getDay()]} ${fd(sd.d)} (lune ${s.c.lune==='bas'?'décroissante':'croissante'})`;
-}
-function riskLine(s){
-  const v = state.metric==='mois' ? s.parMoisP20 : s.margeP20;
-  return `<span class="risk${v<0?' bad':''}">Mauvaise année : <b class="${v<0?'perte':'gain'}">${eur(total(v))}</b>${state.metric==='mois'?'/mois':''}, à cause de : ${esc(s.cause)}</span>`;
 }
 function reasonShort(s){
   const f = [[s.L.pluie,'Trop de pluie'],[s.L.hum,'Trop humide, maladies'],[s.L.sec,'Trop sec sans arrosage'],[s.L.chaleur,'Trop chaud'],[s.L.soleil,'Pas assez de soleil']].sort((a,b)=>b[0]-a[0])[0];
@@ -1126,9 +1160,9 @@ function renderNow(){
     .filter(x=>x.best.val>0 && x.rel>.4).sort((a,b)=>b.rel-a.rel).slice(0,4);
   $('#avoidList').innerHTML = cand.length ? cand.map(x=>`<li><button type="button" class="acard" data-crop="${x.now.c.id}" style="--cc:${CAT_COL[x.now.c.cat]}">
       <span class="rc-top"><span class="a-name">${esc(x.now.c.nom)}</span><span class="cat-tag">${esc(CATS[x.now.c.cat].nom)}</span></span>
-      <span class="a-why">${esc(reasonShort(x.now))}</span>
-      <span class="a-best">Meilleure période pour planter : vers le <b>${fd(weekDate(x.bw))}</b></span>
-      <span class="a-cmp">${eurC(total(x.best.val))} au lieu de ${eurC(total(x.now.val))}${parMois?' par mois':''}</span>
+      <span class="bd-row"><span class="bd w">${esc(reasonShort(x.now).replace(' : ', ' ').replace(' de récolte', ''))}</span></span>
+      <span class="a-duo"><span class="kv"><span class="k">Maintenant</span><span class="v">${eurC(total(x.now.val))}</span></span><span class="kv bon"><span class="k">Vers le ${fd(weekDate(x.bw))}</span><span class="v">${eurC(total(x.best.val))}</span></span></span>
+      ${parMois ? '<span class="a-unit">par mois</span>' : ''}
       ${satChip(x.now)}
     </button></li>`).join('')
     : '<li class="small muted">Rien à éviter particulièrement cette semaine.</li>';
@@ -1241,18 +1275,22 @@ function renderPlanAnnee(){
   const all = P.beds.flatMap(b=>b.steps.map(x=>Object.assign({bed:b.bed, m2:b.m2}, x))).sort((a,b)=>a.p-b.p || a.bed-b.bed);
   const tot = P.tot, weeksH = new Set(), crops = new Set();
   all.forEach(x=>{ crops.add(x.c.id); for (let w=x.h0; w<=Math.min(N-1,x.h1); w++) weeksH.add(w); });
-  $('#paSub').textContent = `Quoi planter sur vos ${nf0.format(state.surface)} m² pendant les 12 prochains mois, planche par planche, en alternant les familles et en étalant les récoltes.`;
+  $('#paSub').textContent = `Quoi planter sur vos ${nf0.format(state.surface)} m² pendant 12 mois, planche par planche : familles alternées, récoltes étalées.`;
   $('#paSum').innerHTML = `<div><span class="k">Gain sur 12 mois</span><span class="v ${tot<0?'perte':'gain'}">${eur(tot)}</span><span class="s">environ ${eur(tot/12)} par mois</span></div>
     <div><span class="k">Récoltes à vendre</span><span class="v">${weeksH.size} semaines</span><span class="s">sur 52, pour un revenu plus régulier</span></div>
     <div><span class="k">Légumes</span><span class="v">${crops.size}</span><span class="s">${[...crops].map(id=>esc(CROP[id].nom.replace(/ \(.*\)/,''))).join(', ')}</span></div>`;
   const cats = CAT_ORD.filter(k=>state.cats[k]);
+  const pl = (t, k = 'n') => t && `<span class="bd ${k}">${t}</span>`, ligne = (titre, ...b) => `<div class="pa-l"><b>${titre}</b><span class="bd-row">${b.filter(Boolean).join('')}</span></div>`;
+  const calculs = pl('Mêmes calculs que l’appli : météo réelle, El Niño, soleil, prix DAAF, transport, travail');
   $('#paWhy').innerHTML = state.planMode==='max'
-    ? `<b>Comment ce plan est choisi.</b> Pour chaque planche, l’appli essaie toutes les suites de légumes possibles sur 12 mois et garde celle qui rapporte le plus, avec les mêmes calculs que le reste de l’appli (météo réelle, El Niño, soleil, prix DAAF, transport, travail). Des règles s’ajoutent : ne pas replanter au même endroit un légume de la même famille ou qui a les mêmes ennemis (rotation), planter après un haricot les légumes gourmands, éloigner les planches qui attirent les mêmes insectes, décaler les récoltes d’un même légume entre les planches et ne pas mettre trop souvent le même légume, pour ne pas inonder le marché.`
-    : `<b>Comment ce plan est choisi.</b> Chaque planche reçoit une seule famille : ${cats.map((k,i)=>`planche ${i+1} ${esc(CATS[k].court)}`).join(', ')}${state.planches > cats.length ? ', puis on recommence' : ''}. Sur chaque planche, l’appli garde la suite de légumes de cette famille qui rapporte le plus sur 12 mois (météo réelle, El Niño, soleil, prix DAAF, transport, travail), en respectant la rotation. Varier répartit les risques : une maladie, une mauvaise saison ou un prix qui s’effondre ne touche qu’une partie de vos cultures, et vous avez des produits différents à vendre.`;
-  const diff = O.tot - tot;
+    ? ligne('Comment le plan est choisi', pl('Toutes les suites de légumes essayées sur 12 mois, pour chaque planche'), pl('On garde la plus rentable', 'g'), calculs) +
+      ligne('Règles ajoutées', pl('Rotation : pas la même famille ni les mêmes ennemis au même endroit'), pl('Après un haricot : les légumes gourmands'), pl('Planches éloignées si elles attirent les mêmes insectes'), pl('Récoltes d’un même légume décalées entre planches'), pl('Pas trop souvent le même légume : on n’inonde pas le marché'))
+    : ligne('Comment le plan est choisi', ...cats.map((k,i)=>pl(`Planche ${i+1} : ${esc(CATS[k].court)}`)), state.planches > cats.length && pl('puis on recommence'), pl('Sur chaque planche : la suite la plus rentable de la famille, rotation respectée', 'g'), calculs) +
+      ligne('Pourquoi varier', pl('Maladie, mauvaise saison ou prix qui s’effondre : une partie seulement des cultures est touchée'), pl('Des produits différents à vendre'));
+  const diff = O.tot - tot, ecartPct = pct(Math.abs(diff)/Math.max(1, state.planMode==='max' ? tot : Math.abs(tot)));
   $('#paCmp').innerHTML = state.planMode==='max'
-    ? `Avec l’objectif « Varier les cultures » (une famille par planche), le plan rapporterait ${eurC(O.tot)}, soit ${pct(Math.abs(diff)/Math.max(1,tot))} de ${diff<0?'moins':'plus'}, mais les risques (maladie, prix qui chute) seraient mieux répartis.`
-    : `Le plan « gagner le plus » rapporterait ${eurC(O.tot)}, soit ${pct(Math.abs(diff)/Math.max(1,Math.abs(tot)))} de ${diff>0?'plus':'moins'}, mais avec moins de légumes différents et donc plus de risques.`;
+    ? ligne('Autre objectif « Varier les cultures » (une famille par planche)', pl(eurC(O.tot)), pl(`${ecartPct} de ${diff<0?'moins':'plus'}`, diff<0 ? 'w' : 'g'), pl('risques (maladie, prix qui chute) mieux répartis', 'g'))
+    : ligne('Autre objectif « Gagner le plus »', pl(eurC(O.tot)), pl(`${ecartPct} de ${diff>0?'plus':'moins'}`, diff>0 ? 'g' : 'w'), pl('moins de légumes différents, donc plus de risques', 'w'));
   // Frise
   let g = '';
   P.beds.forEach((b,i)=>{ const row = i+1;
@@ -1262,31 +1300,229 @@ function renderPlanAnnee(){
   const mr = P.beds.length + 1;
   for (let w=0; w<N; w++){ const d = weekDate(w), pv = weekDate(w-1); if ((w===0 && d.getDate()<=21) || (w>0 && d.getMonth()!==pv.getMonth())) g += `<span class="mo" style="grid-column:${w+2} / span 4;grid-row:${mr}">${MOIS[d.getMonth()]}</span>`; }
   $('#paGantt').innerHTML = g;
-  // Étapes
-  const stepLi = x=>`<li data-crop="${x.c.id}" data-week="${x.p}" style="--cc:${CAT_COL[x.c.cat]}"><div class="when">${x.p===0?'Cette semaine':'Semaine du '+fd(weekDate(x.p))}, planche ${x.bed+1}</div>
-      <div class="what">Planter <b>${esc(x.c.nom)}</b> sur ${nf0.format(x.m2)} m²${DENS[x.c.id] ? ` : environ ${nf0.format(nbPl(x.c, x.m2))} ${esc(DENS[x.c.id].u)}` : ''}</div>
-      ${DENS[x.c.id] ? `<div class="det">${esc(ecart(x.c))}</div>` : ''}
-      <div class="det">Récolte ${plage([x.h0, x.h1])}, environ ${nf0.format(x.s.rdt*x.m2)} kg à vendre à ${esc(x.s.best.m.nom)}. Gain ${eurC(x.eco*x.m2)}</div>
-      ${x.prev ? `<div class="det">${esc(suiteTxt(x.prev, x.c))}</div>` : ''}${voisPlan(x)}</li>`;
-  function voisPlan(x){ // ce qui pousse sur les autres planches en même temps
+  // Étapes : la frise (une semaine à la fois, qui défile toute seule)
+  const pucesPlan = x => {   // petites puces : rotation et voisins, en quelques mots
+    const p = [];
+    if (x.prev){ const r = suite(x.prev, x.c, 0); p.push(r.why.length ? [r.pen < -.005 ? 'g' : (r.pen > .005 ? 'w' : 'n'), `Après ${nomL(x.prev)} : ${r.why.join(', ')}`] : ['g', 'Rotation OK']); }
     const o = all.filter(y=>y.bed!==x.bed && y.p <= x.h1 && x.p <= y.h1), amis = BONS_DE[x.c.id] || [];
     const a = [...new Set(o.filter(y=>amis.includes(y.c.id)).map(y=>nomL(y.c)))], e = [...new Set(o.filter(y=>RAV_VOIS[x.c.id].has(y.c.id)).map(y=>nomL(y.c)))];
-    return (a.length ? `<div class="det">Bon voisin sur une autre planche : ${esc(a.join(', '))}.</div>` : '') + (e.length ? `<div class="det">Mêmes ennemis que ${esc(e.join(', '))} sur une autre planche au même moment : laissez de la distance entre les deux.</div>` : '');
-  }
-  const NS = 6;
-  $('#paSteps').innerHTML = all.length ? all.slice(0,NS).map(stepLi).join('') : '<li>Aucune culture rentable avec ces réglages.</li>';
-  $('#paMore').hidden = all.length <= NS; $('#paMoreSum').textContent = `Voir les ${all.length-NS} étapes suivantes`;
-  $('#paSteps2').innerHTML = all.slice(NS).map(stepLi).join('');
+    if (a.length) p.push(['g', `Bon voisin : ${a.join(', ')}`]);
+    if (e.length) p.push(['w', `Éloigner de ${e.join(', ')}`]);
+    return p;
+  };
+  FR.plan = all.map(x=>({c:x.c.id, bed:x.bed, m2:x.m2, p:weekDate(x.p), h0:weekDate(x.h0), h1:finSem(weekDate(x.h1)), kg:x.s.rdt*x.m2, mk:x.s.best.m.nom, eco:x.eco*x.m2, puces:pucesPlan(x)}));
+  renderFrise();
   // Classement
   const top = visible().map(c=>{ const arr = GRID[c.id], bw = bestWeek(c.id), s = arr[bw]; return {c, bw, s, v:s.parMois}; }).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,8);
   $('#paTop').innerHTML = `<thead><tr><th>Légume</th><th>Planter vers</th><th>Récolte dès</th><th class="r">Par mois</th></tr></thead><tbody>` +
     top.map(x=>`<tr data-crop="${x.c.id}" data-week="${x.bw}"><td><span class="cat-dot" style="background:${CAT_COL[x.c.cat]}"></span>${esc(x.c.nom.replace(/ \(.*\)/,''))}</td><td>${fd(weekDate(x.bw))}</td><td>${fd(weekDate(x.s.h0))}</td><td class="r num gain">${eur(total(x.s.parMois))}</td></tr>`).join('') + '</tbody>';
   // Associations utiles pour ce plan
   const inPlan = new Set(all.map(x=>x.c.id));
-  const duo = BONS.filter(b=>b.c.every(id=>inPlan.has(id))).map(b=>`<li><b>${esc(b.c.map(id=>nomCourt(CROP[id])).join(' et '))}</b> : ${esc(b.x)}.</li>`);
+  const duoNoms = new Map();
+  BONS.filter(b=>b.c.every(id=>inPlan.has(id))).forEach(b => duoNoms.set(b.x, [...new Set([...(duoNoms.get(b.x) || []), ...b.c.map(id=>nomCourt(CROP[id]))])]));
+  const duo = [...duoNoms].map(([x, noms]) => `<li><b>${esc(noms.length > 1 ? noms.slice(0, -1).join(', ') + ' et ' + noms[noms.length - 1] : noms[0])}</b> : ${esc(x)}.</li>`);
   const as = ASSOC.filter(a=>a.c.some(id=>inPlan.has(id))).map(a=>`<li><b>${esc(a.t)}</b> : ${esc(a.x)}</li>`);
   $('#paAssoc').innerHTML = duo.concat(as.length ? as : ASSOC.slice(0,3).map(a=>`<li><b>${esc(a.t)}</b> : ${esc(a.x)}</li>`)).slice(0,6).join('') +
-    '<li class="small muted">Le plan évite de replanter au même endroit un légume de la même famille ou qui a les mêmes ennemis du sol, sépare les planches qui attirent les mêmes insectes, profite de l’azote laissé par les haricots et étale les récoltes pour ne pas inonder le marché. Vérifiez que vos acheteurs peuvent prendre les quantités indiquées.</li>';
+    `<li class="pa-l"><b>Ce plan évite</b><span class="bd-row">${['de replanter au même endroit une même famille ou les mêmes ennemis du sol', 'de mettre côte à côte des planches qui attirent les mêmes insectes', 'de gaspiller l’azote laissé par les haricots', 'd’inonder le marché : récoltes étalées'].map(t=>`<span class="bd n">${t}</span>`).join('')}</span><span class="small muted">Vérifiez que vos acheteurs peuvent prendre les quantités indiquées.</span></li>`;
+}
+
+/* ---------- La frise des étapes, le suivi du plan et la cloche ----------
+   La frise montre une semaine à la fois ce qu'il y a à faire (planter, récolter) et défile toute seule : les étapes de la semaine
+   apparaissent, puis laissent la place à celles de la semaine suivante. On peut la mettre en pause, reculer, avancer ou toucher une semaine.
+   « Démarrer ce plan » l'enregistre (state.suivi) : la cloche en haut de page prévient alors, selon la vraie semaine, de ce qui reste à faire. */
+const FR = {plan:[], sem:[], i:0, lect:true, t:0, to:0, vu:true, suspendu:false, jusqua:0, arret:0};
+const CLOCHE_SVG = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
+const finSem = d => new Date(d.getTime() + 6*864e5);
+const dIso = t => { const [y, m, j] = String(t).split('-').map(Number); return new Date(y, m-1, j); };
+const semDe = d => Math.round((d - START) / (7*864e5));   // semaine par rapport à celle-ci : 0 = cette semaine, négatif = passée
+const plageC = (d0, d1) => d0.getMonth() === d1.getMonth() ? `${d0.getDate()} au ${fd(d1)}` : `${fd(d0)} au ${fd(d1)}`;
+const sansMouv = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const suiviOn = () => !!state.suivi;
+const cleEv = (t, s) => `${t}|${s.c}|${s.bed}|${isoDay(s.p)}`;
+const triEv = (a, b) => (a.t === 'recolte') - (b.t === 'recolte') || a.s.bed - b.s.bed;
+function pasSuivi(){   // les étapes enregistrées au démarrage du plan, remises sous la même forme que celles du plan calculé
+  return state.suivi.steps.filter(s => CROP[s.c]).map(s => Object.assign({}, s, {p:dIso(s.p), h0:dIso(s.h0), h1:dIso(s.h1)}));
+}
+function evenements(pas){   // une entrée par semaine où il y a quelque chose à faire : [{w, ev:[{t, s, w, k}]}]
+  const m = new Map();
+  pas.forEach(s => [['plant', s.p], ['recolte', s.h0]].forEach(([t, d]) => { const w = semDe(d); if (w < 0 || w > 51) return; const e = {t, s, w, k:cleEv(t, s)}; if (m.has(w)) m.get(w).push(e); else m.set(w, [e]); }));
+  return [...m.entries()].sort((a, b) => a[0] - b[0]).map(([w, ev]) => ({w, ev:ev.sort(triEv)}));
+}
+const kv = (k, v, cl) => `<span class="kv${cl ? ' '+cl : ''}"><span class="k">${k}</span><span class="v">${v}</span></span>`;
+function carteEv(e, i){
+  const s = e.s, c = CROP[s.c], d = DENS[s.c], pl = e.t === 'plant', fait = suiviOn() && !!state.suivi.faits[e.k];
+  const t = pl
+    ? [d ? kv(d.u.charAt(0).toUpperCase() + d.u.slice(1), nf0.format(nbPl(c, s.m2))) : '', d ? kv('Écart', `${d.r} × ${d.p} cm`) : '', kv('Récolte', plageC(s.h0, s.h1)), kv('Gain', eurC(s.eco))]
+    : [kv('Jusqu’au', fd(s.h1)), kv('À vendre', `${nf0.format(s.kg)} kg`), kv('Où', esc(s.mk)), kv('Gain', eurC(s.eco))];
+  return `<li class="fr-card ${pl ? 'plant' : 'recolte'}${fait ? ' fait' : ''}" data-crop="${s.c}" data-week="${Math.max(0, Math.min(51, semDe(s.p)))}" style="--cc:${CAT_COL[c.cat]};--i:${i || 0}">
+    <div class="fr-top"><span class="bd act ${pl ? 'p' : 'r'}">${pl ? 'Planter' : 'Récolter'}</span><span class="bd">Planche ${s.bed+1}</span><span class="bd n">${nf0.format(s.m2)} m²</span></div>
+    <div class="fr-nom">${esc(c.nom)}</div>
+    <div class="fr-kv">${t.join('')}</div>
+    ${pl && s.puces && s.puces.length ? `<div class="bd-row">${s.puces.map(([k, x]) => `<span class="bd ${k}">${esc(x)}</span>`).join('')}</div>` : ''}
+    ${suiviOn() ? `<button type="button" class="fr-fait" data-k="${esc(e.k)}" aria-pressed="${fait}">${fait ? 'Fait' : 'Marquer comme fait'}</button>` : ''}
+  </li>`;
+}
+function enteteSem(w){
+  const reste = w === 0 ? '<span class="bd act">Maintenant</span>' : `<span class="bd n">Dans ${w} semaine${w > 1 ? 's' : ''}</span>`;
+  return `<span class="fr-sem">${w === 0 ? 'Cette semaine' : 'Semaine du ' + fd(weekDate(w))}</span>${reste}`;
+}
+function rubanHTML(){   // 52 cases, une par semaine ; un point de couleur là où il y a quelque chose à faire ; une pastille se déplace
+  const par = new Map(FR.sem.map((g, i) => [g.w, i]));
+  let h = '';
+  for (let w = 0; w < 52; w++){ const i = par.get(w), g = i != null ? FR.sem[i] : null;
+    h += g ? `<button type="button" class="fr-w ev${g.ev.some(e => e.t === 'plant') ? ' p' : ''}${g.ev.some(e => e.t === 'recolte') ? ' r' : ''}" data-i="${i}" style="grid-column:${w+1}" aria-label="Aller à la semaine du ${fd(weekDate(w))}"></button>` : `<span class="fr-w" style="grid-column:${w+1}"></span>`; }
+  for (let w = 0; w < 50; w++){ const d = weekDate(w), pv = weekDate(w-1); if ((w === 0 && d.getDate() <= 21) || (w > 0 && d.getMonth() !== pv.getMonth())) h += `<span class="fr-mo" style="grid-column:${w+1} / span ${Math.min(4, 52-w)}">${MOIS[d.getMonth()]}</span>`; }
+  return h + '<span class="fr-cur" id="frCur" aria-hidden="true"></span>';
+}
+function renderFrise(){
+  if (!$('#frise')) return;
+  FR.sem = evenements(suiviOn() ? pasSuivi() : FR.plan);
+  $('#frVide').hidden = FR.sem.length > 0; $('#frCorps').hidden = !FR.sem.length;
+  if (!FR.sem.length) return;
+  $('#frRuban').innerHTML = rubanHTML();
+  FR.i = Math.min(FR.i, FR.sem.length - 1);
+  frVoir(FR.i, 0);
+  majSuivi();
+  frLire();
+}
+function frVoir(i, sens){   // sens : 1 en avant, -1 en arrière, 0 sans mouvement
+  const n = FR.sem.length; if (!n) return;
+  FR.i = ((i % n) + n) % n;
+  const g = FR.sem[FR.i], sc = $('#frScene');
+  const dessiner = () => {
+    $('#frWeek').innerHTML = enteteSem(g.w);
+    $('#frStage').innerHTML = g.ev.map((e, k) => carteEv(e, k)).join('');
+    $('#frCount').textContent = `Étape ${FR.i + 1} sur ${n}`;
+    $('#frCur').style.setProperty('--pos', g.w);
+    document.querySelectorAll('#frRuban .fr-w').forEach((b, w) => { b.classList.toggle('on', w === g.w); b.classList.toggle('past', w < g.w); });
+    $('#frPrev').disabled = $('#frNext').disabled = n < 2;
+  };
+  clearTimeout(FR.to);
+  if (!sens || sansMouv() || !sc.offsetParent){ dessiner(); sc.classList.remove('sort', 'entre'); return; }
+  sc.style.setProperty('--dir', sens);
+  sc.classList.add('sort');
+  FR.to = setTimeout(() => { dessiner(); sc.classList.remove('sort'); sc.classList.add('entre'); void sc.offsetWidth; sc.classList.remove('entre'); }, 280);
+}
+function frLire(){   // défilement automatique, qui s'arrête dès qu'on touche à la frise ou qu'elle n'est plus à l'écran
+  clearInterval(FR.t); FR.t = 0;
+  const b = $('#frPlay'); if (!b) return;
+  const seul = sansMouv() || FR.sem.length < 2;
+  b.hidden = seul; b.setAttribute('aria-pressed', String(!FR.lect)); b.firstElementChild.textContent = FR.lect ? 'Pause' : 'Reprendre';
+  if (seul || !FR.lect) return;
+  FR.t = setInterval(() => { const sc = $('#frScene'); if (!sc || !sc.offsetParent || document.hidden || !FR.vu || FR.suspendu || Date.now() < FR.jusqua) return; frVoir(FR.i + 1, 1); }, 5000);
+}
+const frMain = () => { FR.jusqua = Date.now() + 9000; };   // l'utilisateur a pris la main : pas de défilement pendant quelques secondes
+function majSuivi(){
+  const b = $('#frSuivi'); if (!b) return;
+  b.innerHTML = suiviOn()
+    ? `<span class="bd g">Plan démarré le ${fd(dIso(state.suivi.debut))}</span><span class="small muted">La cloche en haut de la page vous prévient chaque semaine.</span><button type="button" class="btn ghost" id="frStop">Arrêter le suivi</button>`
+    : `<div class="fr-inv"><b>Suivre ce plan ?</b><span class="small muted">La cloche vous dit chaque semaine quoi planter et quoi récolter.</span></div><button type="button" class="btn" id="frStart">Démarrer ce plan</button>`;
+}
+function demarrerSuivi(){
+  if (!FR.plan.length || !PRO.exiger('plan_annuel')) return;
+  state.suivi = {debut:isoDay(START), faits:{}, notif:'', steps:FR.plan.map(s => ({c:s.c, bed:s.bed, m2:Math.round(s.m2), p:isoDay(s.p), h0:isoDay(s.h0), h1:isoDay(s.h1), kg:Math.round(s.kg), mk:s.mk, eco:Math.round(s.eco), puces:s.puces}))};
+  FR.i = 0; save(); renderFrise(); majCloche();
+}
+function arreterSuivi(){ state.suivi = null; FR.i = 0; save(); renderPlanAnnee(); majCloche(); }
+function basculerFait(k){
+  if (!suiviOn()) return;
+  if (state.suivi.faits[k]) delete state.suivi.faits[k]; else state.suivi.faits[k] = isoDay(new Date());
+  save(); if (FR.sem.length) frVoir(FR.i, 0); majCloche();
+}
+/* Ce qu'il y a à faire d'après la vraie semaine : cette semaine, ce qui est en retard, la semaine prochaine */
+function tachesSuivi(){
+  const r = {cette:[], retard:[], suiv:[], suivW:0}; if (!suiviOn()) return r;
+  const now = new Date(), futurs = [];
+  pasSuivi().forEach(s => [['plant', s.p], ['recolte', s.h0]].forEach(([t, d]) => {
+    const w = semDe(d), e = {t, s, w, k:cleEv(t, s)}, fait = !!state.suivi.faits[e.k];
+    if (w === 0) r.cette.push(e);
+    else if (w < 0 && !fait && (t === 'plant' ? w >= -3 : now <= finSem(s.h1))) r.retard.push(e);
+    else if (w > 0 && w <= 51) futurs.push(e);
+  }));
+  if (futurs.length){ r.suivW = Math.min(...futurs.map(e => e.w)); r.suiv = futurs.filter(e => e.w === r.suivW); }   // la prochaine semaine où il y a quelque chose à faire
+  r.cette.sort(triEv); r.suiv.sort(triEv); r.retard.sort((a, b) => a.w - b.w || triEv(a, b));
+  return r;
+}
+const nbAFaire = () => { const t = tachesSuivi(); return t.cette.filter(e => !state.suivi.faits[e.k]).length + t.retard.length; };
+const verbe = e => (e.t === 'plant' ? 'planter ' : 'récolter ') + nomL(CROP[e.s.c]) + ` (planche ${e.s.bed+1})`;
+function majCloche(){
+  const n = suiviOn() ? nbAFaire() : 0, b = $('#clocheN'), c = $('#cloche');
+  if (b){ b.hidden = !n; b.textContent = n; }
+  if (c){ c.classList.toggle('sonne', n > 0 && !sansMouv()); c.setAttribute('aria-label', suiviOn() ? (n ? `Rappels : ${n} à faire cette semaine` : 'Rappels : rien à faire cette semaine') : 'Rappels de la semaine'); }
+  try { if (navigator.setAppBadge) { if (n) navigator.setAppBadge(n); else navigator.clearAppBadge(); } } catch(e){}
+  if ($('#clocheDlg').open) dessinerCloche();
+}
+function dessinerCloche(){
+  const corps = $('#clocheBody');
+  if (!suiviOn()){
+    corps.innerHTML = `<div class="cl-vide"><div class="cl-ic" aria-hidden="true">${CLOCHE_SVG}</div><p class="cl-t">Aucun plan démarré</p><p class="muted">Démarrez votre plan de l’année : la cloche vous dit chaque semaine quoi planter et quoi récolter.</p><button type="button" class="btn" id="clVoir">Voir mon plan de l’année</button></div>`;
+    return;
+  }
+  const t = tachesSuivi(), f = state.suivi.faits, tot = t.cette.length, faits = t.cette.filter(e => f[e.k]).length;
+  const lot = (titre, liste, cl) => liste.length ? `<section class="cl-lot ${cl || ''}"><h3>${titre} <span class="bd n">${liste.length}</span></h3><ul class="fr-stage">${liste.map((e, k) => carteEv(e, k)).join('')}</ul></section>` : '';
+  const perm = 'Notification' in window ? Notification.permission : 'none';
+  const notif = perm === 'granted' ? '<span class="bd g">Notification activée</span><span class="small muted">Elle s’affiche quand vous ouvrez l’appli.</span>'
+    : perm === 'denied' ? '<span class="bd w">Notifications bloquées</span><span class="small muted">Autorisez-les dans les réglages du navigateur.</span>'
+    : perm === 'default' ? '<button type="button" class="btn ghost" id="clNotif">Me prévenir par notification</button>' : '';
+  corps.innerHTML = `<div class="cl-top"><span class="bd act">Semaine du ${fd(START)}</span>${tot ? `<span class="bd ${faits === tot ? 'g' : 'n'}">${faits} sur ${tot} faits</span>` : ''}</div>`
+    + (tot ? `<div class="cl-prog" role="img" aria-label="${faits} faits sur ${tot}">${t.cette.map(e => `<i class="${f[e.k] ? 'on' : ''}"></i>`).join('')}</div>` : '')
+    + (tot && faits === tot && !t.retard.length ? '<p class="cl-bravo">Bravo, tout est fait pour cette semaine !</p>' : '')
+    + (!tot && !t.retard.length ? '<p class="cl-rien"><b>Rien à faire cette semaine.</b> Profitez-en pour surveiller vos planches.</p>' : '')
+    + lot('Cette semaine', t.cette) + lot('À rattraper', t.retard, 'retard') + lot(t.suivW === 1 ? 'La semaine prochaine' : `Prochaine étape : semaine du ${fd(weekDate(t.suivW))}`, t.suiv, 'suiv')
+    + `<div class="cl-pied">${notif}<button type="button" class="btn ghost" id="clVoir">Voir tout mon plan</button><button type="button" class="linkbtn" id="clStop">Arrêter le suivi</button></div>`;
+}
+function ouvrirCloche(){
+  dessinerCloche(); const d = $('#clocheDlg');
+  if (!d.open){ if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', ''); }
+}
+function notifier(force){   // une notification par jour, à l'ouverture de l'appli (sans serveur, pas de rappel quand l'appli est fermée)
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  if (!force && (!suiviOn() || state.suivi.notif === isoDay(new Date()))) return;
+  const t = tachesSuivi(), due = t.cette.filter(e => !(state.suivi && state.suivi.faits[e.k])).concat(t.retard);
+  if (!force && !due.length) return;
+  if (suiviOn()){ state.suivi.notif = isoDay(new Date()); save(); }
+  const corps = !due.length ? 'Rappels activés. Rien à faire cette semaine.' : 'À faire : ' + due.slice(0, 3).map(verbe).join(', ') + (due.length > 3 ? ` et ${due.length - 3} autre${due.length > 4 ? 's' : ''}` : '') + '.';
+  const opts = {body:corps, icon:'img/icon-192.png', badge:'img/icon-192.png', tag:'cmg-semaine'};
+  try {
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then(r => r ? r.showNotification('SmartGarden', opts) : new Notification('SmartGarden', opts)).catch(() => {});
+    else new Notification('SmartGarden', opts);
+  } catch(e){}
+}
+function voirMonPlan(){
+  const d = $('#clocheDlg'); if (d.open) d.close();
+  openAcc('accPlan'); const f = $('#frise'); if (f) f.scrollIntoView({behavior: sansMouv() ? 'auto' : 'smooth', block:'start'});
+}
+function initFrise(){
+  const fr = $('#frise'); if (!fr) return;
+  if ('IntersectionObserver' in window){ FR.vu = false; new IntersectionObserver(es => { FR.vu = es[es.length - 1].isIntersecting; }).observe(fr); }
+  fr.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'frPrev') { frMain(); frVoir(FR.i - 1, -1); }
+    else if (b.id === 'frNext') { frMain(); frVoir(FR.i + 1, 1); }
+    else if (b.id === 'frPlay') { FR.lect = !FR.lect; frLire(); }
+    else if (b.classList.contains('fr-w')) { frMain(); const i = +b.dataset.i; if (i !== FR.i) frVoir(i, i > FR.i ? 1 : -1); }
+    else if (b.id === 'frStart') demarrerSuivi();
+    else if (b.id === 'frStop') { if (FR.arret) { clearTimeout(FR.arret); FR.arret = 0; arreterSuivi(); } else { b.textContent = 'Confirmer l’arrêt'; FR.arret = setTimeout(() => { FR.arret = 0; majSuivi(); }, 4000); } }
+    else if (b.classList.contains('fr-fait')) basculerFait(b.dataset.k);
+  });
+  const st = $('#frStage');
+  st.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') FR.suspendu = true; });
+  st.addEventListener('pointerleave', () => { FR.suspendu = false; });
+  st.addEventListener('pointerdown', frMain);
+  st.addEventListener('focusin', () => { FR.suspendu = true; });
+  st.addEventListener('focusout', () => { FR.suspendu = false; });
+  const dlg = $('#clocheDlg');
+  $('#cloche').addEventListener('click', ouvrirCloche);
+  $('#clocheClose').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => {
+    if (e.target === dlg) return dlg.close();
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.classList.contains('fr-fait')) basculerFait(b.dataset.k);
+    else if (b.id === 'clVoir') voirMonPlan();
+    else if (b.id === 'clStop') { arreterSuivi(); dessinerCloche(); }
+    else if (b.id === 'clNotif') { if ('Notification' in window) Notification.requestPermission().then(() => { dessinerCloche(); notifier(true); }).catch(() => {}); }
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden){ majCloche(); notifier(false); } });
 }
 
 /* ---------- Quand planter : réponse simple ---------- */
@@ -1303,7 +1539,7 @@ function runs(ok){ // plages de semaines consécutives (l'année boucle : fin et
 }
 const inRun = (r, w) => (w >= r[0] && w <= r[1]) || (w+52 >= r[0] && w+52 <= r[1]);
 const wd = w => weekDate(w);
-const pt = t => /\.$/.test(t) ? t : t + '.';
+const dots10 = n => `<span class="dots10" role="img" aria-label="Gain positif dans ${n} cas sur 10 simulés">${'<i class="on"></i>'.repeat(n)}${'<i></i>'.repeat(10 - n)}</span>`;
 const plage = r => r[0]===r[1] ? `la semaine du ${fd(wd(r[0]))}` : r[1]-r[0] >= 51 ? 'toute l’année' : `du ${fd(wd(r[0]))} au ${fd(new Date(wd(r[1]).getTime()+6*864e5))}`;
 function renderPlan(c, arr, s, bw){
   const parMois = state.metric==='mois', unit = parMois ? ' par mois' : ' sur la culture';
@@ -1311,28 +1547,30 @@ function renderPlan(c, arr, s, bw){
   const at = w => arr[((w%52)+52)%52];
   let h = '';
   if (vmax <= 0){
-    h += `<div class="pcard evit"><div class="k">Meilleur bénéfice</div><div class="big">Pas rentable cette année</div><div class="t">Dans vos conditions, ce légume coûte plus qu’il ne rapporte quelle que soit la semaine de plantation.</div></div>`;
+    h += `<div class="pcard evit"><div class="k">Meilleur bénéfice</div><div class="big">Pas rentable cette année</div><div class="bd-row"><span class="bd w">Perte quelle que soit la semaine</span></div></div>`;
   } else {
     const top = runs(arr.map(x=>x.val >= .85*vmax)).map(r=>{ let pk = r[0]; for (let w=r[0]; w<=r[1]; w++) if (at(w).val > at(pk).val) pk = w; return {r, pk:((pk%52)+52)%52, v:at(pk).val}; }).sort((a,b)=>b.v-a.v);
     const main = top.find(t=>inRun(t.r, bw)) || top[0], other = top.find(t=>t!==main);
     const hs = at(main.r[0]), heH1 = at(main.r[1]).h1 + (main.r[1] >= 52 ? 52 : 0);
     h += `<div class="pcard best"><div class="k">Meilleur bénéfice</div><div class="big">Planter ${plage(main.r)}</div>
-      <div class="t">Récolte ${pt(plage([hs.h0, heH1]))} Vous gagnez environ <b class="gain">${eur(total(main.v))}</b>${unit}, gain positif dans ${at(main.pk).rentables} cas sur 10 simulés.</div>
-      ${other ? `<div class="s">Autre bonne période : planter ${plage(other.r)} (environ ${eur(total(other.v))}${unit}).</div>` : ''}</div>`;
+      <div class="bd-row"><span class="bd">Récolte ${plage([hs.h0, heH1])}</span></div>
+      <div class="a-duo"><span class="kv bon"><span class="k">Gain${esc(unit)}</span><span class="v">${eurC(total(main.v))}</span></span><span class="kv"><span class="k">Gain positif</span><span class="v">${dots10(at(main.pk).rentables)}<span class="a-unit">${at(main.pk).rentables} cas sur 10</span></span></span></div>
+      ${other ? `<div class="bd-row"><span class="bd n">Autre période</span><span class="bd">${plage(other.r)}</span><span class="bd g">${eur(total(other.v))}${esc(unit)}</span></div>` : ''}</div>`;
     // Plus grosse récolte (kilos)
     const rmax = Math.max(...arr.map(x=>x.rdt)); let wk = 0; arr.forEach((x,i)=>{ if (x.rdt > arr[wk].rdt) wk = i; });
     const rr = runs(arr.map(x=>x.rdt >= .95*rmax)).find(r=>inRun(r, wk)) || [wk, wk];
     const same = inRun(main.r, wk) || inRun(rr, main.pk);
     h += `<div class="pcard kg"><div class="k">Plus grosse récolte</div><div class="big">Planter ${plage(rr)}</div>
-      <div class="t">Environ <b>${nf0.format(total(arr[wk].rdt))} kg</b> pour ${nf0.format(state.surface)} m², récoltés ${pt(plage([arr[wk].h0, arr[wk].h1]))}</div>
-      <div class="s">${same ? 'C’est aussi la période de plantation du meilleur bénéfice.' : `Mais à ce moment-là, tout le monde récolte et les prix baissent : vous gagnez environ ${eur(total(arr[wk].val))}${unit}, moins qu’en plantant au meilleur moment.`}</div></div>`;
+      <div class="a-duo"><span class="kv"><span class="k">Récolte</span><span class="v">${nf0.format(total(arr[wk].rdt))} kg</span></span><span class="kv"><span class="k">Gain${esc(unit)}</span><span class="v">${eurC(total(arr[wk].val))}</span></span></div>
+      <div class="bd-row"><span class="bd">Pour ${nf0.format(state.surface)} m²</span><span class="bd">Récolte ${plage([arr[wk].h0, arr[wk].h1])}</span>${same ? '<span class="bd g">Aussi le meilleur bénéfice</span>' : '<span class="bd w">Tout le monde récolte, prix bas</span>'}</div></div>`;
   }
   // À éviter
   const ev = runs(cls.map(k=>k==='evit')).sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]));
   if (ev.length){ const r = ev[0], mid = at(Math.round((r[0]+r[1])/2));
     h += `<div class="pcard evit"><div class="k">À éviter</div><div class="big">Planter ${plage(r)}</div>
-      <div class="t">${esc(reasonShort(mid))}${mid.val < 0 ? ', vous perdez de l’argent' : ''}.</div>${ev.length>1 ? `<div class="s">Aussi à éviter pour planter : ${pt(ev.slice(1,3).map(plage).join(' ; '))}</div>` : ''}</div>`;
-  } else h += `<div class="pcard"><div class="k">À éviter</div><div class="big">Rien à éviter</div><div class="t">Ce légume rapporte quelle que soit la semaine de plantation dans vos conditions.</div></div>`;
+      <div class="bd-row"><span class="bd w">${esc(reasonShort(mid).replace(' : ', ' ').replace(' de récolte', ''))}</span>${mid.val < 0 ? '<span class="bd w">Perte d’argent</span>' : ''}</div>
+      ${ev.length>1 ? `<div class="bd-row"><span class="bd n">Aussi</span>${ev.slice(1,3).map(q=>`<span class="bd">${plage(q)}</span>`).join('')}</div>` : ''}</div>`;
+  } else h += `<div class="pcard"><div class="k">À éviter</div><div class="big">Rien à éviter</div><div class="bd-row"><span class="bd g">Rentable toute l’année</span></div></div>`;
   $('#plan').innerHTML = h;
   // Calendrier de plantation : planter / récolter / mois
   const cw = n => `grid-column:${n+2}`;
@@ -1351,8 +1589,9 @@ function renderPlan(c, arr, s, bw){
   $('#chK').textContent = state.week===0 ? 'Si vous plantez cette semaine' : `Si vous plantez la semaine du ${fd(weekDate(state.week))}`;
   $('#chV').className = 'verdict ' + (k==='bon' ? 'bon' : k==='pos' ? 'pos' : 'no'); $('#chV').textContent = CLS_TXT[k];
   $('#chVal').className = 'rc-big ' + (s.val<0 ? 'perte' : 'gain'); $('#chVal').textContent = eur(total(s.val)); $('#chUnit').textContent = unit.trim();
-  $('#chTxt').innerHTML = (DENS[c.id] ? `<b>Planter</b> : ${esc(densTxt(c, state.surface))}.<br>` : '') + `Récolte ${plage([s.h0, s.h1])}, ${nf0.format(total(s.rdt))} kg à vendre à ${esc(s.best.m.nom)} (${nf2.format(s.best.prix)} €/kg). Gain positif ${s.rentables} fois sur 10.` +
-    (state.week!==bw && vmax > 0 ? `<br>En plantant au meilleur moment, vous gagneriez environ ${eurC(total(arr[bw].val))}${unit}.` : '') +
+  $('#chTxt').innerHTML = `<div class="bd-row">${DENS[c.id] ? (() => { const d = DENS[c.id], n = nbPl(c, state.surface); return `<span class="bd">Écart ${d.r} × ${d.p} cm</span><span class="bd">${nf0.format(n)} ${esc(d.u)} pour ${nf0.format(state.surface)} m²</span><span class="bd n">Prévoir ${nf0.format(Math.ceil(n*1.1/10)*10)}, réserve de 10 %</span>`; })() : ''}<span class="bd">Récolte ${plage([s.h0, s.h1])}</span></div>
+    <div class="a-duo a-trio"><span class="kv"><span class="k">À vendre</span><span class="v">${nf0.format(total(s.rdt))} kg</span></span><span class="kv"><span class="k">Où</span><span class="v">${esc(s.best.m.nom)}<span class="a-unit">${nf2.format(s.best.prix)} €/kg</span></span></span><span class="kv"><span class="k">Gain positif</span><span class="v">${dots10(s.rentables)}<span class="a-unit">${s.rentables} cas sur 10</span></span></span></div>` +
+    (state.week!==bw && vmax > 0 ? `<div class="bd-row"><span class="bd g">Au meilleur moment : ${eur(total(arr[bw].val))}${esc(unit)}</span></div>` : '') +
     (()=>{ const r = saturation(s); return r.on ? `<br><b>Alerte marché saturé.</b> ${esc(satText(s, r))}. ${esc(satAlt(s, r))}` : ''; })();
   $('#goBest').hidden = state.week===bw;
   $('#moreSum').textContent = `Tous les chiffres pour une plantation la semaine du ${fd(weekDate(state.week))}`;
@@ -1360,6 +1599,11 @@ function renderPlan(c, arr, s, bw){
 function renderDetail(){
   const c = CROP[state.crop];
   $('#dCrop').value = c.id; $('#dCat').innerHTML = `<span class="cat-tag" style="--cc:${CAT_COL[c.cat]}">${esc(CATS[c.cat].nom)}</span>`;
+  const vn = $('#vgNote'); vn.hidden = !c.perenne;
+  if (c.perenne) vn.textContent = (state.cats.verger ? '' : 'Les fruits sont masqués dans « Où vendre » et dans les listes : activez « Fruits et cultures pérennes » dans Mes réglages. ') + `Planter au début des pluies (${MOISL[moisPlantation().m]} dans votre zone). Prix : mercuriales DAAF quand le fruit est relevé, sinon estimation. Rendements, entretien et années avant la 1re récolte sont des ordres de grandeur : comparez avec vos arbres.`;
+  if ($('#vCrop').value !== state.crop) renderVendre();                      // « Où vendre » suit le choix, quelle que soit la façon dont on a choisi (menu, calendrier, carte)
+  gatePanel(c); renderIdent(c); renderRef(c);
+  const logis = c.perenne ? $('#vgRefSlot') : $('#moreBox > .inner'); [$('#dRef'), $('#fSources')].forEach(e => { if (e.parentNode !== logis) logis.append(e); });   // chiffres de référence et « D'où viennent ces chiffres » : au bas de « Tous les chiffres »
   $('#dAnn').hidden = !!c.perenne; $('#dVerger').hidden = !c.perenne;
   if (c.perenne){ $('#dTitle').textContent = `${c.nom} : quand planter, quand ça rapporte ?`; renderVergerDetail(c); return; }
   const arr = GRID[c.id], s = arr[state.week], bw = bestWeek(c.id);
@@ -1371,11 +1615,13 @@ function renderDetail(){
   const bestLbl = state.week===bw ? 'c’est la meilleure semaine de l’année pour planter' : `meilleure semaine pour planter : celle du ${fd(weekDate(bw))}`;
   const mP20 = state.metric==='mois' ? s.parMoisP20 : s.margeP20;
   const marg = s.best.prix > 0 ? 1 - s.prixRevient/s.best.prix : 0;
+  const P = (t, k = 'n') => t && `<span class="bd ${k}"><span>${t}</span></span>`, R = (...b) => `<span class="s bd-row">${b.filter(Boolean).join('')}</span>`;
+  const verdictK = s.rentables>=8 ? 'g' : s.rentables>=6 ? 'n' : 'w';
   $('#kpis').innerHTML = `
-    <div><span class="k">Récolte</span><span class="v">${fd(weekDate(s.h0))}</span><span class="s">${s.dureeJ} jours après la plantation, pendant ${c.recS} semaine${c.recS>1?'s':''}. ${nf0.format(total(s.rdt))} kg en tout, soit ${nf1.format(s.rdt)} kg/m² (${pct(s.rdt/s.rdtPot)} d’une très bonne récolte)</span></div>
-    <div><span class="k">Prix minimum de vente</span><span class="v">${nf2.format(s.prixRevient)} €/kg</span><span class="s">en dessous, vous perdez de l’argent (achats, travail et transport). ${marg>=0 ? `Le prix du marché est ${pct(marg)} au-dessus.` : 'Le prix du marché est en dessous.'}</span></div>
-    <div><span class="k">Vendre à</span><span class="v">${nf2.format(s.best.prix)} €/kg</span><span class="s">${esc(s.best.m.nom)}${s.best.km?`, à ${nf0.format(s.best.km)} km. Transport ${nf2.format(s.best.tr)} €/kg`:''}</span></div>
-    <div><span class="k">Vous gagnez en moyenne</span><span class="v ${s.marge<0?'perte':'gain'}">${eur(total(s.marge))}</span><span class="s">${eurC(total(s.parMois))} par mois. <span class="verdict ${s.rentables>=8?'ok':s.rentables>=6?'mid':'no'}">Gain positif ${s.rentables} fois sur 10</span><br>Mauvaise année : ${eurC(total(mP20))}${state.metric==='mois'?' par mois':''}. Cause : ${esc(s.cause)}. 4 années sur 5 font mieux.${s.heures>0?`<br>Une heure de votre travail rapporte ${nf2.format(s.remH)} €${state.mo==='smic'?`, ${s.remH>=state.taux?'plus':'moins'} que le SMIC (${nf2.format(state.taux)} €)`:''}.`:''}<br>${bestLbl.charAt(0).toUpperCase()+bestLbl.slice(1)}.</span></div>`;
+    <div><span class="k">Récolte</span><span class="v">${fd(weekDate(s.h0))}</span>${R(P(`${s.dureeJ} jours après la plantation`), P(`pendant ${c.recS} semaine${c.recS>1?'s':''}`), P(`${nf0.format(total(s.rdt))} kg en tout`), P(`${nf1.format(s.rdt)} kg/m²`), P(`${pct(s.rdt/s.rdtPot)} d’une très bonne récolte`))}</div>
+    <div><span class="k">Prix minimum de vente</span><span class="v">${nf2.format(s.prixRevient)} €/kg</span><span class="s">En dessous, vous perdez de l’argent (achats, travail et transport compris).</span>${R(marg>=0 ? P(`Marché ${pct(marg)} au-dessus`, 'g') : P('Marché en dessous', 'w'))}</div>
+    <div><span class="k">Vendre à</span><span class="v">${nf2.format(s.best.prix)} €/kg</span>${R(P(esc(s.best.m.nom)), s.best.km ? P(`${nf0.format(s.best.km)} km`) : '', s.best.km ? P(`Transport ${nf2.format(s.best.tr)} €/kg`) : '')}</div>
+    <div><span class="k">Vous gagnez en moyenne</span><span class="v ${s.marge<0?'perte':'gain'}">${eur(total(s.marge))}</span>${R(P(`${eurC(total(s.parMois))} par mois`, s.parMois<0 ? 'w' : 'g'), P(`Gain positif ${s.rentables} fois sur 10`, verdictK))}${R(P(`Mauvaise année : ${eurC(total(mP20))}${state.metric==='mois'?' par mois':''}`, 'w'), P(`Cause : ${esc(s.cause)}`), P('4 années sur 5 font mieux'))}${R(s.heures>0 ? P(`Votre heure de travail : ${nf2.format(s.remH)} €`) : '', s.heures>0 && state.mo==='smic' ? P(`${s.remH>=state.taux?'plus':'moins'} que le SMIC (${nf2.format(state.taux)} €)`, s.remH>=state.taux ? 'g' : 'w') : '', state.week===bw ? P(bestLbl.charAt(0).toUpperCase()+bestLbl.slice(1), 'g') : P(bestLbl.charAt(0).toUpperCase()+bestLbl.slice(1)))}</div>`;
   renderFacons(c);
   // Barres
   const pick = state.metric==='mois' ? (x=>[x.parMois,x.parMoisP20]) : (x=>[x.marge,x.margeP20]);
@@ -1397,23 +1643,6 @@ function renderDetail(){
   const smax = Math.max(...ss);
   $('#sun').innerHTML = `<span class="rl">${nf1.format(smax)} h/j</span>` + ss.map((h,w)=>`<div class="rb" data-sun="${w}" style="left:calc(${w*cw}% + 1px);width:calc(${cw}% - 2px);height:${(h/smax*30).toFixed(1)}px"></div>`).join('');
   $('#rain').innerHTML = `<span class="rl">${nf0.format(rmax)} mm</span>` + rs.map((r,w)=>`<div class="rb" data-rain="${w}" style="left:calc(${w*cw}% + 1px);width:calc(${cw}% - 2px);height:${(r/rmax*42).toFixed(1)}px"></div>`).join('');
-  // Marchés
-  const maxNet = Math.max(...s.mk.map(m=>m.net), .01);
-  $('#mktSub').textContent = `récolte du ${fd(weekDate(s.h0))} au ${fd(weekDate(s.h1+1))}`;
-  const dn = DERNIER[c.id];
-  $('#mktDaaf').textContent = dn ? `Prix relevé par la DAAF le ${fd(dn.d)} : ${nf2.format(dn.prix)} €/kg en moyenne ${TERR.en}${dn.min && dn.max ? `, de ${nf2.format(dn.min)} à ${nf2.format(dn.max)} €${dn.obs ? `, le plus souvent ${nf2.format(dn.obs)} €` : ''}` : ''}. Chaque marché est plus ou moins cher selon les relevés de la DAAF.` : 'Pas encore de prix relevé par la DAAF pour ce légume. Les prix sont estimés.';
-  $('#mkt').innerHTML = `<thead><tr><th>Marché</th><th class="r">Distance</th><th class="r">Prix attendu</th><th class="r">Transport</th><th class="r">Net €/kg</th><th style="width:20%"></th><th class="r">Relevé DAAF</th></tr></thead><tbody>` +
-    s.mk.slice().sort((a,b)=>b.net-a.net).map(m=>{ const cal = CAL[c.id] && CAL[c.id][m.m.id];
-      return `<tr class="${m===s.best?'best':''}"><td>${esc(m.m.nom)}${m===s.best?'<span class="badge">meilleur</span>':''}</td>
-      <td class="r num">${m.m.local ? 'sur place' : (m.km==null ? 'fret' : nf0.format(m.km)+' km')}</td>
-      <td class="r num">${nf2.format(m.prix)}</td><td class="r num${m.tr>0?' perte':''}">${m.tr>0?'−'+nf2.format(m.tr):'0'}</td><td class="r num ${m.net<0?'perte':'gain'}">${nf2.format(m.net)}</td>
-      <td><div class="netbar" style="width:${Math.max(0,m.net)/maxNet*100}%"></div></td>
-      <td class="r small" style="white-space:nowrap">${cal ? nf2.format(cal.last.prix)+' €<br><span class="muted">'+fd(cal.last.date)+'</span>' : '<span class="muted">aucun</span>'}</td></tr>`; }).join('') + '</tbody>';
-  const anyReal = s.mk.some(m=>m.src!=='estim'), F = FUEL[state.fuel];
-  $('#mktNote').textContent = (LOC.mode==='fret'
-      ? `Pas de route vers la côte : fret compté ${nf2.format(FRET_KG)} €/kg, plus ${nf0.format(state.place)} € de frais de place par marché. `
-      : `Transport : ${s.trips} allers-retours pendant la récolte, ${nf1.format(state.conso)} L/100 km, ${state.fuel==='gazole'?'gazole':'sans plomb'} prévu à ${nf2.format(s.fuelP)} €/L à la récolte (${nf2.format(F.last.v)} €/L en ${moisCle(F.last.k)}), usure ${nf2.format(state.usure)} €/km, ${nf0.format(state.place)} € de place par marché. `) +
-    (anyReal ? 'Prix des marchés tirés des mercuriales DAAF.' : 'Sans mercuriales, les marchés côtiers ont le même prix estimé : le transport les départage.');
   // Facteurs
   const f = [];
   f.push(`<li><span>Récolte en bonnes conditions${s.abri?' (abri +30 %)':''}</span><span class="mono">${nf1.format(s.rdtPot)} kg/m²</span></li>`);
@@ -1480,32 +1709,13 @@ function renderClimate(){
 }
 
 /* ---------- Hypothèses ---------- */
-function renderHyp(){
-  const mx = k => Math.max(...CULTURES.map(c=>eff(c,k)));
-  const M = {cycle:mx('cycle'), rdt:mx('rdt'), prix:Math.max(...CULTURES.map(baseEstim)), h:mx('h')};
-  const bar = (k, v) => `<span class="hbar" aria-hidden="true"><i style="width:${Math.max(5, v/M[k]*100).toFixed(0)}%"></i></span>`;
-  const pluie = c => c.pluieMax >= 400 ? ['ok','Supporte bien'] : c.pluieMax >= 250 ? ['mid','Moyen'] : ['no','Craint la pluie'];
-  const anim = v => v <= .08 ? 'faible' : v <= .12 ? 'mid' : 'no';
-  let rows = '';
-  for (const [k,v] of Object.entries(CATS)){ if (k==='verger') continue;
-    rows += `<tr class="grp-row"><th colspan="12" scope="colgroup"><span class="grp-lbl"><span class="cat-dot" style="background:${CAT_COL[k]}"></span>${esc(v.nom)}</span></th></tr>`;
-    rows += CULTURES.filter(c=>c.cat===k).map(c=>{ const mine = !!state.overrides[c.id], [pc, pl] = pluie(c), an = eff(c,'anim');
-      return `<tr class="${mine?'mine':''}"><th scope="row"><span class="cat-bar" style="background:${CAT_COL[k]}"></span>${esc(c.nom)}${mine?' <span class="badge">vos valeurs</span>':''}<small>${esc(FAM[c.fam]||'')}</small></th>
-        <td class="r num">${eff(c,'cycle')} j${bar('cycle', eff(c,'cycle'))}</td>
-        <td class="r num">${c.recS} sem.</td>
-        <td class="r num">${DENS[c.id] ? `${nfD(DENS[c.id].n)} /m²<span class="hbar-t small muted">${DENS[c.id].r} × ${DENS[c.id].p} cm</span>` : ''}</td>
-        <td class="r num">${nf1.format(eff(c,'rdt'))} kg/m²${bar('rdt', eff(c,'rdt'))}</td>
-        <td class="r num">${nf2.format(baseEstim(c))} €/kg${bar('prix', baseEstim(c))}${DERNIER[c.id] ? `<span class="hbar-t small muted">relevé DAAF ${nf2.format(DERNIER[c.id].prix)} € le ${fd(DERNIER[c.id].d)}</span>` : '<span class="hbar-t small muted">estimation</span>'}</td>
-        <td class="r num">${nf1.format(eff(c,'cout'))} €/m²<span class="hbar-t small muted">dont plants ${nf1.format(eff(c,'pl'))} €</span></td>
-        <td class="r num">${nf0.format(eff(c,'h'))} h${bar('h', eff(c,'h'))}</td>
-        <td class="r"><span class="verdict ${anim(an)}">${nf0.format(an*100)} %</span></td>
-        <td><span class="verdict ${pc}">${pl}</span></td>
-        <td><span class="verdict faible">${c.sol>=170?'Plein soleil':c.sol>=140?'Bon soleil':c.sol>=115?'Soleil moyen':'Supporte l’ombre'}</span></td>
-        <td class="wrap">${esc(c.nuis)}</td></tr>`; }).join('');
-  }
-  $('#hypTable').innerHTML = `<thead><tr><th scope="col">Légume</th><th class="r">De la plantation à la récolte</th><th class="r">Récolte pendant</th><th class="r">Plants</th><th class="r">Rendement</th><th class="r">Prix moyen sur l’année à Cayenne</th><th class="r">Achats</th><th class="r">Travail pour 100 m²</th><th class="r">Pertes animaux</th><th>Pluie</th><th>Soleil</th><th>Principaux nuisibles</th></tr></thead><tbody>${rows}</tbody>`;
+function renderSources(){ // d'où viennent les chiffres de référence (lignes « D'où viennent ces chiffres » de Détails de mes fruits et légumes)
   const pi = plantsIdx(new Date());
-  $('#hypNote').textContent = `Plants : écartements des fiches FREDON Guyane (tomate, concombre, chou, aubergine, piment), du référentiel CGER Guyane (laitue, poivron), de la DAG Polynésie (melon, pastèque) et repères agronomiques courants pour les autres. Le rendement indiqué est celui de bonnes conditions à cette densité, avant les pertes calculées par l’appli, et il est calé sur le référentiel technico-économique de Guyane (2019) quand la culture y figure. Semences et plants : indice IPAMPA ${nf1.format(PLANTS_IDX[2024])} en 2024 (base 100 en 2020), tendance ${sgn(pi.pct*100)} % par an, appliquée à la date de plantation. Engrais non indexés. Heure de travail : ${nf2.format(state.taux)} € (SMIC brut) si vous comptez votre temps.`;
+  const b = (t, k = 'n') => `<span class="bd ${k}">${t}</span>`, l = (t, ...x) => `<div class="pa-l"><b>${t}</b><span class="bd-row">${x.join('')}</span></div>`;
+  $('#hypNote').innerHTML = l('Plants : écartements', b('Fiches FREDON Guyane : tomate, concombre, chou, aubergine, piment'), b('Référentiel CGER Guyane : laitue, poivron'), b('DAG Polynésie : melon, pastèque'), b('Repères agronomiques courants : les autres')) +
+    l('Rendement indiqué', b('Celui de bonnes conditions à cette densité'), b('Avant les pertes calculées par l’appli'), b('Calé sur le référentiel technico-économique de Guyane (2019) quand la culture y figure')) +
+    l('Semences et plants', b(`Indice IPAMPA ${nf1.format(PLANTS_IDX[2024])} en 2024 (base 100 en 2020)`), b(`Tendance ${sgn(pi.pct*100)} % par an, appliquée à la date de plantation`), b('Engrais non indexés')) +
+    l('Heure de travail', b(`${nf2.format(state.taux)} € (SMIC brut) si vous comptez votre temps`));
 }
 
 /* ---------- Saison annoncée ---------- */
@@ -1514,7 +1724,9 @@ function renderEnso(){
   let e = 0, m = 0; const s = series(state.zone); for (let i=0;i<6;i++){ const x = expectedMonth(i); e += x.v; m += s.mp[x.d.getMonth()]; }
   const d0 = new Date(START.getFullYear(), START.getMonth(), 15), d5 = new Date(START.getFullYear(), START.getMonth()+5, 15);
   const sec = pv.etat==='nino', hum = pv.etat==='nina';
-  box.innerHTML = `<b>Saison à venir : ${esc(pv.libelle)}</b> <span class="small muted">(prévision NOAA, ${esc(moisCle(pv.emission))})</span><br>${sec ? 'Attendez-vous à une saison sèche longue et chaude.' : hum ? 'Attendez-vous à une saison plus pluvieuse que d’habitude.' : 'Pas d’épisode marqué annoncé.'} De ${MOIS[d0.getMonth()]} à ${MOIS[d5.getMonth()]}, l’appli prévoit ${nf0.format(e)} mm de pluie dans votre zone, contre ${nf0.format(m)} mm d’habitude (${sgn((e/m-1)*100)} %). Tous les conseils en tiennent compte.`;
+  const b = (t, k = 'n') => `<span class="bd ${k}">${t}</span>`;
+  box.innerHTML = `<b>Saison à venir : ${esc(pv.libelle)}</b> <span class="small muted">(prévision NOAA, ${esc(moisCle(pv.emission))})</span>
+    <span class="bd-row">${b(sec ? 'Saison sèche longue et chaude' : hum ? 'Saison plus pluvieuse que d’habitude' : 'Pas d’épisode marqué annoncé', sec ? 'w' : 'n')}${b(`De ${MOIS[d0.getMonth()]} à ${MOIS[d5.getMonth()]} : ${nf0.format(e)} mm de pluie prévus dans votre zone`)}${b(`${nf0.format(m)} mm d’habitude (${sgn((e/m-1)*100)} %)`)}${b('Tous les conseils en tiennent compte', 'g')}</span>`;
 }
 
 /* ---------- Carnet ---------- */
@@ -1615,13 +1827,13 @@ function hideTip(){ tip.hidden = true; }
 function cellTip(cid, w){ const s = GRID[cid][w]; return `<b>${esc(s.c.nom)}</b> planté la semaine du ${fd(weekDate(w))}<br>Récolte du ${fd(weekDate(s.h0))} au ${fd(weekDate(s.h1+1))}<br>Gain moyen : <b>${eur(total(s.marge))}</b> (${eur(total(s.parMois))} par mois)<br>Gain positif ${s.rentables} fois sur 10. Mauvaise année : ${eur(total(s.margeP20))}<br>Vendre à ${esc(s.best.m.nom)}, ${nf2.format(s.best.prix)} €/kg`; }
 function openAcc(id){ const d = document.getElementById(id); if (d) d.open = true; }
 function allerCultures(){ if (window.FERME && window.FERME.ouvrir) window.FERME.ouvrir(state.parcelles.length ? 'cult' : 'parc'); else openAcc('accFerme'); }
-const goDetail = () => { openAcc('accDetail'); $('#detail').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'}); };
+const goDetail = () => { $('#fiches').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'}); };
 $('#heat').addEventListener('pointermove', e=>{ const el = e.target.closest('.c'); if (!el){ hideTip(); return; } showTip(cellTip(el.dataset.crop, +el.dataset.week), e.clientX, e.clientY); });
 $('#heat').addEventListener('pointerleave', hideTip);
 $('#heat').addEventListener('click', e=>{ const el = e.target.closest('[data-crop]'); if (!el) return; state.crop = el.dataset.crop; state.week = el.dataset.week!=null ? +el.dataset.week : bestWeek(state.crop); hideTip(); renderDetail(); markHeatSel(); save(); goDetail(); });
 $('#paBeds').addEventListener('click', e=>{ const b = e.target.closest('button'); if (!b) return; state.planches = +b.dataset.v; renderPlanAnnee(); save(); });
 $('#paMode').addEventListener('click', e=>{ const b = e.target.closest('button'); if (!b) return; state.planMode = b.dataset.v; renderPlanAnnee(); save(); });
-['#paGantt','#paSteps','#paSteps2','#paTop'].forEach(sel=> $(sel).addEventListener('click', e=>{ const el = e.target.closest('[data-crop]'); if (!el) return; state.crop = el.dataset.crop; state.week = +el.dataset.week; renderDetail(); markHeatSel(); save(); goDetail(); }));
+['#paGantt','#frStage','#paTop'].forEach(sel=> $(sel).addEventListener('click', e=>{ if (e.target.closest('.fr-fait')) return; const el = e.target.closest('[data-crop]'); if (!el) return; state.crop = el.dataset.crop; state.week = +el.dataset.week; renderDetail(); markHeatSel(); save(); goDetail(); }));
 $('#recoMoreBtn').addEventListener('click', ()=>{ if (!PRO.exiger('liste_complete')) return; nowShown += 3; drawNow(); });
 $('#tri').addEventListener('click', e=>{ const b = e.target.closest('button'); if (b && b.dataset.v==='prix' && !PRO.exiger('tri_concurrence')) e.stopImmediatePropagation(); }, true);
 window.addEventListener('pro:change', ()=>{ renderNow(); });
@@ -1642,7 +1854,7 @@ document.addEventListener('pointerdown', e=>{ if (!e.target.closest('#heat, #bar
 window.addEventListener('scroll', hideTip, {passive:true});
 
 /* ---------- Mise à jour ---------- */
-function update(){ computeFuel(); resolveLoc(); syncControls(); buildCal(); computeAll(); renderStatus(); renderNow(); renderVendre(); renderPlanAnnee(); renderHeat(); renderDetail(); renderVerger(); renderClimate(); renderHyp(); renderEnso(); renderCarnet(); renderFooter(); if (window.FERME) window.FERME.rendre(); save(); }
+function update(){ computeFuel(); resolveLoc(); syncControls(); buildCal(); computeAll(); renderStatus(); renderNow(); renderVendre(); renderPlanAnnee(); renderHeat(); renderDetail(); renderFiches(); renderClimate(); renderSources(); renderEnso(); renderCarnet(); renderFooter(); if (window.FERME) window.FERME.rendre(); save(); }
 /* ---------- Guide de départ ---------- */
 const OB = {step:1, lieu:null, conduite:'sec', surface:1000, conso:10, fuel:'gazole'};
 function obRender(){
@@ -1687,6 +1899,7 @@ initControls();
 state.week = 0; update();
 if (!state.onboarded) obOpen();
 state.week = 0; renderDetail(); markHeatSel();
+initFrise(); majCloche(); notifier(false);
 /* ---------- Archives : fichiers du site, puis base Supabase si elle est plus récente ---------- */
 const getJSON = u => fetch(u, {cache:'no-cache'}).then(r=> r.ok ? r.json() : null).catch(()=>null);
 const plusRecent = (neuf, actuel) => !actuel || !actuel.maj || (neuf && neuf.maj && neuf.maj >= actuel.maj);
@@ -1702,6 +1915,16 @@ function appliquerArchives({climat:cj, mercuriales:mj, carburant:fj, enso:ej}){
   if (changed){ const keep = state.week; update(); state.week = keep; renderDetail(); markHeatSel(); }
 }
 document.querySelectorAll('[data-terr]').forEach(el => { if (TERR[el.dataset.terr]) el.textContent = TERR[el.dataset.terr]; });
+/* Méthode, sources et mise à jour : fenêtre ouverte par les liens du pied de page (et par « D'où viennent ces chiffres ») */
+const infoDlg = $('#infoDlg');
+function ouvrirInfo(id){
+  if (!infoDlg.open) { if (typeof infoDlg.showModal === 'function') infoDlg.showModal(); else infoDlg.setAttribute('open', ''); }
+  const el = document.getElementById(id), corps = infoDlg.querySelector('.info-body');
+  if (corps) corps.scrollTop = el ? corps.scrollTop + el.getBoundingClientRect().top - corps.getBoundingClientRect().top - 4 : 0;
+}
+document.querySelectorAll('[data-info]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); ouvrirInfo(a.dataset.info); }));
+$('#infoClose').addEventListener('click', () => infoDlg.close());
+infoDlg.addEventListener('click', e => { if (e.target === infoDlg) infoDlg.close(); });
 document.querySelectorAll('[data-seul]').forEach(el => { if (el.dataset.seul !== TERR_ID) el.hidden = true; }); // texte qui ne vaut que pour un territoire
 document.querySelectorAll('[data-pas]').forEach(el => { if (el.dataset.pas === TERR_ID) el.hidden = true; });
 Promise.all([getJSON(TERR.dossier+'climat.json'), getJSON(TERR.dossier+'mercuriales.json'), getJSON(TERR.dossier+'carburant.json'), getJSON(TERR.dossier+'enso.json')])
@@ -1713,7 +1936,7 @@ window.CMG = {
   etat: () => JSON.parse(JSON.stringify(state)),
   /* Ce dont js/ferme.js (Ma ferme : plan, arbres, rendement réel) a besoin ; il lit et modifie le même état que l'appli */
   api: {get state(){ return state; }, TERR, TERR_ID, VERGER, CROP, DENS, MOISL, SOLS, get SOILFX(){ return SOILFX; }, PRO, vergerCalc, esc, nf0, nf1, nf2, eur, sgn, fd, fdy, isoDay, uid, update, save, openAcc},
-  appliquer: (partiel) => { const keep = state.week; Object.assign(state, partiel); if (!Array.isArray(state.parcelles)) state.parcelles = []; if (!Array.isArray(state.plantations)) state.plantations = []; if (!Array.isArray(state.arbres)) state.arbres = []; if (partiel.onboarded) $('#onboard').hidden = true; update(); state.week = keep; renderDetail(); markHeatSel(); },
+  appliquer: (partiel) => { const keep = state.week; Object.assign(state, partiel); if (!Array.isArray(state.parcelles)) state.parcelles = []; if (!Array.isArray(state.plantations)) state.plantations = []; if (!Array.isArray(state.arbres)) state.arbres = []; if (partiel.onboarded) $('#onboard').hidden = true; update(); state.week = keep; renderDetail(); markHeatSel(); majCloche(); },
   archives: a => TERR.cloud ? appliquerArchives(a) : null // la base en ligne ne contient que les archives de la Guyane
 };
 })();

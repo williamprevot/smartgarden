@@ -102,3 +102,12 @@ class Banc:
 
     def ouvrir(self, pg, *ids):
         pg.evaluate("(ids) => ids.forEach(i => { const d = document.getElementById(i); if (d) d.open = true; })", list(ids)); pg.wait_for_timeout(400)
+
+    def cultures(self, pg):
+        """Identifiants de toutes les cultures du menu « Légume ou fruit » de « Détails de mes fruits et légumes », dans l'ordre du menu."""
+        return pg.evaluate("() => [...document.querySelectorAll('#dCrop option')].map(o => o.value)")
+
+    def fiche(self, pg, culture, attente=120):
+        """Affiche la fiche d'une culture comme la personne : on la choisit dans le menu déroulant « Légume ou fruit »."""
+        pg.select_option('#dCrop', culture)
+        pg.wait_for_timeout(attente)

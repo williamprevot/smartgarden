@@ -1,0 +1,74 @@
+{
+  "id": "./",
+  "name": "SmartGarden : quoi planter en Guyane",
+  "short_name": "SmartGarden",
+  "description": "Aide à la décision pour les maraîchers de Guyane : quoi planter, quand, et où vendre la récolte, selon la météo réelle, El Niño, le carburant et les prix des marchés.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./?source=appli",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0D1310",
+  "theme_color": "#0D1310",
+  "categories": [
+    "productivity",
+    "business",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "img/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "img/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "img/captures/telephone-1.png",
+      "sizes": "1080x2340",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Les légumes à planter cette semaine et ce qu'ils rapportent"
+    },
+    {
+      "src": "img/captures/telephone-2.png",
+      "sizes": "1080x2340",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Le calendrier de l'année : la meilleure semaine pour chaque légume"
+    },
+    {
+      "src": "img/captures/telephone-3.png",
+      "sizes": "1080x2340",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Quand planter un légume et où le vendre"
+    },
+    {
+      "src": "img/captures/ordinateur-1.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "SmartGarden sur ordinateur"
+    }
+  ]
+}

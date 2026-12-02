@@ -7,12 +7,12 @@
   'use strict';
   const A = window.CMG && window.CMG.api, ROOT = document.getElementById('ferme');
   if (!A || !ROOT) return;
-  const {VERGER, CROP, SOLS, esc, nf0, nf1, nf2, MOISL, fd, fdy, isoDay, uid} = A;
+  const {VERGER, CROP, SOLS, esc, nf0, nf1, nf2, fd, fdy, isoDay, uid} = A;
   const S = () => A.state;
   const $ = s => ROOT.querySelector(s), $$ = s => [...ROOT.querySelectorAll(s)];
   const ACC = document.getElementById('accFerme');
   const AN = new Date().getFullYear();
-  const ui = {onglet: 'parc', choisi: false, couleur: 'recolte', echelle: true, arbre: null, parc: {}, grp: {}, vue: null, espRdt: '', ok: {}};
+  const ui = {onglet: 'parc', choisi: false, couleur: 'recolte', echelle: true, arbre: null, parc: {}, grp: {}, vue: null, espRdt: '', ok: {}, msg: {}};
 
   /* ---------- Géométrie : on travaille en mètres autour d'un point d'origine ---------- */
   const rad = d => d*Math.PI/180, M_LAT = 110574, M_LNG = 111320;
@@ -55,15 +55,37 @@
   const dire = (el, t, err) => { if (!el) return; el.textContent = t; el.className = 'msg' + (err ? ' err' : ''); };
   const maj = () => { A.save(); rendre(); };
 
-  /* ---------- Position GPS de l'appareil ---------- */
-  function gps(ok, cible){
+  /* ---------- Position GPS de l'appareil ----------
+     Le premier signal reçu vient souvent du Wi-Fi ou des antennes, avec 20 à 100 m d'erreur, surtout près d'une maison.
+     On écoute donc le GPS jusqu'à une précision correcte (but, en m) ou jusqu'à un temps maximum (max, en ms),
+     on garde le meilleur relevé et on annonce sa précision. Un seul relevé à la fois (évite le double clic). */
+  let gpsEnCours = false;
+  function gps(ok, cible, opt){
+    const o = Object.assign({but: 10, max: 12000}, opt);
     if (!navigator.geolocation) return dire(cible, 'Ce téléphone ne donne pas sa position. Tapez la latitude et la longitude.', true);
+    if (gpsEnCours) return;
+    gpsEnCours = true;
+    const marge = c => c && c.accuracy > 0 ? c.accuracy : 0; // 0 : précision inconnue
+    let meilleur = null, id = null, chrono = 0, fini = false;
+    const terminer = err => {
+      if (fini) return; fini = true; gpsEnCours = false; clearTimeout(chrono);
+      if (id != null) { try { navigator.geolocation.clearWatch(id); } catch(e){} }
+      if (!meilleur) return dire(cible, err && err.code === 1 ? 'La localisation est refusée pour ce site. Autorisez-la dans les réglages du téléphone, ou tapez la latitude et la longitude.' : 'Position introuvable. Sortez à l’air libre et réessayez, ou tapez la latitude et la longitude.', true);
+      const p = {lat: r6(meilleur.latitude), lng: r6(meilleur.longitude), prec: Math.round(marge(meilleur))};
+      dire(cible, p.prec ? `Position trouvée, à ${p.prec} m près.` : 'Position trouvée.'); ok(p);
+    };
     dire(cible, 'Recherche de votre position, restez immobile…');
-    navigator.geolocation.getCurrentPosition(
-      pos => { const p = {lat: r6(pos.coords.latitude), lng: r6(pos.coords.longitude), prec: Math.round(pos.coords.accuracy || 0)}; dire(cible, p.prec ? `Position trouvée, à ${p.prec} m près.` : 'Position trouvée.'); ok(p); },
-      () => dire(cible, 'Position introuvable. Autorisez la localisation pour ce site, ou tapez la latitude et la longitude.', true),
-      {enableHighAccuracy: true, timeout: 25000, maximumAge: 0});
+    try {
+      id = navigator.geolocation.watchPosition(pos => {
+        if (!meilleur || marge(pos.coords) <= marge(meilleur)) meilleur = pos.coords;
+        if (marge(meilleur) <= o.but) return terminer();
+        dire(cible, `Précision actuelle : ${Math.round(marge(meilleur))} m. J’attends un meilleur signal, restez immobile…`);
+      }, terminer, {enableHighAccuracy: true, maximumAge: 0, timeout: o.max + 3000});
+    } catch(e){ return terminer(e); }
+    chrono = setTimeout(terminer, o.max);
   }
+  const dist = (a, b) => { const q = enM(b, a); return Math.hypot(q.x, q.y); }; // distance en mètres entre deux points
+  const etendue = pl => { let m = 0; pl.forEach((a, i) => pl.slice(i + 1).forEach(b => { m = Math.max(m, dist(a, b)); })); return m; }; // plus grand écart entre deux coins
 
   /* ---------- Couleurs : rampes à une teinte validées en clair et en sombre (voir css/styles.css, .ferme) ---------- */
   const RAMP_R = ['var(--f-r1)', 'var(--f-r2)', 'var(--f-r3)', 'var(--f-r4)', 'var(--f-r5)'];
@@ -93,7 +115,6 @@
               col: a => { const g = ageA(a); if (g == null || g < 0) return 'var(--f-vide)'; const i = AGES.findIndex(c => g >= c[0] && g <= c[1]); return i >= 0 ? RAMP_A[i] : 'var(--f-vide)'; }};
     }
     const mx = Math.max(0, ...arbres.map(a => (lastProd(a) || {kg: 0}).kg)), pas = mx > 0 ? mx/5 : 1;
-    const fmt = v => nf0.format(Math.round(v*10)/10 === Math.round(v) ? Math.round(v) : v);
     return {leg: mx > 0 ? RAMP_R.map((c, i) => ({c, t: `${nf1.format(pas*i)} à ${nf1.format(pas*(i + 1))} kg`})).concat([{c: 'var(--f-vide)', t: 'Pas de récolte notée'}]) : [{c: 'var(--f-vide)', t: 'Pas de récolte notée'}],
             col: a => { const p = lastProd(a); if (!p || !(mx > 0)) return 'var(--f-vide)'; return RAMP_R[Math.min(4, Math.floor(p.kg/mx*5 - 1e-9))] || RAMP_R[0]; }};
   }
@@ -194,6 +215,23 @@
      PARCELLES
      ==================================================================================== */
   const val = (card, k) => { const i = card.querySelector(`[data-k="${k}"]`); return i ? i.value : ''; };
+  const noter = (P, m, t, err) => { ui.msg[P.id] = {t, err: !!err}; dire(m, t, err); }; // message gardé quand la carte est redessinée
+  function coin(P, p, m){ // ajoute un coin, si la position est crédible
+    const L = P.coins = P.coins || [], prev = L[L.length - 1], d = prev ? dist(prev, p) : null;
+    if (p.prec > 15) return noter(P, m, `Le GPS n’est pas assez précis ici (à ${p.prec} m près). Sortez à l’air libre, loin des murs et des arbres, attendez quelques secondes et réessayez. Vous pouvez aussi taper la latitude et la longitude du coin.`, true);
+    if (d != null && d < 2) return noter(P, m, `Ce point est à ${nf1.format(d)} m du coin précédent : vous n’avez pas changé de place. Marchez jusqu’au coin suivant, attendez quelques secondes, puis réessayez.`, true);
+    L.push(p.prec ? {lat: p.lat, lng: p.lng, prec: p.prec} : {lat: p.lat, lng: p.lng}); ui.parc[P.id] = true; ui.vue = null;
+    noter(P, m, `Coin ${L.length} ajouté${d != null ? `, à ${nf0.format(d)} m du coin précédent` : ''}${p.prec ? `, précision ${p.prec} m` : ''}.${p.prec > 8 ? ' Précision moyenne : restez à l’air libre pour les coins suivants.' : ''}`);
+    maj();
+  }
+  function bilanSurface(p, pl, ar, coins){ // surface du plan comparée à la surface notée, avec une alerte quand elle est absurde
+    const deCoins = coins.filter(okPos).length >= 3, trop = ar < 10 || ar < p.surface*.25; // moins de 10 m² : sous le minimum de l'appli
+    if (trop){
+      const e = deCoins ? Math.ceil(etendue(pl)) : 0;
+      return `<div class="f-alerte" role="alert"><p class="small"><b>Surface mesurée sur le plan : ${ar < 1 ? 'moins de 1 m²' : 'environ ' + nf0.format(ar) + ' m²'}, contre ${nf0.format(p.surface)} m² notés.</b> Cela ne ressemble pas à votre parcelle.${deCoins ? ` Vos coins tiennent tous dans ${nf0.format(Math.max(e, 1))} m : le GPS n’a sans doute pas vu que vous changiez de place, ou son signal était trop faible (près d’un mur, sous des arbres). Refaites le tour en vous arrêtant quelques secondes à chaque coin, à l’air libre, ou indiquez la longueur et la largeur au point 2.` : ' Vérifiez la longueur et la largeur, en mètres.'}</p>${deCoins ? '<button type="button" class="linkbtn danger" data-f="coin-clear">Retirer ces coins</button>' : ''}</div>`;
+    }
+    return `<p class="small">Surface mesurée sur le plan : environ <b>${nf0.format(ar)} m²</b>${Math.abs(ar/p.surface - 1) > .03 ? `, contre ${nf0.format(p.surface)} m² notés. <button type="button" class="linkbtn" data-f="surf-use" data-v="${Math.round(ar)}">Prendre ${nf0.format(Math.round(ar))} m²</button>` : ', comme la surface notée.'}</p>`;
+  }
   function carte(p){
     const pl = poly(p), ar = pl ? aire(pl) : null, c = p.centre || {}, r = p.rect || {}, coins = p.coins || [];
     const last = S().plantations.filter(x => x.parcelle === p.id && CROP[x.culture]).sort((a, b) => b.date.localeCompare(a.date))[0], nArb = S().arbres.filter(a => a.parcelle === p.id).length, cur = p.id === S().parcelle;
@@ -214,13 +252,14 @@
         <div class="locrow"><input data-k="long" type="number" min="1" step="1" inputmode="decimal" placeholder="Longueur en m" aria-label="Longueur en mètres" value="${r.long || ''}"><input data-k="larg" type="number" min="1" step="1" inputmode="decimal" placeholder="Largeur en m" aria-label="Largeur en mètres" value="${r.larg || ''}"><input data-k="cap" type="number" min="0" max="359" step="1" inputmode="numeric" placeholder="Direction en °" aria-label="Direction du grand côté en degrés" value="${r.cap != null ? r.cap : ''}"></div>
         <button type="button" class="btn ghost" data-f="rect-save">Enregistrer le rectangle</button>
         <details class="act"><summary>Forme irrégulière : relever les coins ${coins.length ? `(${coins.length})` : ''}</summary>
-          <p class="small muted">Placez-vous à un coin, touchez « Ajouter ce coin », puis passez au suivant en faisant le tour. Avec trois coins ou plus, ils remplacent le rectangle.</p>
-          ${coins.length ? `<ol class="small f-coins">${coins.map((q, i) => `<li>${q.lat}, ${q.lng} <button type="button" class="linkbtn danger" data-f="coin-del" data-i="${i}">Retirer</button></li>`).join('')}</ol>` : ''}
+          <p class="small muted">Placez-vous à un coin, à l’air libre, touchez « Ajouter ce coin » et restez immobile quelques secondes. Puis marchez jusqu’au coin suivant, en faisant le tour. Avec trois coins ou plus, ils remplacent le rectangle.</p>
+          ${coins.length ? `<ol class="small f-coins">${coins.map((q, i) => { const d = i ? dist(coins[i - 1], q) : null, det = [q.prec ? `précision ${q.prec} m` : '', d != null && isFinite(d) ? `à ${nf0.format(d)} m du coin ${i}` : ''].filter(Boolean).join(', ');
+            return `<li>${q.lat}, ${q.lng}${det ? ` <span class="muted">(${det})</span>` : ''} <button type="button" class="linkbtn danger" data-f="coin-del" data-i="${i}">Retirer</button></li>`; }).join('')}</ol>` : ''}
           <div class="locrow"><input data-k="clat" inputmode="decimal" placeholder="Latitude du coin" aria-label="Latitude du coin"><input data-k="clng" inputmode="decimal" placeholder="Longitude du coin" aria-label="Longitude du coin"></div>
           <div class="row-btns"><button type="button" class="btn ghost" data-f="coin-gps">Ajouter ce coin (ma position)</button><button type="button" class="btn ghost" data-f="coin-add">Ajouter les valeurs tapées</button>${coins.length ? '<button type="button" class="linkbtn danger" data-f="coin-clear">Tout retirer</button>' : ''}</div>
         </details>
-        ${ar ? `<p class="small">Surface mesurée sur le plan : environ <b>${nf0.format(ar)} m²</b>${Math.abs(ar/p.surface - 1) > .03 ? `, contre ${nf0.format(p.surface)} m² notés. <button type="button" class="linkbtn" data-f="surf-use" data-v="${Math.round(ar)}">Prendre ${nf0.format(Math.round(ar))} m²</button>` : ', comme la surface notée.'}</p>` : ''}
-        <div class="msg" data-m role="status"></div>
+        ${ar ? bilanSurface(p, pl, ar, coins) : ''}
+        <div class="msg${ui.msg[p.id] && ui.msg[p.id].err ? ' err' : ''}" data-m role="status">${ui.msg[p.id] ? esc(ui.msg[p.id].t) : ''}</div>
         <div class="f-sup"><button type="button" class="linkbtn danger" data-f="delp">Supprimer la parcelle</button>${nArb ? `<span class="small muted">Ses ${nf0.format(nArb)} arbre${nArb > 1 ? 's' : ''} sont gardés, sans parcelle.</span>` : ''}</div>
       </div></details>`;
   }
@@ -436,6 +475,7 @@
     const b = e.target.closest('[data-f]'); if (!b) return;
     const f = b.dataset.f, card = b.closest('.f-card'), P = card && S().parcelles.find(q => q.id === card.dataset.id), m = card && card.querySelector('[data-m]');
     const confirmer = txt => { if (b.dataset.ok === '1') return true; b.dataset.ok = '1'; b.dataset.txt = b.textContent; b.textContent = txt; return false; };
+    if (P) delete ui.msg[P.id]; // le message de l'action précédente n'a plus lieu d'être
     if (f === 'onglet'){ ui.onglet = b.dataset.v; ui.choisi = true; rendre(); }
     else if (f === 'zoom'){ if (geo) zoomer(+b.dataset.v, geo.W/2, geo.H/2); }
     else if (f === 'fit'){ ui.vue = null; dessiner(); }
@@ -448,9 +488,9 @@
       if (!(lo > 0 && la > 0)) return dire(m, 'Indiquez la longueur et la largeur en mètres.', true);
       if (!okPos(P.centre)) return dire(m, 'Placez d’abord la parcelle (étape 1), le rectangle se dessine autour de ce point.', true);
       P.rect = {long: lo, larg: la, cap: ((cap % 360) + 360) % 360}; ui.vue = null; maj(); }
-    else if (P && f === 'coin-gps') gps(p => { (P.coins = P.coins || []).push({lat: p.lat, lng: p.lng}); ui.parc[P.id] = true; ui.vue = null; maj(); }, m);
+    else if (P && f === 'coin-gps') gps(p => coin(P, p, m), m, {but: 6, max: 15000});
     else if (P && f === 'coin-add'){ const c = {lat: num(val(card, 'clat')), lng: num(val(card, 'clng'))}; if (!okPos(c)) return dire(m, 'Latitude ou longitude du coin invalide.', true);
-      (P.coins = P.coins || []).push({lat: r6(c.lat), lng: r6(c.lng)}); ui.parc[P.id] = true; ui.vue = null; maj(); }
+      coin(P, {lat: r6(c.lat), lng: r6(c.lng)}, m); }
     else if (P && f === 'coin-del'){ (P.coins || []).splice(+b.dataset.i, 1); ui.vue = null; maj(); }
     else if (P && f === 'coin-clear'){ P.coins = []; ui.vue = null; maj(); }
     else if (P && f === 'parc-save'){ const nom = val(card, 'nom').trim(), su = num(val(card, 'surf')), ba = +val(card, 'basse');

@@ -12,23 +12,35 @@
   const marquerVu = () => { try { localStorage.setItem(CLE, '1'); } catch(e){} };
   const pro = f => PRO.actif && !PRO.a(f) ? ' Cette rubrique fait partie de SmartGarden Pro.' : '';
 
+  /* Chaque étape : une phrase courte, puis des puces (badges) qui résument l'essentiel */
   const ETAPES = [
     {sel: '#settings > summary', titre: 'Vos réglages',
-     texte: () => 'Ici, l’appli retient votre lieu, votre façon de cultiver, votre surface et votre véhicule. Tous les gains sont calculés pour votre ferme. Touchez « Modifier » pour les changer quand vous voulez.'},
-    {sel: '#recoList .rcard', titre: 'Ce qu’il faut planter cette semaine',
-     texte: () => 'Chaque carte est un légume qui rapporte cette semaine. Le gros chiffre vert est le gain estimé pour votre surface. Dessous, vous voyez quand récolter et où vendre.' + (PRO.actif && !PRO.a('detail_culture') ? ' Le détail de chaque légume fait partie de SmartGarden Pro.' : ' Touchez une carte pour tout savoir sur ce légume.')},
+     texte: () => 'L’appli calcule tous les gains pour votre ferme.',
+     puces: ['Votre lieu', 'Votre surface', 'Votre façon de cultiver', 'Votre véhicule']},
+    {sel: '#recoList .rcard', titre: 'Quoi planter cette semaine',
+     texte: () => 'Chaque carte est un légume qui rapporte.' + (PRO.actif && !PRO.a('detail_culture') ? ' Le détail fait partie de SmartGarden Pro.' : ' Touchez-la pour tout savoir.'),
+     puces: ['Gros chiffre vert : votre gain', 'Quand récolter', 'Où vendre']},
     {sel: '#tri', titre: 'Classer les légumes',
-     texte: () => '« Plus gros gain » met en tête les légumes qui rapportent le plus. « Moins de concurrence » met en tête ceux qui se vendent mieux parce qu’il y en a peu sur le marché au moment de la récolte.' + (PRO.actif && !PRO.a('tri_concurrence') ? ' Ce second classement fait partie de SmartGarden Pro.' : '')},
+     texte: () => 'Choisissez ce qui passe en premier.' + (PRO.actif && !PRO.a('tri_concurrence') ? ' Le second classement fait partie de SmartGarden Pro.' : ''),
+     puces: ['Plus gros gain', 'Moins de concurrence']},
+    {sel: '#cloche', titre: 'La cloche',
+     texte: () => 'Elle vous dit chaque semaine quoi planter et quoi récolter.',
+     puces: ['Démarrez votre plan', 'Un chiffre rouge = à faire', 'Touchez « Fait » une fois terminé']},
     {sel: 'nav.quick', titre: 'Les quatre rubriques',
-     texte: () => 'Quoi planter, Où vendre, Mon plan et En savoir plus. Touchez-en une pour y aller directement.'},
+     texte: () => 'Touchez-en une pour y aller directement.',
+     puces: ['Quoi planter', 'Fruits et légumes', 'Où vendre', 'En savoir plus']},
+    {sel: '#fiches > .block-head', titre: 'Détails de mes fruits et légumes',
+     texte: () => 'Choisissez une culture dans le menu.' + pro('detail_culture'),
+     puces: ['Fiche d’identité', 'Quand planter', 'Ce qu’elle rapporte', 'Tous les chiffres', 'Voisins et rotation']},
     {sel: '#vendre > .block-head', titre: 'Où vendre',
-     texte: () => 'Pour un légume, l’appli compare les marchés et vous montre ce qu’il vous reste par kilo, une fois le carburant, l’usure du véhicule et la place payés.' + pro('marches')},
-    {sel: '#planAn > .block-head', titre: 'Mon plan de l’année',
-     texte: () => 'Que planter, où et quand pendant douze mois, planche par planche, en alternant les familles de légumes et en étalant les récoltes.' + pro('plan_annuel')},
+     texte: () => 'Les marchés comparés pour la culture choisie, une fois carburant et place payés.' + pro('marches'),
+     puces: ['Reste par kilo', 'Distance', 'Prix relevés']},
     {sel: '#plus > h2', titre: 'En savoir plus',
-     texte: () => 'Planter un légume ou un fruit en détail, le calendrier annuel des plantations, le climat et la méthode de calcul. Et Ma ferme : vos parcelles, vos cultures, vos arbres, vos récoltes et vos ventes. L’appli ajuste ses prévisions à votre ferme.' + pro('ferme')},
+     texte: () => 'Votre plan de l’année défile semaine par semaine.' + (pro('plan_annuel') || pro('ferme')),
+     puces: ['Mon plan de l’année', 'Calendrier annuel', 'Climat', 'Ma ferme', 'À propos, en bas de page']},
     {sel: null, titre: 'Bon à savoir',
-     texte: () => 'Les gains sont des estimations pour comparer des dates et des marchés, pas une promesse de revenu. Variez vos légumes et étalez vos semis : si tout le monde plante la même chose, le prix baisse. Vous pouvez revoir cette visite dans les réglages.'}
+     texte: () => 'Les gains sont des estimations, pas une promesse de revenu.',
+     puces: ['Variez vos légumes', 'Étalez vos semis', 'Visite à revoir dans les réglages']}
   ];
 
   let racine = null, etapes = [], i = 0, ouvert = false, retour = null, raf = 0;
@@ -39,7 +51,7 @@
     racine.innerHTML = `<div class="tour-fond"></div><div class="tour-anneau" hidden></div>
       <div class="tour-carte" role="dialog" aria-modal="true" aria-labelledby="tourT" aria-describedby="tourX" tabindex="-1">
         <div class="tour-etape" id="tourN"></div>
-        <h2 id="tourT"></h2><p id="tourX"></p>
+        <h2 id="tourT"></h2><p id="tourX"></p><div class="bd-row tour-puces" id="tourP"></div>
         <div class="tour-nav"><button type="button" class="linkbtn" id="tourPasser">Passer la visite</button><span class="tour-grow"></span>
           <button type="button" class="btn ghost" id="tourPrec">Précédent</button><button type="button" class="btn" id="tourSuiv">Suivant</button></div>
       </div>`;
@@ -80,6 +92,7 @@
     const e = etapes[i], el = e.sel ? $(e.sel) : null;
     $('#tourN').textContent = `${i + 1} sur ${etapes.length}`;
     $('#tourT').textContent = e.titre; $('#tourX').textContent = e.texte();
+    $('#tourP').replaceChildren(...(e.puces || []).map(t => { const b = document.createElement('span'); b.className = 'bd'; b.textContent = t; return b; }));
     $('#tourPrec').hidden = i === 0;
     $('#tourSuiv').textContent = i === etapes.length - 1 ? 'Terminer' : 'Suivant';
     $('#tourPasser').hidden = i === etapes.length - 1;

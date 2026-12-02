@@ -1,0 +1,1639 @@
+{
+ "version": 1,
+ "source": "DAAF Guadeloupe : mercuriales du marché de Gourdeliane, prix producteurs moyens mensuels (tableau du 16 septembre 2026, lu via Karibinfo)",
+ "maj": "2026-12-01",
+ "unite": "€/kg",
+ "notes": "Prix producteurs, ventes en gros, relevés avant l'ouverture du marché du mercredi et pondérés par les volumes : ce ne sont pas des prix de détail, donc pas de coefficient gros/détail à appliquer. Un relevé par mois et par produit (daté du 15), sauf septembre 2026, provisoire (daté du 16). 13 mois d'historique seulement. Produits suivis : 22 sur ~60 cultures de l'appli.",
+ "marches": {
+  "gourdeliane": "Marché de Gourdeliane (prix producteurs)"
+ },
+ "correspondance": {
+  "ananas": "Ananas",
+  "citron": "Citron vert",
+  "mangue": "Mangue greffee",
+  "maracudja": "Maracudja",
+  "pitaya": "Pitaya",
+  "aubergine": "Aubergine",
+  "banane_cuire": "Banane plantain",
+  "chou": "Chou pomme",
+  "christophine": "Christophine",
+  "cive": "Cive",
+  "concombre": "Concombre",
+  "giraumon": "Giraumon",
+  "melon": "Melon",
+  "navet": "Navet",
+  "pasteque": "Pasteque",
+  "laitue": "Salade",
+  "tomate": "Tomate",
+  "persil": "Persil",
+  "piment": "Piment fort",
+  "piment_veg": "Piment vegetarien",
+  "igname": "Igname",
+  "patate": "Patate douce"
+ },
+ "releves": [
+  {
+   "date": "2025-09-15",
+   "produit": "ananas",
+   "prix": 2.4,
+   "daaf": "Ananas"
+  },
+  {
+   "date": "2025-09-15",
+   "produit": "aubergine",
+   "prix": 1.24,
+   "daaf": "Aubergine"
+  },
+  {
+   "date": "2025-09-15",
+   "produit": "banane_cuire",
+   "prix": 1.25,
+   "daaf": "Banane plantain"
+  },
+  {
+   "date": "2025-09-15",
+   "produit": "chou",
+   "prix": 1.25,
+   "daaf": "Chou pomme"
+  },
+  {
+   "date": "2025-09-15",
+   "produit": "christophine",
+   "prix": 3.06,
+   "daaf": "Christophine"
+  },
+  {
+   "date": "2025-09-15",
+   "produit": "citron",
+   "prix": 2.5,
+   "daaf": "Citron vert"
+  },
+  {
+   "date": "2025-09-15",
+   "produit": "cive",
+   "prix": 5.02,
+   "daaf": "Cive"
+  },
+  {
+   "date": "2025-09-15",
+   "produit": "concombre",
+   "prix": 1.57,
+   "daaf": "Concombre"
+  },
+  {
+   "date": "2025-09-15",
+   "produit": "giraumon",
+   "prix": 1.33,
+   "daaf": "Giraumon"
+  },
+  {
+   "date": "2025-09-15",
+   "produit": "igname",
+   "prix": 2.83,
+   "daaf": "Igname"
+  },
+  {
+   "date": "2025-09-15",
+   "produit": "laitue",
+   "prix": 3.44,
+   "daaf": "Salade"
+  },
+  {
+   "date": "2025-09-15",
+   "produit": "mangue",
+   "prix": 3,
+   "daaf": "Mangue greffee"
+  },
+  {
+   "date": "2025-09-15",
+   "produit": "maracudja",
+   "prix": 6.41,
+   "daaf": "Maracudja"
+  },
+  {
+   "date": "2025-09-15",
+   "produit": "navet",
+   "prix": 2.59,
+   "daaf": "Navet"
+  },
+  {
+   "date": "2025-09-15",
+   "produit": "pasteque",
+   "prix": 1.13,
+   "daaf": "Pasteque"
+  },
+  {
+   "date": "2025-09-15",
+   "produit": "patate",
+   "prix": 1.5,
+   "daaf": "Patate douce"
+  },
+  {
+   "date": "2025-09-15",
+   "produit": "persil",
+   "prix": 11.89,
+   "daaf": "Persil"
+  },
+  {
+   "date": "2025-09-15",
+   "produit": "piment",
+   "prix": 6.86,
+   "daaf": "Piment fort"
+  },
+  {
+   "date": "2025-09-15",
+   "produit": "piment_veg",
+   "prix": 5.84,
+   "daaf": "Piment vegetarien"
+  },
+  {
+   "date": "2025-09-15",
+   "produit": "pitaya",
+   "prix": 6,
+   "daaf": "Pitaya"
+  },
+  {
+   "date": "2025-09-15",
+   "produit": "tomate",
+   "prix": 4.41,
+   "daaf": "Tomate"
+  },
+  {
+   "date": "2025-10-15",
+   "produit": "ananas",
+   "prix": 2.06,
+   "daaf": "Ananas"
+  },
+  {
+   "date": "2025-10-15",
+   "produit": "aubergine",
+   "prix": 1.15,
+   "daaf": "Aubergine"
+  },
+  {
+   "date": "2025-10-15",
+   "produit": "banane_cuire",
+   "prix": 1.25,
+   "daaf": "Banane plantain"
+  },
+  {
+   "date": "2025-10-15",
+   "produit": "chou",
+   "prix": 1.99,
+   "daaf": "Chou pomme"
+  },
+  {
+   "date": "2025-10-15",
+   "produit": "christophine",
+   "prix": 1.85,
+   "daaf": "Christophine"
+  },
+  {
+   "date": "2025-10-15",
+   "produit": "citron",
+   "prix": 3.05,
+   "daaf": "Citron vert"
+  },
+  {
+   "date": "2025-10-15",
+   "produit": "cive",
+   "prix": 8.07,
+   "daaf": "Cive"
+  },
+  {
+   "date": "2025-10-15",
+   "produit": "concombre",
+   "prix": 1.65,
+   "daaf": "Concombre"
+  },
+  {
+   "date": "2025-10-15",
+   "produit": "giraumon",
+   "prix": 1.11,
+   "daaf": "Giraumon"
+  },
+  {
+   "date": "2025-10-15",
+   "produit": "igname",
+   "prix": 2.99,
+   "daaf": "Igname"
+  },
+  {
+   "date": "2025-10-15",
+   "produit": "laitue",
+   "prix": 5.73,
+   "daaf": "Salade"
+  },
+  {
+   "date": "2025-10-15",
+   "produit": "maracudja",
+   "prix": 6.82,
+   "daaf": "Maracudja"
+  },
+  {
+   "date": "2025-10-15",
+   "produit": "navet",
+   "prix": 2.6,
+   "daaf": "Navet"
+  },
+  {
+   "date": "2025-10-15",
+   "produit": "pasteque",
+   "prix": 1.38,
+   "daaf": "Pasteque"
+  },
+  {
+   "date": "2025-10-15",
+   "produit": "patate",
+   "prix": 1.4,
+   "daaf": "Patate douce"
+  },
+  {
+   "date": "2025-10-15",
+   "produit": "persil",
+   "prix": 13.64,
+   "daaf": "Persil"
+  },
+  {
+   "date": "2025-10-15",
+   "produit": "piment",
+   "prix": 5.78,
+   "daaf": "Piment fort"
+  },
+  {
+   "date": "2025-10-15",
+   "produit": "piment_veg",
+   "prix": 6.7,
+   "daaf": "Piment vegetarien"
+  },
+  {
+   "date": "2025-10-15",
+   "produit": "pitaya",
+   "prix": 6,
+   "daaf": "Pitaya"
+  },
+  {
+   "date": "2025-10-15",
+   "produit": "tomate",
+   "prix": 4.92,
+   "daaf": "Tomate"
+  },
+  {
+   "date": "2025-11-15",
+   "produit": "ananas",
+   "prix": 2.07,
+   "daaf": "Ananas"
+  },
+  {
+   "date": "2025-11-15",
+   "produit": "aubergine",
+   "prix": 1.99,
+   "daaf": "Aubergine"
+  },
+  {
+   "date": "2025-11-15",
+   "produit": "banane_cuire",
+   "prix": 1.27,
+   "daaf": "Banane plantain"
+  },
+  {
+   "date": "2025-11-15",
+   "produit": "chou",
+   "prix": 1.89,
+   "daaf": "Chou pomme"
+  },
+  {
+   "date": "2025-11-15",
+   "produit": "christophine",
+   "prix": 1.4,
+   "daaf": "Christophine"
+  },
+  {
+   "date": "2025-11-15",
+   "produit": "citron",
+   "prix": 2.56,
+   "daaf": "Citron vert"
+  },
+  {
+   "date": "2025-11-15",
+   "produit": "cive",
+   "prix": 11.3,
+   "daaf": "Cive"
+  },
+  {
+   "date": "2025-11-15",
+   "produit": "concombre",
+   "prix": 1.27,
+   "daaf": "Concombre"
+  },
+  {
+   "date": "2025-11-15",
+   "produit": "giraumon",
+   "prix": 1.09,
+   "daaf": "Giraumon"
+  },
+  {
+   "date": "2025-11-15",
+   "produit": "igname",
+   "prix": 2.95,
+   "daaf": "Igname"
+  },
+  {
+   "date": "2025-11-15",
+   "produit": "laitue",
+   "prix": 3.18,
+   "daaf": "Salade"
+  },
+  {
+   "date": "2025-11-15",
+   "produit": "mangue",
+   "prix": 4.21,
+   "daaf": "Mangue greffee"
+  },
+  {
+   "date": "2025-11-15",
+   "produit": "maracudja",
+   "prix": 6.92,
+   "daaf": "Maracudja"
+  },
+  {
+   "date": "2025-11-15",
+   "produit": "navet",
+   "prix": 1.69,
+   "daaf": "Navet"
+  },
+  {
+   "date": "2025-11-15",
+   "produit": "pasteque",
+   "prix": 1.7,
+   "daaf": "Pasteque"
+  },
+  {
+   "date": "2025-11-15",
+   "produit": "patate",
+   "prix": 1.47,
+   "daaf": "Patate douce"
+  },
+  {
+   "date": "2025-11-15",
+   "produit": "persil",
+   "prix": 16.38,
+   "daaf": "Persil"
+  },
+  {
+   "date": "2025-11-15",
+   "produit": "piment",
+   "prix": 8.68,
+   "daaf": "Piment fort"
+  },
+  {
+   "date": "2025-11-15",
+   "produit": "piment_veg",
+   "prix": 6.53,
+   "daaf": "Piment vegetarien"
+  },
+  {
+   "date": "2025-11-15",
+   "produit": "tomate",
+   "prix": 5.56,
+   "daaf": "Tomate"
+  },
+  {
+   "date": "2025-12-15",
+   "produit": "ananas",
+   "prix": 2.46,
+   "daaf": "Ananas"
+  },
+  {
+   "date": "2025-12-15",
+   "produit": "aubergine",
+   "prix": 2.52,
+   "daaf": "Aubergine"
+  },
+  {
+   "date": "2025-12-15",
+   "produit": "banane_cuire",
+   "prix": 1.46,
+   "daaf": "Banane plantain"
+  },
+  {
+   "date": "2025-12-15",
+   "produit": "chou",
+   "prix": 0.92,
+   "daaf": "Chou pomme"
+  },
+  {
+   "date": "2025-12-15",
+   "produit": "christophine",
+   "prix": 1.47,
+   "daaf": "Christophine"
+  },
+  {
+   "date": "2025-12-15",
+   "produit": "citron",
+   "prix": 2.91,
+   "daaf": "Citron vert"
+  },
+  {
+   "date": "2025-12-15",
+   "produit": "cive",
+   "prix": 7.56,
+   "daaf": "Cive"
+  },
+  {
+   "date": "2025-12-15",
+   "produit": "concombre",
+   "prix": 0.76,
+   "daaf": "Concombre"
+  },
+  {
+   "date": "2025-12-15",
+   "produit": "giraumon",
+   "prix": 1.16,
+   "daaf": "Giraumon"
+  },
+  {
+   "date": "2025-12-15",
+   "produit": "igname",
+   "prix": 2.93,
+   "daaf": "Igname"
+  },
+  {
+   "date": "2025-12-15",
+   "produit": "laitue",
+   "prix": 2.08,
+   "daaf": "Salade"
+  },
+  {
+   "date": "2025-12-15",
+   "produit": "mangue",
+   "prix": 4.2,
+   "daaf": "Mangue greffee"
+  },
+  {
+   "date": "2025-12-15",
+   "produit": "maracudja",
+   "prix": 6.6,
+   "daaf": "Maracudja"
+  },
+  {
+   "date": "2025-12-15",
+   "produit": "navet",
+   "prix": 1.48,
+   "daaf": "Navet"
+  },
+  {
+   "date": "2025-12-15",
+   "produit": "pasteque",
+   "prix": 1.9,
+   "daaf": "Pasteque"
+  },
+  {
+   "date": "2025-12-15",
+   "produit": "patate",
+   "prix": 1.52,
+   "daaf": "Patate douce"
+  },
+  {
+   "date": "2025-12-15",
+   "produit": "persil",
+   "prix": 14.27,
+   "daaf": "Persil"
+  },
+  {
+   "date": "2025-12-15",
+   "produit": "piment",
+   "prix": 13.93,
+   "daaf": "Piment fort"
+  },
+  {
+   "date": "2025-12-15",
+   "produit": "piment_veg",
+   "prix": 8.51,
+   "daaf": "Piment vegetarien"
+  },
+  {
+   "date": "2025-12-15",
+   "produit": "tomate",
+   "prix": 4.04,
+   "daaf": "Tomate"
+  },
+  {
+   "date": "2026-01-15",
+   "produit": "ananas",
+   "prix": 2.5,
+   "daaf": "Ananas"
+  },
+  {
+   "date": "2026-01-15",
+   "produit": "aubergine",
+   "prix": 2.44,
+   "daaf": "Aubergine"
+  },
+  {
+   "date": "2026-01-15",
+   "produit": "banane_cuire",
+   "prix": 1.5,
+   "daaf": "Banane plantain"
+  },
+  {
+   "date": "2026-01-15",
+   "produit": "chou",
+   "prix": 0.82,
+   "daaf": "Chou pomme"
+  },
+  {
+   "date": "2026-01-15",
+   "produit": "christophine",
+   "prix": 1.47,
+   "daaf": "Christophine"
+  },
+  {
+   "date": "2026-01-15",
+   "produit": "citron",
+   "prix": 3.75,
+   "daaf": "Citron vert"
+  },
+  {
+   "date": "2026-01-15",
+   "produit": "cive",
+   "prix": 5.7,
+   "daaf": "Cive"
+  },
+  {
+   "date": "2026-01-15",
+   "produit": "concombre",
+   "prix": 1.56,
+   "daaf": "Concombre"
+  },
+  {
+   "date": "2026-01-15",
+   "produit": "giraumon",
+   "prix": 1.18,
+   "daaf": "Giraumon"
+  },
+  {
+   "date": "2026-01-15",
+   "produit": "igname",
+   "prix": 2.66,
+   "daaf": "Igname"
+  },
+  {
+   "date": "2026-01-15",
+   "produit": "laitue",
+   "prix": 1.89,
+   "daaf": "Salade"
+  },
+  {
+   "date": "2026-01-15",
+   "produit": "mangue",
+   "prix": 4,
+   "daaf": "Mangue greffee"
+  },
+  {
+   "date": "2026-01-15",
+   "produit": "maracudja",
+   "prix": 5.28,
+   "daaf": "Maracudja"
+  },
+  {
+   "date": "2026-01-15",
+   "produit": "navet",
+   "prix": 1.33,
+   "daaf": "Navet"
+  },
+  {
+   "date": "2026-01-15",
+   "produit": "pasteque",
+   "prix": 2.02,
+   "daaf": "Pasteque"
+  },
+  {
+   "date": "2026-01-15",
+   "produit": "patate",
+   "prix": 1.56,
+   "daaf": "Patate douce"
+  },
+  {
+   "date": "2026-01-15",
+   "produit": "persil",
+   "prix": 11.41,
+   "daaf": "Persil"
+  },
+  {
+   "date": "2026-01-15",
+   "produit": "piment",
+   "prix": 6.93,
+   "daaf": "Piment fort"
+  },
+  {
+   "date": "2026-01-15",
+   "produit": "piment_veg",
+   "prix": 6.25,
+   "daaf": "Piment vegetarien"
+  },
+  {
+   "date": "2026-01-15",
+   "produit": "tomate",
+   "prix": 2.63,
+   "daaf": "Tomate"
+  },
+  {
+   "date": "2026-02-15",
+   "produit": "ananas",
+   "prix": 2.5,
+   "daaf": "Ananas"
+  },
+  {
+   "date": "2026-02-15",
+   "produit": "aubergine",
+   "prix": 2.56,
+   "daaf": "Aubergine"
+  },
+  {
+   "date": "2026-02-15",
+   "produit": "banane_cuire",
+   "prix": 2.16,
+   "daaf": "Banane plantain"
+  },
+  {
+   "date": "2026-02-15",
+   "produit": "chou",
+   "prix": 0.77,
+   "daaf": "Chou pomme"
+  },
+  {
+   "date": "2026-02-15",
+   "produit": "christophine",
+   "prix": 1.18,
+   "daaf": "Christophine"
+  },
+  {
+   "date": "2026-02-15",
+   "produit": "citron",
+   "prix": 3,
+   "daaf": "Citron vert"
+  },
+  {
+   "date": "2026-02-15",
+   "produit": "cive",
+   "prix": 7.01,
+   "daaf": "Cive"
+  },
+  {
+   "date": "2026-02-15",
+   "produit": "concombre",
+   "prix": 1.51,
+   "daaf": "Concombre"
+  },
+  {
+   "date": "2026-02-15",
+   "produit": "giraumon",
+   "prix": 1.01,
+   "daaf": "Giraumon"
+  },
+  {
+   "date": "2026-02-15",
+   "produit": "igname",
+   "prix": 2.7,
+   "daaf": "Igname"
+  },
+  {
+   "date": "2026-02-15",
+   "produit": "laitue",
+   "prix": 4.92,
+   "daaf": "Salade"
+  },
+  {
+   "date": "2026-02-15",
+   "produit": "mangue",
+   "prix": 3.34,
+   "daaf": "Mangue greffee"
+  },
+  {
+   "date": "2026-02-15",
+   "produit": "maracudja",
+   "prix": 5,
+   "daaf": "Maracudja"
+  },
+  {
+   "date": "2026-02-15",
+   "produit": "navet",
+   "prix": 2,
+   "daaf": "Navet"
+  },
+  {
+   "date": "2026-02-15",
+   "produit": "pasteque",
+   "prix": 1.81,
+   "daaf": "Pasteque"
+  },
+  {
+   "date": "2026-02-15",
+   "produit": "patate",
+   "prix": 1.52,
+   "daaf": "Patate douce"
+  },
+  {
+   "date": "2026-02-15",
+   "produit": "persil",
+   "prix": 9.59,
+   "daaf": "Persil"
+  },
+  {
+   "date": "2026-02-15",
+   "produit": "piment",
+   "prix": 6.47,
+   "daaf": "Piment fort"
+  },
+  {
+   "date": "2026-02-15",
+   "produit": "piment_veg",
+   "prix": 6.31,
+   "daaf": "Piment vegetarien"
+  },
+  {
+   "date": "2026-02-15",
+   "produit": "tomate",
+   "prix": 1.85,
+   "daaf": "Tomate"
+  },
+  {
+   "date": "2026-03-15",
+   "produit": "ananas",
+   "prix": 2.71,
+   "daaf": "Ananas"
+  },
+  {
+   "date": "2026-03-15",
+   "produit": "aubergine",
+   "prix": 1.72,
+   "daaf": "Aubergine"
+  },
+  {
+   "date": "2026-03-15",
+   "produit": "banane_cuire",
+   "prix": 2.26,
+   "daaf": "Banane plantain"
+  },
+  {
+   "date": "2026-03-15",
+   "produit": "chou",
+   "prix": 0.7,
+   "daaf": "Chou pomme"
+  },
+  {
+   "date": "2026-03-15",
+   "produit": "christophine",
+   "prix": 1.41,
+   "daaf": "Christophine"
+  },
+  {
+   "date": "2026-03-15",
+   "produit": "cive",
+   "prix": 7.03,
+   "daaf": "Cive"
+  },
+  {
+   "date": "2026-03-15",
+   "produit": "concombre",
+   "prix": 0.71,
+   "daaf": "Concombre"
+  },
+  {
+   "date": "2026-03-15",
+   "produit": "giraumon",
+   "prix": 1,
+   "daaf": "Giraumon"
+  },
+  {
+   "date": "2026-03-15",
+   "produit": "igname",
+   "prix": 2.8,
+   "daaf": "Igname"
+  },
+  {
+   "date": "2026-03-15",
+   "produit": "laitue",
+   "prix": 2.74,
+   "daaf": "Salade"
+  },
+  {
+   "date": "2026-03-15",
+   "produit": "maracudja",
+   "prix": 9.13,
+   "daaf": "Maracudja"
+  },
+  {
+   "date": "2026-03-15",
+   "produit": "melon",
+   "prix": 2.3,
+   "daaf": "Melon"
+  },
+  {
+   "date": "2026-03-15",
+   "produit": "navet",
+   "prix": 1.46,
+   "daaf": "Navet"
+  },
+  {
+   "date": "2026-03-15",
+   "produit": "pasteque",
+   "prix": 2,
+   "daaf": "Pasteque"
+  },
+  {
+   "date": "2026-03-15",
+   "produit": "patate",
+   "prix": 1.55,
+   "daaf": "Patate douce"
+  },
+  {
+   "date": "2026-03-15",
+   "produit": "persil",
+   "prix": 8.69,
+   "daaf": "Persil"
+  },
+  {
+   "date": "2026-03-15",
+   "produit": "piment",
+   "prix": 5.58,
+   "daaf": "Piment fort"
+  },
+  {
+   "date": "2026-03-15",
+   "produit": "piment_veg",
+   "prix": 5.08,
+   "daaf": "Piment vegetarien"
+  },
+  {
+   "date": "2026-03-15",
+   "produit": "tomate",
+   "prix": 1.85,
+   "daaf": "Tomate"
+  },
+  {
+   "date": "2026-04-15",
+   "produit": "ananas",
+   "prix": 2.5,
+   "daaf": "Ananas"
+  },
+  {
+   "date": "2026-04-15",
+   "produit": "aubergine",
+   "prix": 1.27,
+   "daaf": "Aubergine"
+  },
+  {
+   "date": "2026-04-15",
+   "produit": "banane_cuire",
+   "prix": 1.93,
+   "daaf": "Banane plantain"
+  },
+  {
+   "date": "2026-04-15",
+   "produit": "chou",
+   "prix": 1.21,
+   "daaf": "Chou pomme"
+  },
+  {
+   "date": "2026-04-15",
+   "produit": "christophine",
+   "prix": 1.47,
+   "daaf": "Christophine"
+  },
+  {
+   "date": "2026-04-15",
+   "produit": "citron",
+   "prix": 4.39,
+   "daaf": "Citron vert"
+  },
+  {
+   "date": "2026-04-15",
+   "produit": "cive",
+   "prix": 5.61,
+   "daaf": "Cive"
+  },
+  {
+   "date": "2026-04-15",
+   "produit": "concombre",
+   "prix": 0.85,
+   "daaf": "Concombre"
+  },
+  {
+   "date": "2026-04-15",
+   "produit": "giraumon",
+   "prix": 1.06,
+   "daaf": "Giraumon"
+  },
+  {
+   "date": "2026-04-15",
+   "produit": "igname",
+   "prix": 3.28,
+   "daaf": "Igname"
+  },
+  {
+   "date": "2026-04-15",
+   "produit": "laitue",
+   "prix": 1.5,
+   "daaf": "Salade"
+  },
+  {
+   "date": "2026-04-15",
+   "produit": "mangue",
+   "prix": 2.12,
+   "daaf": "Mangue greffee"
+  },
+  {
+   "date": "2026-04-15",
+   "produit": "maracudja",
+   "prix": 6.26,
+   "daaf": "Maracudja"
+  },
+  {
+   "date": "2026-04-15",
+   "produit": "navet",
+   "prix": 1.24,
+   "daaf": "Navet"
+  },
+  {
+   "date": "2026-04-15",
+   "produit": "pasteque",
+   "prix": 1.72,
+   "daaf": "Pasteque"
+  },
+  {
+   "date": "2026-04-15",
+   "produit": "patate",
+   "prix": 1.57,
+   "daaf": "Patate douce"
+  },
+  {
+   "date": "2026-04-15",
+   "produit": "persil",
+   "prix": 8.21,
+   "daaf": "Persil"
+  },
+  {
+   "date": "2026-04-15",
+   "produit": "piment",
+   "prix": 5,
+   "daaf": "Piment fort"
+  },
+  {
+   "date": "2026-04-15",
+   "produit": "piment_veg",
+   "prix": 4.63,
+   "daaf": "Piment vegetarien"
+  },
+  {
+   "date": "2026-04-15",
+   "produit": "tomate",
+   "prix": 1.63,
+   "daaf": "Tomate"
+  },
+  {
+   "date": "2026-05-15",
+   "produit": "ananas",
+   "prix": 1.75,
+   "daaf": "Ananas"
+  },
+  {
+   "date": "2026-05-15",
+   "produit": "aubergine",
+   "prix": 1.16,
+   "daaf": "Aubergine"
+  },
+  {
+   "date": "2026-05-15",
+   "produit": "banane_cuire",
+   "prix": 1.6,
+   "daaf": "Banane plantain"
+  },
+  {
+   "date": "2026-05-15",
+   "produit": "chou",
+   "prix": 0.97,
+   "daaf": "Chou pomme"
+  },
+  {
+   "date": "2026-05-15",
+   "produit": "christophine",
+   "prix": 1,
+   "daaf": "Christophine"
+  },
+  {
+   "date": "2026-05-15",
+   "produit": "citron",
+   "prix": 3.67,
+   "daaf": "Citron vert"
+  },
+  {
+   "date": "2026-05-15",
+   "produit": "cive",
+   "prix": 5.03,
+   "daaf": "Cive"
+  },
+  {
+   "date": "2026-05-15",
+   "produit": "concombre",
+   "prix": 1.21,
+   "daaf": "Concombre"
+  },
+  {
+   "date": "2026-05-15",
+   "produit": "giraumon",
+   "prix": 1,
+   "daaf": "Giraumon"
+  },
+  {
+   "date": "2026-05-15",
+   "produit": "igname",
+   "prix": 3.39,
+   "daaf": "Igname"
+  },
+  {
+   "date": "2026-05-15",
+   "produit": "laitue",
+   "prix": 1.82,
+   "daaf": "Salade"
+  },
+  {
+   "date": "2026-05-15",
+   "produit": "mangue",
+   "prix": 1.56,
+   "daaf": "Mangue greffee"
+  },
+  {
+   "date": "2026-05-15",
+   "produit": "maracudja",
+   "prix": 2.35,
+   "daaf": "Maracudja"
+  },
+  {
+   "date": "2026-05-15",
+   "produit": "melon",
+   "prix": 1.8,
+   "daaf": "Melon"
+  },
+  {
+   "date": "2026-05-15",
+   "produit": "navet",
+   "prix": 2.05,
+   "daaf": "Navet"
+  },
+  {
+   "date": "2026-05-15",
+   "produit": "pasteque",
+   "prix": 1.02,
+   "daaf": "Pasteque"
+  },
+  {
+   "date": "2026-05-15",
+   "produit": "patate",
+   "prix": 1.62,
+   "daaf": "Patate douce"
+  },
+  {
+   "date": "2026-05-15",
+   "produit": "persil",
+   "prix": 9.27,
+   "daaf": "Persil"
+  },
+  {
+   "date": "2026-05-15",
+   "produit": "piment",
+   "prix": 5,
+   "daaf": "Piment fort"
+  },
+  {
+   "date": "2026-05-15",
+   "produit": "piment_veg",
+   "prix": 3.65,
+   "daaf": "Piment vegetarien"
+  },
+  {
+   "date": "2026-05-15",
+   "produit": "tomate",
+   "prix": 1.82,
+   "daaf": "Tomate"
+  },
+  {
+   "date": "2026-06-15",
+   "produit": "ananas",
+   "prix": 1.9,
+   "daaf": "Ananas"
+  },
+  {
+   "date": "2026-06-15",
+   "produit": "aubergine",
+   "prix": 1.17,
+   "daaf": "Aubergine"
+  },
+  {
+   "date": "2026-06-15",
+   "produit": "banane_cuire",
+   "prix": 1.48,
+   "daaf": "Banane plantain"
+  },
+  {
+   "date": "2026-06-15",
+   "produit": "chou",
+   "prix": 0.88,
+   "daaf": "Chou pomme"
+  },
+  {
+   "date": "2026-06-15",
+   "produit": "christophine",
+   "prix": 1.3,
+   "daaf": "Christophine"
+  },
+  {
+   "date": "2026-06-15",
+   "produit": "citron",
+   "prix": 3,
+   "daaf": "Citron vert"
+  },
+  {
+   "date": "2026-06-15",
+   "produit": "cive",
+   "prix": 4.55,
+   "daaf": "Cive"
+  },
+  {
+   "date": "2026-06-15",
+   "produit": "concombre",
+   "prix": 0.54,
+   "daaf": "Concombre"
+  },
+  {
+   "date": "2026-06-15",
+   "produit": "giraumon",
+   "prix": 1.01,
+   "daaf": "Giraumon"
+  },
+  {
+   "date": "2026-06-15",
+   "produit": "igname",
+   "prix": 3.87,
+   "daaf": "Igname"
+  },
+  {
+   "date": "2026-06-15",
+   "produit": "laitue",
+   "prix": 2.31,
+   "daaf": "Salade"
+  },
+  {
+   "date": "2026-06-15",
+   "produit": "mangue",
+   "prix": 1.46,
+   "daaf": "Mangue greffee"
+  },
+  {
+   "date": "2026-06-15",
+   "produit": "maracudja",
+   "prix": 2.6,
+   "daaf": "Maracudja"
+  },
+  {
+   "date": "2026-06-15",
+   "produit": "melon",
+   "prix": 1.5,
+   "daaf": "Melon"
+  },
+  {
+   "date": "2026-06-15",
+   "produit": "navet",
+   "prix": 1.69,
+   "daaf": "Navet"
+  },
+  {
+   "date": "2026-06-15",
+   "produit": "pasteque",
+   "prix": 0.98,
+   "daaf": "Pasteque"
+  },
+  {
+   "date": "2026-06-15",
+   "produit": "patate",
+   "prix": 1.24,
+   "daaf": "Patate douce"
+  },
+  {
+   "date": "2026-06-15",
+   "produit": "persil",
+   "prix": 9.23,
+   "daaf": "Persil"
+  },
+  {
+   "date": "2026-06-15",
+   "produit": "piment",
+   "prix": 5.06,
+   "daaf": "Piment fort"
+  },
+  {
+   "date": "2026-06-15",
+   "produit": "piment_veg",
+   "prix": 4.41,
+   "daaf": "Piment vegetarien"
+  },
+  {
+   "date": "2026-06-15",
+   "produit": "pitaya",
+   "prix": 6,
+   "daaf": "Pitaya"
+  },
+  {
+   "date": "2026-06-15",
+   "produit": "tomate",
+   "prix": 2.3,
+   "daaf": "Tomate"
+  },
+  {
+   "date": "2026-07-15",
+   "produit": "ananas",
+   "prix": 2.36,
+   "daaf": "Ananas"
+  },
+  {
+   "date": "2026-07-15",
+   "produit": "aubergine",
+   "prix": 1.59,
+   "daaf": "Aubergine"
+  },
+  {
+   "date": "2026-07-15",
+   "produit": "banane_cuire",
+   "prix": 1.25,
+   "daaf": "Banane plantain"
+  },
+  {
+   "date": "2026-07-15",
+   "produit": "chou",
+   "prix": 1.32,
+   "daaf": "Chou pomme"
+  },
+  {
+   "date": "2026-07-15",
+   "produit": "christophine",
+   "prix": 3.62,
+   "daaf": "Christophine"
+  },
+  {
+   "date": "2026-07-15",
+   "produit": "citron",
+   "prix": 3.65,
+   "daaf": "Citron vert"
+  },
+  {
+   "date": "2026-07-15",
+   "produit": "concombre",
+   "prix": 0.38,
+   "daaf": "Concombre"
+  },
+  {
+   "date": "2026-07-15",
+   "produit": "giraumon",
+   "prix": 1,
+   "daaf": "Giraumon"
+  },
+  {
+   "date": "2026-07-15",
+   "produit": "igname",
+   "prix": 2.93,
+   "daaf": "Igname"
+  },
+  {
+   "date": "2026-07-15",
+   "produit": "laitue",
+   "prix": 2.24,
+   "daaf": "Salade"
+  },
+  {
+   "date": "2026-07-15",
+   "produit": "mangue",
+   "prix": 2.29,
+   "daaf": "Mangue greffee"
+  },
+  {
+   "date": "2026-07-15",
+   "produit": "maracudja",
+   "prix": 2.49,
+   "daaf": "Maracudja"
+  },
+  {
+   "date": "2026-07-15",
+   "produit": "melon",
+   "prix": 2.2,
+   "daaf": "Melon"
+  },
+  {
+   "date": "2026-07-15",
+   "produit": "navet",
+   "prix": 1.44,
+   "daaf": "Navet"
+  },
+  {
+   "date": "2026-07-15",
+   "produit": "pasteque",
+   "prix": 1.01,
+   "daaf": "Pasteque"
+  },
+  {
+   "date": "2026-07-15",
+   "produit": "patate",
+   "prix": 1.13,
+   "daaf": "Patate douce"
+  },
+  {
+   "date": "2026-07-15",
+   "produit": "persil",
+   "prix": 9.43,
+   "daaf": "Persil"
+  },
+  {
+   "date": "2026-07-15",
+   "produit": "piment",
+   "prix": 5.08,
+   "daaf": "Piment fort"
+  },
+  {
+   "date": "2026-07-15",
+   "produit": "piment_veg",
+   "prix": 4.71,
+   "daaf": "Piment vegetarien"
+  },
+  {
+   "date": "2026-07-15",
+   "produit": "tomate",
+   "prix": 1.85,
+   "daaf": "Tomate"
+  },
+  {
+   "date": "2026-08-15",
+   "produit": "ananas",
+   "prix": 2,
+   "daaf": "Ananas"
+  },
+  {
+   "date": "2026-08-15",
+   "produit": "aubergine",
+   "prix": 1.54,
+   "daaf": "Aubergine"
+  },
+  {
+   "date": "2026-08-15",
+   "produit": "banane_cuire",
+   "prix": 1.66,
+   "daaf": "Banane plantain"
+  },
+  {
+   "date": "2026-08-15",
+   "produit": "chou",
+   "prix": 1.24,
+   "daaf": "Chou pomme"
+  },
+  {
+   "date": "2026-08-15",
+   "produit": "christophine",
+   "prix": 3.88,
+   "daaf": "Christophine"
+  },
+  {
+   "date": "2026-08-15",
+   "produit": "citron",
+   "prix": 3.36,
+   "daaf": "Citron vert"
+  },
+  {
+   "date": "2026-08-15",
+   "produit": "cive",
+   "prix": 5.34,
+   "daaf": "Cive"
+  },
+  {
+   "date": "2026-08-15",
+   "produit": "concombre",
+   "prix": 0.4,
+   "daaf": "Concombre"
+  },
+  {
+   "date": "2026-08-15",
+   "produit": "giraumon",
+   "prix": 1.27,
+   "daaf": "Giraumon"
+  },
+  {
+   "date": "2026-08-15",
+   "produit": "igname",
+   "prix": 2.71,
+   "daaf": "Igname"
+  },
+  {
+   "date": "2026-08-15",
+   "produit": "laitue",
+   "prix": 2.9,
+   "daaf": "Salade"
+  },
+  {
+   "date": "2026-08-15",
+   "produit": "mangue",
+   "prix": 2.22,
+   "daaf": "Mangue greffee"
+  },
+  {
+   "date": "2026-08-15",
+   "produit": "maracudja",
+   "prix": 4.19,
+   "daaf": "Maracudja"
+  },
+  {
+   "date": "2026-08-15",
+   "produit": "melon",
+   "prix": 1.74,
+   "daaf": "Melon"
+  },
+  {
+   "date": "2026-08-15",
+   "produit": "navet",
+   "prix": 1.5,
+   "daaf": "Navet"
+  },
+  {
+   "date": "2026-08-15",
+   "produit": "pasteque",
+   "prix": 1.03,
+   "daaf": "Pasteque"
+  },
+  {
+   "date": "2026-08-15",
+   "produit": "patate",
+   "prix": 1.26,
+   "daaf": "Patate douce"
+  },
+  {
+   "date": "2026-08-15",
+   "produit": "persil",
+   "prix": 9.68,
+   "daaf": "Persil"
+  },
+  {
+   "date": "2026-08-15",
+   "produit": "piment",
+   "prix": 5.19,
+   "daaf": "Piment fort"
+  },
+  {
+   "date": "2026-08-15",
+   "produit": "piment_veg",
+   "prix": 5.35,
+   "daaf": "Piment vegetarien"
+  },
+  {
+   "date": "2026-08-15",
+   "produit": "pitaya",
+   "prix": 6,
+   "daaf": "Pitaya"
+  },
+  {
+   "date": "2026-08-15",
+   "produit": "tomate",
+   "prix": 2.3,
+   "daaf": "Tomate"
+  },
+  {
+   "date": "2026-09-16",
+   "produit": "ananas",
+   "prix": 2.24,
+   "daaf": "Ananas"
+  },
+  {
+   "date": "2026-09-16",
+   "produit": "aubergine",
+   "prix": 1.59,
+   "daaf": "Aubergine"
+  },
+  {
+   "date": "2026-09-16",
+   "produit": "banane_cuire",
+   "prix": 1.91,
+   "daaf": "Banane plantain"
+  },
+  {
+   "date": "2026-09-16",
+   "produit": "chou",
+   "prix": 1.2,
+   "daaf": "Chou pomme"
+  },
+  {
+   "date": "2026-09-16",
+   "produit": "christophine",
+   "prix": 3.86,
+   "daaf": "Christophine"
+  },
+  {
+   "date": "2026-09-16",
+   "produit": "citron",
+   "prix": 4.92,
+   "daaf": "Citron vert"
+  },
+  {
+   "date": "2026-09-16",
+   "produit": "cive",
+   "prix": 6.81,
+   "daaf": "Cive"
+  },
+  {
+   "date": "2026-09-16",
+   "produit": "concombre",
+   "prix": 1.03,
+   "daaf": "Concombre"
+  },
+  {
+   "date": "2026-09-16",
+   "produit": "giraumon",
+   "prix": 1.26,
+   "daaf": "Giraumon"
+  },
+  {
+   "date": "2026-09-16",
+   "produit": "igname",
+   "prix": 2.62,
+   "daaf": "Igname"
+  },
+  {
+   "date": "2026-09-16",
+   "produit": "laitue",
+   "prix": 4.64,
+   "daaf": "Salade"
+  },
+  {
+   "date": "2026-09-16",
+   "produit": "mangue",
+   "prix": 3.76,
+   "daaf": "Mangue greffee"
+  },
+  {
+   "date": "2026-09-16",
+   "produit": "maracudja",
+   "prix": 7.01,
+   "daaf": "Maracudja"
+  },
+  {
+   "date": "2026-09-16",
+   "produit": "melon",
+   "prix": 2,
+   "daaf": "Melon"
+  },
+  {
+   "date": "2026-09-16",
+   "produit": "navet",
+   "prix": 2.07,
+   "daaf": "Navet"
+  },
+  {
+   "date": "2026-09-16",
+   "produit": "pasteque",
+   "prix": 1.08,
+   "daaf": "Pasteque"
+  },
+  {
+   "date": "2026-09-16",
+   "produit": "patate",
+   "prix": 1.41,
+   "daaf": "Patate douce"
+  },
+  {
+   "date": "2026-09-16",
+   "produit": "persil",
+   "prix": 11.49,
+   "daaf": "Persil"
+  },
+  {
+   "date": "2026-09-16",
+   "produit": "piment",
+   "prix": 4.79,
+   "daaf": "Piment fort"
+  },
+  {
+   "date": "2026-09-16",
+   "produit": "piment_veg",
+   "prix": 4.97,
+   "daaf": "Piment vegetarien"
+  },
+  {
+   "date": "2026-09-16",
+   "produit": "pitaya",
+   "prix": 6,
+   "daaf": "Pitaya"
+  },
+  {
+   "date": "2026-09-16",
+   "produit": "tomate",
+   "prix": 3.75,
+   "daaf": "Tomate"
+  }
+ ],
+ "familles": []
+}

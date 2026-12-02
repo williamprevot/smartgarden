@@ -48,6 +48,7 @@ if (cmd !== 'une'){ console.error('usage : node tests/modele.js verifier | maj |
 // ---- exécution d'un seul cas ----
 const FIXE = Date.parse('2026-12-01T15:00:00Z'), VraieDate = Date;
 global.Date = class extends VraieDate { constructor(...a){ if (a.length) super(...a); else super(FIXE); } static now(){ return FIXE; } };
+global.setInterval = () => 0;   // la frise des étapes lance un minuteur : sans navigateur il garderait le processus ouvert
 process.env.TERR = process.argv[3];
 const mode = process.argv[4], pression = process.argv[5] || 'moyenne';
 const file = path.join(RACINE, 'js', 'app.js');

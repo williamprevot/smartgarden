@@ -20,8 +20,8 @@
     marches:          {titre:'Où vendre, transport compris', texte:'Comparez les marchés avec le carburant, l’usure et la place payés.'},
     plan_annuel:      {titre:'Mon plan de l’année', texte:'Que planter, où et quand, pour étaler vos récoltes et gagner le plus.'},
     calendrier_annee: {titre:'Calendrier annuel des plantations', texte:'Tous les légumes, semaine par semaine, pour voir quand planter.'},
-    detail_culture:   {titre:'Planter un légume ou un fruit en détail', texte:'Gain, récolte, prix et risques de chaque légume, pour chaque semaine de plantation.'},
-    verger:           {titre:'Fruits et arbres fruitiers', texte:'Combien rapporte un verger sur plusieurs années, avec l’attente avant la première récolte.'},
+    detail_culture:   {titre:'Détails de mes légumes', texte:'Gain, récolte, prix et risques de chaque légume, pour chaque semaine de plantation. Les chiffres de référence restent gratuits.'},
+    verger:           {titre:'Détails de mes fruits et arbres fruitiers', texte:'Combien rapporte un verger sur plusieurs années, avec l’attente avant la première récolte. Les chiffres de référence restent gratuits.'},
     fiche_plantation: {titre:'Fiche détaillée de chaque plantation', texte:'Culture seule ou associée, écartement, orientation, soleil reçu, et vos prix de vente comparés à ceux de l’appli.'},
     ferme:            {titre:'Ma ferme : parcelles, cultures, arbres et plan', texte:'Notez vos parcelles, vos plantations, vos récoltes et vos ventes, placez vos arbres sur un plan, et comparez avec les prévisions de l’appli.'},
     sync:             {titre:'Sauvegarde en ligne', texte:'Retrouvez vos réglages et votre ferme sur tous vos appareils.'}
@@ -227,6 +227,7 @@
     actif,
     a,                                                      // la fonction est-elle disponible ?
     estPro,
+    verrous: interface_,                                    // remet les verrous de la page à jour (la fiche d'un fruit et celle d'un légume n'ont pas le même)
     /* À appeler avant une action réservée : renvoie true si c'est permis, sinon ouvre la fenêtre Pro et renvoie false */
     exiger(f){ if (a(f)) return true; ouvrir(f); return false; },
     ouvrir,

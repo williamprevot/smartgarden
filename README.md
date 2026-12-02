@@ -43,6 +43,7 @@ data/guadeloupe/*.json    — mêmes archives pour la Guadeloupe (brouillon, non
 data/martinique/*.json    — idem pour la Martinique (brouillon, prix à saisir)
 data/reunion/*.json       — idem pour La Réunion (brouillon, un seul relevé de prix)
 outils/importer_mercuriales.py — ajoute les PDF de mercuriales DAAF à data/mercuriales.json
+outils/minifier.py — construit dist/ : le même site avec JS et CSS minifiés (environ 20 % d'octets en moins). Les sources restent lisibles ; mettre en ligne dist/ si vous voulez la version allégée
 sw.js                    — fonctionnement hors connexion
 manifest.webmanifest     — installation sur téléphone
 js/installer.js          — bouton « Installer l'appli »
