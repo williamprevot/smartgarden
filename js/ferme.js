@@ -34,7 +34,7 @@
   function aire(pl){ const o = pl[0], q = pl.map(x => enM(x, o)); let s = 0; q.forEach((a, i) => { const b = q[(i + 1) % q.length]; s += a.x*b.y - b.x*a.y; }); return Math.abs(s)/2; }
   function points(){ // tout ce qui a une position
     const out = [];
-    S().parcelles.forEach(p => { const pl = poly(p); if (pl) out.push(...pl); else if (okPos(p.centre)) out.push(p.centre); });
+    S().parcelles.forEach(p => { const pl = poly(p); if (pl) out.push(...pl); else if (okPos(p.centre)) out.push(p.centre); const cs = (p.coins || []).filter(okPos); if (cs.length < 3) out.push(...cs); });
     S().arbres.forEach(a => { if (okPos(a)) out.push(a); });
     return out;
   }
@@ -153,6 +153,9 @@
       s += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(1)}" class="f-arbre${ui.arbre === a.id ? ' sel' : ''}" style="fill:${info.col(a)}"/>`;
       if (r > 7) s += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${Math.max(1.5, (a.tronc > 0 ? a.tronc/200 : .1)*v.k).toFixed(1)}" class="f-tronc"/>`;
     });
+    // numéro des coins, dans l'ordre où ils ont été relevés (le premier porte le 1)
+    S().parcelles.forEach(p => (p.coins || []).filter(okPos).forEach((q, i) => { const m = enM(q, o), px = X(m.x), py = Y(m.y);
+      if (px > -20 && py > -20 && px < W + 20 && py < H + 20) s += `<g class="f-coin"><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="9"/><text x="${px.toFixed(1)}" y="${py.toFixed(1)}">${i + 1}</text></g>`; }));
     // échelle, nord, soleil
     const cand = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000], L = cand.filter(c => c*v.k <= 110).pop() || 1;
     s += `<g class="f-axe"><line x1="14" y1="${H - 18}" x2="${(14 + L*v.k).toFixed(1)}" y2="${H - 18}"/><line x1="14" y1="${H - 23}" x2="14" y2="${H - 13}"/><line x1="${(14 + L*v.k).toFixed(1)}" y1="${H - 23}" x2="${(14 + L*v.k).toFixed(1)}" y2="${H - 13}"/><text x="${(14 + L*v.k/2).toFixed(1)}" y="${H - 26}" text-anchor="middle">${L >= 1000 ? L/1000 + ' km' : L + ' m'}</text>`
@@ -254,7 +257,7 @@
         <details class="act"><summary>Forme irrégulière : relever les coins ${coins.length ? `(${coins.length})` : ''}</summary>
           <p class="small muted">Placez-vous à un coin, à l’air libre, touchez « Ajouter ce coin » et restez immobile quelques secondes. Puis marchez jusqu’au coin suivant, en faisant le tour. Avec trois coins ou plus, ils remplacent le rectangle.</p>
           ${coins.length ? `<ol class="small f-coins">${coins.map((q, i) => { const d = i ? dist(coins[i - 1], q) : null, det = [q.prec ? `précision ${q.prec} m` : '', d != null && isFinite(d) ? `à ${nf0.format(d)} m du coin ${i}` : ''].filter(Boolean).join(', ');
-            return `<li>${q.lat}, ${q.lng}${det ? ` <span class="muted">(${det})</span>` : ''} <button type="button" class="linkbtn danger" data-f="coin-del" data-i="${i}">Retirer</button></li>`; }).join('')}</ol>` : ''}
+            return `<li><b>Coin ${i + 1}</b> : ${q.lat}, ${q.lng}${det ? ` <span class="muted">(${det})</span>` : ''} <button type="button" class="linkbtn danger" data-f="coin-del" data-i="${i}">Retirer</button></li>`; }).join('')}</ol>` : ''}
           <div class="locrow"><input data-k="clat" inputmode="decimal" placeholder="Latitude du coin" aria-label="Latitude du coin"><input data-k="clng" inputmode="decimal" placeholder="Longitude du coin" aria-label="Longitude du coin"></div>
           <div class="row-btns"><button type="button" class="btn ghost" data-f="coin-gps">Ajouter ce coin (ma position)</button><button type="button" class="btn ghost" data-f="coin-add">Ajouter les valeurs tapées</button>${coins.length ? '<button type="button" class="linkbtn danger" data-f="coin-clear">Tout retirer</button>' : ''}</div>
         </details>
@@ -286,6 +289,7 @@
         <div class="locrow"><input id="fNbR" type="number" min="1" max="200" inputmode="numeric" placeholder="Arbres sur le rang" aria-label="Nombre d’arbres sur le rang" value="10"><input id="fEcR" type="number" min=".5" step=".5" inputmode="decimal" placeholder="Écart sur le rang (m)" aria-label="Écart entre deux arbres sur le rang, en mètres"></div>
         <div class="locrow"><input id="fNbL" type="number" min="1" max="100" inputmode="numeric" placeholder="Nombre de rangs" aria-label="Nombre de rangs" value="1"><input id="fEcL" type="number" min=".5" step=".5" inputmode="decimal" placeholder="Écart entre rangs (m)" aria-label="Écart entre deux rangs, en mètres"></div>
         <div class="locrow"><input id="fCap" type="number" min="0" max="359" inputmode="numeric" placeholder="Direction du rang en ° (0 = nord, 90 = est)" aria-label="Direction du rang en degrés" value="90"></div>
+        <p class="small muted" id="fEcartInfo"></p>
         <p class="small muted" id="fGrInfo"></p>
       </div>
       <p class="small muted">Mesures, si vous les avez (vous pourrez les mettre à jour à chaque visite) :</p>
@@ -307,6 +311,7 @@
     const maj = (id, txt) => { const i = $('#' + id); if (!i) return; i.placeholder = txt; const s = i.parentNode && i.parentNode.classList.contains('f-lab') ? i.parentNode.querySelector('span') : null; if (s) s.textContent = txt; };
     if (c && c.d){ maj('fEcL', `Écart entre rangs, en m (conseillé ${nf1.format(c.d.r/100)})`); maj('fEcR', `Écart sur le rang, en m (conseillé ${nf1.format(c.d.p/100)})`); }
     else { maj('fEcL', 'Écart entre rangs, en m'); maj('fEcR', 'Écart sur le rang, en m'); }
+    const ei = $('#fEcartInfo'); if (ei) ei.textContent = c && c.d ? `Repère de l’appli pour cet arbre : ${A.ecartArbre(c)}.` : '';
     grInfo(); }
   function grInfo(){ const nb = (num($('#fNbR').value) || 0)*(num($('#fNbL').value) || 0), el = $('#fGrInfo'); if (el) el.textContent = nb > 0 ? `Cela ajoutera ${nf0.format(nb)} arbre${nb > 1 ? 's' : ''}, tous de la même espèce, à partir de la position ci-dessus.` : ''; }
   function ajouter(){

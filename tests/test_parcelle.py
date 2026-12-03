@@ -58,9 +58,14 @@ def bon_releve(t):
     ajouter(pg, *COINS_BONS[1]); ok('Coin 2 ajouté' in message(pg) and 'à 25 m du coin précédent' in message(pg), 'deuxième coin : « %s »' % message(pg)[:70])
     ajouter(pg, *COINS_BONS[2]); ajouter(pg, *COINS_BONS[3])
     ok(len(coins(pg)) == 4 and pg.locator('.f-alerte').count() == 0, 'quatre coins gardés, pas d’alerte')
+    liste = pg.locator('.f-coins li').all_text_contents()
+    ok(len(liste) == 4 and all(l.replace('\xa0', ' ').startswith('Coin %d' % (i + 1)) for i, l in enumerate(liste)), 'la liste numérote les coins dans l’ordre d’ajout : %s' % [l[:8] for l in liste])
     txt = pg.locator('.f-card').first.inner_text().replace('\xa0', ' ')
     ok('Surface mesurée sur le plan : environ 2' in txt or 'comme la surface notée' in txt, 'la surface mesurée est proche de 250 m² (%s)' % txt[txt.find('Surface mesurée'):][:90].replace('\n', ' '))
     ok(pg.locator('[data-f=surf-use]').count() == 0 or int(pg.locator('[data-f=surf-use]').first.get_attribute('data-v')) in range(235, 266), 'si « Prendre … m² » est proposé, le chiffre est proche de 250')
+    pg.locator('#fOnglets [data-v=plan]').click(); pg.wait_for_timeout(500)
+    num = pg.evaluate("() => [...document.querySelectorAll('#fSvg .f-coin text')].map(e => e.textContent)")
+    ok(num == ['1', '2', '3', '4'], 'le plan affiche les numéros 1 à 4 sur les coins (%s)' % num)
     ok(errs == [], 'aucune erreur %s' % errs[:2]); ctx.close()
 
 

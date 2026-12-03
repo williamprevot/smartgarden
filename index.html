@@ -262,7 +262,7 @@
   <section class="block" id="fiches">
     <div class="block-head">
       <h2>Détails de mes fruits et légumes</h2>
-      <p>Choisissez un légume ou un fruit.</p><div class="bd-row"><span class="bd n">Fiche d’identité</span><span class="bd n">Quand le planter</span><span class="bd n">Ce qu’il rapporte</span><span class="bd n">Tous les chiffres : durée, rendement, prix, travail, pertes</span><span class="bd n">Où le vendre : « Où vendre » plus bas, le menu suit votre choix</span></div>
+      <p>Choisissez un légume ou un fruit.</p>
     </div>
     <div class="fiche-pick">
       <div class="field">
@@ -385,6 +385,7 @@
       <div class="field"><label for="vCrop">Légume ou fruit</label><select id="vCrop"></select></div>
       <p class="v-when" id="vWhen"></p>
     </div>
+    <div class="pa-leg"><div class="pa-leg-bar"><span class="bd n">Prix de vente</span><span class="bd w">− Transport</span><span class="bd w">− Temps de vente</span><span class="small muted">= ce qu’il vous reste par kilo dans chaque marché. Le temps de vente n’est retiré que si vous comptez votre temps.</span></div></div>
     <ul class="mlist" id="vList"></ul>
     <details class="pa-more" id="vMore" hidden><summary id="vMoreSum"></summary><ul class="mlist" id="vList2"></ul></details>
     <div id="vSat"></div>
@@ -456,7 +457,7 @@
     <section class="block" id="ferme">
       <div class="block-head">
         <h2>Ma ferme</h2>
-        <p>Notez vos parcelles, vos plantations, récoltes et ventes, et placez vos arbres sur un plan.</p><div class="bd-row"><span class="bd n">Rotation</span><span class="bd n">Rappel de la date de récolte</span><span class="bd n">Vos résultats comparés aux prévisions</span><span class="bd n">L’appli s’ajuste à votre ferme</span></div>
+        <p>Notez vos parcelles, vos plantations, récoltes et ventes, et placez vos arbres sur un plan.</p>
       </div>
       <div class="seg" id="fOnglets" role="group" aria-label="Rubrique de Ma ferme">
         <button type="button" data-f="onglet" data-v="parc" aria-pressed="true">Parcelles</button>
@@ -468,9 +469,10 @@
       <div class="f-pan" id="fParc"></div>
       <div class="f-pan" id="fCult" hidden>
         <p class="small muted">Légumes, fruits ou verger noté en bloc : ce que vous plantez, quand, sur quelle parcelle. L’appli vous rappelle la récolte et apprend de vos résultats.</p>
-        <div class="msg" id="plNoParc" hidden>Ajoutez d’abord une parcelle. <button type="button" class="linkbtn" data-f="onglet" data-v="parc">Aller aux parcelles</button></div>
+        <div class="msg" id="plNoParc" hidden>Aucune parcelle déclarée : choisissez « Autre emplacement » ci-dessous, ou déclarez une parcelle pour avoir son plan. <button type="button" class="linkbtn" data-f="onglet" data-v="parc">Aller aux parcelles</button></div>
         <form id="plForm" class="miniform">
             <div class="locrow"><select id="plCult" aria-label="Culture"></select><select id="plParc" aria-label="Parcelle"></select></div>
+            <input id="plLieu" type="text" maxlength="60" placeholder="Nom de cet emplacement (ex. jardin de ma mère)" aria-label="Nom de l’emplacement" hidden>
             <div class="locrow"><input id="plDate" data-lab="Date de plantation" type="date" aria-label="Date de plantation"><input id="plSurf" data-lab="Surface plantée, en m²" type="number" min="1" placeholder="Surface en m²" aria-label="Surface plantée en m²"><button class="btn" type="submit">J'ai planté</button></div>
             <details class="act" id="plPlus" data-pro="fiche_plantation">
               <summary>Plus de détails : culture associée, écartement, soleil</summary>
@@ -516,8 +518,12 @@
         <p id="cSrc"></p>
       </div>
       <div class="climsum" id="climSum"></div>
+      <div class="pa-leg" id="climLeg">
+        <div class="pa-leg-bar"><span class="cl-demo" aria-hidden="true"><i class="b"></i><i class="r"></i><i class="n"></i></span><span class="small muted">Une ligne par mois : plus la barre bleue est longue, plus il a plu.</span></div>
+        <div class="chart-legend"><span><i class="lc-b"></i>pluie moyenne des 11 dernières saisons</span><span><i class="lc-n"></i>normale 1991-2020</span><span><i class="lc-r"></i>de l’année la plus sèche à la plus humide</span><span><b class="dry-tag">saison sèche</b>mois à moins de 120 mm</span></div>
+        <p class="small muted">Colonne « Attendu » : la pluie prévue d’après la saison annoncée, avec l’écart par rapport à la moyenne.</p>
+      </div>
       <div class="scroll-x"><table class="clim" id="climTable"></table></div>
-      <div class="bd-row"><span class="bd n">Barre bleue : moyenne des 11 dernières saisons</span><span class="bd n">Colonne « Attendu » : pluie prévue selon la saison annoncée</span><span class="bd n">Trait noir : normale 1991-2020</span><span class="bd n">Trait clair : de l’année la plus sèche à la plus humide</span></div>
     </section>
     </details>
   </div>
@@ -541,7 +547,7 @@
               <li><b>Prix.</b> Prix de référence multiplié par la saisonnalité : rareté en grande saison des pluies, abondance en saison sèche, hausse avant Pâques et Pentecôte pour les légumes du bouillon d'awara. Le prix réagit aussi à la production : quand la météo fait chuter les récoltes de tous, il monte, et il baisse quand tout le monde récolte bien (élasticité 0,4). S'y ajoute un aléa de marché de ±15 % (surproduction, arrivages d'importation). Les mercuriales hebdomadaires de la DAAF remplacent ces estimations : prix moyen de chaque légume en Guyane, puis écart de prix relevé entre Cayenne centre, les marchés producteurs de l'île de Cayenne, Kourou et Saint-Laurent. Dès qu'il y a assez de semaines, l'aléa est mesuré sur les relevés. Les relevés DAAF sont des prix de détail : pour les légumes, l'appli retient 77 % de ce prix, le rapport moyen entre prix de gros et prix de détail du référentiel, car c'est ce que touche le producteur. Entre deux cultures sur une même planche, deux semaines de préparation du sol sont comptées dans le gain par mois.</li>
               <li><b>Marché et transport.</b> Distance par la route entre votre exploitation et chaque marché, allers-retours pendant la récolte, consommation de votre véhicule, prix du carburant prévu à la date de récolte (prix préfectoral du mois + tendance des cinq dernières années), usure du véhicule et frais de place. L'appli retient le marché qui vous laisse le plus d'argent.</li>
               <li><b>Marché saturé.</b> Quand beaucoup de producteurs récoltent le même légume, son prix baisse. L'appli le signale si la récolte tombe à une période où le prix est d'habitude au moins 8 % sous sa moyenne de l'année, ou si le dernier relevé DAAF est au moins 12 % sous celui des semaines précédentes. Elle propose alors une autre semaine de plantation ou un autre légume qui se vendra mieux à ce moment-là.</li>
-              <li><b>Marge.</b> Récolte vendue × prix − transport − intrants (semences et plants au prix prévu à la plantation, selon leur hausse récente) − pompage de l'eau au gazole − abri − main-d'œuvre (heures de culture et de vente, au SMIC ou non comptées). Le prix minimum de vente couvre tous ces frais. L'appli indique aussi ce que rapporte une heure de votre travail.</li>
+              <li><b>Marge.</b> Récolte vendue × prix − (transport + intrants (semences et plants au prix prévu à la plantation, selon leur hausse récente) + pompage de l'eau au gazole + abri + main-d'œuvre (heures de culture et de vente, au SMIC ou non comptées)). Le prix minimum de vente couvre tous ces frais. L'appli indique aussi ce que rapporte une heure de votre travail.</li>
               <li><b>Variation et associations.</b> Chaque légume appartient à des groupes d'ennemis communs. Ceux du sol (flétrissement bactérien, nématodes, charançon, cochenilles) restent là où la culture a poussé : replanter au même endroit un légume du même groupe avant le délai (2 ans pour le flétrissement bactérien, 6 mois à 1 an pour les autres) fait perdre de la récolte. Les insectes qui volent (mouches des cucurbitacées, chrysomèles, chenilles du chou, mouches blanches, thrips) passent d'une planche à la voisine : l'appli signale quand une culture de votre carnet encore en place attire les mêmes, et le plan de l'année éloigne ces légumes les uns des autres. À l'inverse, un haricot laisse de l'azote dans le sol (+10 % pour une culture gourmande derrière, +5 % pour les autres) et les cultures à racines profondes (manioc, patate douce, igname, tomate) remontent des éléments nutritifs dont profitent les cultures à racines courtes qui suivent (+3 %). Deux cultures gourmandes de familles différentes à la suite perdent 5 %.</li>
               <li><b>Fruits et cultures pérennes.</b> On plante une fois et on récolte plusieurs années : l'appli compte la mise en place, les années d'attente sans récolte (entretien), une première récolte à moitié, puis la pleine production. Elle conseille de planter au début des pluies de votre zone, réduit la récolte selon les mois trop secs (sans arrosage) ou trop pluvieux des onze dernières saisons, et prend les prix des mercuriales DAAF pour chaque fruit relevé.</li>
               <li><b>Votre ferme.</b> Chaque récolte que vous notez est comparée à la prévision : l'appli recale le rendement de cette culture pour votre ferme. Vos ventes s'ajoutent aux prix du marché.</li>

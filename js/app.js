@@ -114,6 +114,11 @@ const DENS = {laitue:{r:25,p:25,n:16,u:'plants',src:'G'}, chou_chinois:{r:30,p:3
   haricot_vert:{r:50,p:10,n:20,u:'graines',src:'R'}, navet:{r:30,p:10,n:33,u:'plants',src:'R'}, radis:{r:20,p:5,n:100,u:'graines',src:'R'},
   tayove:{r:100,p:60,n:1.7,u:'plants',src:'R'}, igname_jaune:{r:100,p:80,n:1.25,u:'semenceaux',src:'R'}, igname_violet:{r:100,p:80,n:1.25,u:'semenceaux',src:'R'}};
 const nfD = v => (Math.abs(v - Math.round(v)) < 1e-9 ? nf0 : nf1).format(v);
+const SRC_AGRO = 'Chambre d’agriculture de la Guyane, guide 2022';
+const ecartArbre = c => !(c && c.d) ? '' : `${nfD(c.d.r/100)} m entre les rangs × ${nfD(c.d.p/100)} m sur le rang en verger`
+  + (c.d.ag ? `. Avec d’autres cultures (agroforesterie) : ${nfD(c.d.ag/100)} m entre arbres, étage ${c.d.et}. Source : ${SRC_AGRO}` : '');
+const AUTRE = '__autre';   // choix « autre emplacement » du formulaire de plantation
+const lieuAutre = () => { $('#plLieu').hidden = $('#plParc').value !== AUTRE; };
 const ecart = c => { const d = DENS[c.id]; return d ? `${d.r} cm entre les rangs × ${d.p} cm sur le rang` : ''; };
 const nbPl = (c, m2) => { const d = DENS[c.id]; return d ? Math.round(d.n*m2) : 0; };
 const FAM = {asteracees:'astéracées', brassicacees:'choux (brassicacées)', amaranthacees:'amarantes', alliacees:'alliacées', apiacees:'apiacées', solanacees:'solanacées', cucurbitacees:'cucurbitacées',
@@ -132,17 +137,17 @@ const VERGER = [
   {id:'papaye',nom:'Papaye',fam:'caricacees',ans:.75,vie:2.5,rdtAn:4.0,recS:52,prix:3.7,coutPl:.8,coutAn:1.0,h:20,anim:.12,nuis:'mouches des fruits, acariens, virus',pluieMax:300,besoin:120,sP:.7,sS:.5,amp:.5,saison:'toute l’année',d:{r:250,p:200,n:.2,u:'plants'}},
   {id:'maracudja',nom:'Maracudja (fruit de la passion)',fam:'passifloracees',ans:.75,vie:3,rdtAn:1.5,recS:30,prix:4.8,coutPl:1.5,coutAn:.8,h:25,anim:.10,nuis:'punaises, mouches des fruits, chenilles',pluieMax:300,besoin:110,sP:.6,sS:.5,amp:.6,saison:'surtout de décembre à juillet',d:{r:300,p:300,n:.11,u:'pieds sur treille'}},
   {id:'pitaya',nom:'Pitaya',fam:'cactacees',ans:1.5,vie:15,rdtAn:1.5,recS:16,prix:5.0,coutPl:2.5,coutAn:.6,h:25,anim:.08,nuis:'pourriture des tiges, oiseaux, fourmis',pluieMax:250,besoin:60,sP:.8,sS:.1,amp:.6,saison:'saison des pluies',d:{r:300,p:200,n:.17,u:'tuteurs (3 plants chacun)'}},
-  {id:'mangue',nom:'Mangue',fam:'anacardiacees',ans:4,vie:30,rdtAn:1.0,recS:12,prix:3.6,coutPl:.3,coutAn:.3,h:8,anim:.15,nuis:'mouches des fruits, anthracnose, chauves-souris',pluieMax:300,besoin:80,sP:.6,sS:.1,amp:.8,saison:'d’octobre à janvier',d:{r:1000,p:800,n:.0125,u:'arbres greffés'}},
-  {id:'avocat',nom:'Avocat',fam:'lauracees',ans:4,vie:25,rdtAn:.8,recS:12,prix:5.0,coutPl:.3,coutAn:.3,h:8,anim:.10,nuis:'pourriture des racines (sols mal drainés), punaises, rongeurs',pluieMax:250,besoin:100,sP:.8,sS:.4,amp:.6,saison:'surtout de juin à octobre',d:{r:800,p:800,n:.016,u:'arbres greffés'}},
+  {id:'mangue',nom:'Mangue',fam:'anacardiacees',ans:4,vie:30,rdtAn:1.0,recS:12,prix:3.6,coutPl:.3,coutAn:.3,h:8,anim:.15,nuis:'mouches des fruits, anthracnose, chauves-souris',pluieMax:300,besoin:80,sP:.6,sS:.1,amp:.8,saison:'d’octobre à janvier',d:{r:1000,p:800,n:.0125,u:'arbres greffés',ag:1000,et:'moyen ou haut'}},
+  {id:'avocat',nom:'Avocat',fam:'lauracees',ans:4,vie:25,rdtAn:.8,recS:12,prix:5.0,coutPl:.3,coutAn:.3,h:8,anim:.10,nuis:'pourriture des racines (sols mal drainés), punaises, rongeurs',pluieMax:250,besoin:100,sP:.8,sS:.4,amp:.6,saison:'surtout de juin à octobre',d:{r:800,p:800,n:.016,u:'arbres greffés',ag:1000,et:'moyen ou haut'}},
   {id:'orange',nom:'Orange',fam:'rutacees',ans:3,vie:25,rdtAn:2.0,recS:16,prix:3.4,coutPl:.4,coutAn:.4,h:10,anim:.10,nuis:'mouches des fruits, cochenilles, greening (HLB)',pluieMax:300,besoin:100,sP:.5,sS:.4,amp:.5,saison:'surtout d’octobre à février',d:{r:600,p:500,n:.033,u:'arbres greffés'}},
   {id:'mandarine',nom:'Mandarine',fam:'rutacees',ans:3,vie:25,rdtAn:2.0,recS:16,prix:4.5,coutPl:.4,coutAn:.4,h:12,anim:.10,nuis:'mouches des fruits, cochenilles, greening (HLB)',pluieMax:300,besoin:100,sP:.5,sS:.4,amp:.5,saison:'surtout d’octobre à février',d:{r:600,p:500,n:.033,u:'arbres greffés'}},
-  {id:'citron',nom:'Citron vert',fam:'rutacees',ans:3,vie:25,rdtAn:1.5,recS:40,prix:6.3,coutPl:.4,coutAn:.4,h:12,anim:.08,nuis:'cochenilles, chancre, greening (HLB)',pluieMax:300,besoin:100,sP:.5,sS:.4,amp:.6,saison:'presque toute l’année',d:{r:600,p:500,n:.033,u:'arbres greffés'}},
+  {id:'citron',nom:'Citron vert',fam:'rutacees',ans:3,vie:25,rdtAn:1.5,recS:40,prix:6.3,coutPl:.4,coutAn:.4,h:12,anim:.08,nuis:'cochenilles, chancre, greening (HLB)',pluieMax:300,besoin:100,sP:.5,sS:.4,amp:.6,saison:'presque toute l’année',d:{r:600,p:500,n:.033,u:'arbres greffés',ag:250,et:'bas'}},
   {id:'chadeque',nom:'Chadèque',fam:'rutacees',ans:4,vie:30,rdtAn:2.0,recS:12,prix:2.9,coutPl:.4,coutAn:.3,h:8,anim:.08,nuis:'cochenilles, greening (HLB)',pluieMax:300,besoin:100,sP:.5,sS:.4,amp:.4,saison:'surtout d’août à décembre',d:{r:700,p:700,n:.02,u:'arbres'}},
   {id:'pamplemousse',nom:'Pamplemousse',fam:'rutacees',ans:3,vie:25,rdtAn:2.0,recS:12,prix:3.5,coutPl:.4,coutAn:.3,h:8,anim:.08,nuis:'cochenilles, greening (HLB)',pluieMax:300,besoin:100,sP:.5,sS:.4,amp:.4,saison:'surtout d’août à décembre',d:{r:700,p:700,n:.02,u:'arbres greffés'}},
-  {id:'corossol',nom:'Corossol',fam:'annonacees',ans:3,vie:15,rdtAn:.8,recS:20,prix:8.0,coutPl:.4,coutAn:.4,h:12,anim:.15,nuis:'punaises, foreurs des fruits, anthracnose',pluieMax:300,besoin:100,sP:.6,sS:.4,amp:.5,saison:'surtout de juillet à décembre',d:{r:500,p:500,n:.04,u:'arbres'}},
+  {id:'corossol',nom:'Corossol',fam:'annonacees',ans:3,vie:15,rdtAn:.8,recS:20,prix:8.0,coutPl:.4,coutAn:.4,h:12,anim:.15,nuis:'punaises, foreurs des fruits, anthracnose',pluieMax:300,besoin:100,sP:.6,sS:.4,amp:.5,saison:'surtout de juillet à décembre',d:{r:500,p:500,n:.04,u:'arbres',ag:500,et:'moyen ou haut'}},
   {id:'goyave',nom:'Goyave',fam:'myrtacees',ans:2,vie:20,rdtAn:1.5,recS:16,prix:5.0,coutPl:.3,coutAn:.3,h:12,anim:.15,nuis:'mouches des fruits, oiseaux',pluieMax:350,besoin:90,sP:.5,sS:.3,amp:.5,saison:'surtout de juillet à octobre',d:{r:500,p:400,n:.05,u:'arbres'}},
   {id:'prune_cythere',nom:'Prune de Cythère',fam:'anacardiacees',ans:3,vie:25,rdtAn:1.5,recS:16,prix:3.3,coutPl:.3,coutAn:.2,h:8,anim:.10,nuis:'mouches des fruits, oiseaux',pluieMax:350,besoin:90,sP:.4,sS:.3,amp:.5,saison:'surtout d’août à décembre',d:{r:600,p:600,n:.028,u:'arbres'}},
-  {id:'ramboutan',nom:'Ramboutan',fam:'sapindacees',ans:5,vie:30,rdtAn:.8,recS:8,prix:7.0,coutPl:.5,coutAn:.4,h:10,anim:.15,nuis:'chauves-souris, oiseaux, foreurs',pluieMax:400,besoin:130,sP:.4,sS:.6,amp:.5,saison:'surtout de janvier à avril',d:{r:800,p:800,n:.016,u:'arbres greffés'}},
+  {id:'ramboutan',nom:'Ramboutan',fam:'sapindacees',ans:5,vie:30,rdtAn:.8,recS:8,prix:7.0,coutPl:.5,coutAn:.4,h:10,anim:.15,nuis:'chauves-souris, oiseaux, foreurs',pluieMax:400,besoin:130,sP:.4,sS:.6,amp:.5,saison:'surtout de janvier à avril',d:{r:800,p:800,n:.016,u:'arbres greffés',ag:1000,et:'moyen ou haut'}},
   {id:'parepou',nom:'Parépou',fam:'arecacees',ans:4,vie:30,rdtAn:.8,recS:12,prix:6.0,coutPl:.3,coutAn:.2,h:8,anim:.12,nuis:'charançon des palmiers, rongeurs, oiseaux',pluieMax:500,besoin:130,sP:.2,sS:.5,amp:.5,saison:'surtout de décembre à mars',d:{r:500,p:500,n:.04,u:'palmiers'}},
   {id:'comou',nom:'Comou',fam:'arecacees',ans:6,vie:40,rdtAn:.3,recS:12,prix:5.0,coutPl:.2,coutAn:.1,h:5,anim:.10,nuis:'rongeurs, oiseaux',pluieMax:600,besoin:140,sP:.1,sS:.5,amp:.4,saison:'surtout de janvier à juin',d:{r:600,p:600,n:.028,u:'palmiers'}},
   {id:'coco',nom:'Coco sec',fam:'arecacees',ans:5,vie:50,rdtAn:.96,recS:52,prix:1.4,u:'pièce',coutPl:.2,coutAn:.15,h:5,anim:.08,nuis:'charançon des palmiers, rats',pluieMax:500,besoin:120,sP:.1,sS:.4,amp:.3,saison:'toute l’année',d:{r:800,p:800,n:.016,u:'cocotiers'}}
@@ -847,6 +852,7 @@ function renderRef(c){
   if (c.perenne){
     h = rf('Première récolte', `après ${ansTxt(c.ans)}`, `puis ${nfD(c.vie)} ans de production`) +
       rf('Plants', `${nfD(Math.round(c.d.n*10000))} /ha`, `${nfD(c.d.r/100)} × ${nfD(c.d.p/100)} m`) +
+      (c.d.ag ? rf('Avec d’autres cultures', `${nfD(c.d.ag/100)} m entre arbres`, `agroforesterie, étage ${c.d.et}`) : '') +
       rf('Rendement', `${nf1.format(c.rdtAn)} ${Uq(c)}/m²/an`, 'en pleine production') +
       rf('Prix moyen sur l’année', `${nf2.format(baseEstim(c))} ${Up(c)}`, prix) +
       rf('Mise en place', `${nf1.format(c.coutPl)} €/m²`, 'plants et plantation') +
@@ -934,32 +940,33 @@ function renderVendre(){
   $('#vWhen').innerHTML = V ? `Arbres en production : environ <b>${nf0.format(total(V.rdt))} ${Uq(c)} par an</b> sur ${nf0.format(state.surface)} m², dont ${nf0.format(sold)} à vendre en ${V.trips} jours de marché par an. Prix attendus ces 4 prochaines semaines.`
     : `Planté cette semaine : récolte ${esc(plage([s.h0, s.h1]))}, environ <b>${nf0.format(total(s.rdt))} kg</b>, dont ${nf0.format(sold)} kg à vendre en ${s.trips} jours de marché.`;
   const mk = s.mk.slice().sort((a,b)=>b.net-a.net), best = mk[0], carb = state.fuel==='gazole' ? 'gazole' : 'sans plomb';
+  const bd = (t, k = 'n') => `<span class="bd ${k}">${esc(t)}</span>`;
   const mcard = m=>{
     const temps = Math.max(0, m.prix - m.tr - m.net);
-    let trajet;
-    if (m.m.local) trajet = ['Vente à la ferme', 'pas de trajet'];
-    else if (LOC.mode==='fret') trajet = [`Transport ${nf2.format(FRET_KG)} €/kg`, `${eur(state.place)} de place par marché`];
-    else { const fuelE = 2*m.km*state.conso/100*s.fuelP; trajet = [`${nf0.format(m.km)} km`, `${eur(2*m.km*(state.conso/100*s.fuelP + state.usure) + state.place)} par jour de marché`, fuelE >= .5 && `dont ${eur(fuelE)} de ${carb}`]; }
     const ux = U(c)==='kg' ? 'kg' : 'pièce', cal = CAL[c.id] && CAL[c.id][m.m.id];
-    const rang = (...b) => `<span class="bd-row">${b.filter(Boolean).map(([t, k]) => `<span class="bd ${k || 'n'}">${esc(t)}</span>`).join('')}</span>`;
+    let trajet;   // une ligne : d'où vient le coût du transport
+    if (m.m.local) trajet = 'Vente à la ferme, pas de trajet';
+    else if (LOC.mode==='fret') trajet = `Transport ${nf2.format(FRET_KG)} €/kg, ${eur(state.place)} de place par marché`;
+    else { const fuelE = 2*m.km*state.conso/100*s.fuelP; trajet = `À ${nf0.format(m.km)} km, ${eur(2*m.km*(state.conso/100*s.fuelP + state.usure) + state.place)} par jour de marché${fuelE >= .5 ? `, dont ${eur(fuelE)} de ${carb}` : ''}`; }
     return `<li class="mcard${m===best?' best':''}">
       <span class="m-top"><span class="m-name">${esc(m.m.nom)}</span>${m===best?'<span class="badge">le meilleur</span>':''}</span>
       <span class="m-net ${m.net<0?'perte':'gain'}">${nf2.format(m.net)} €<small> ${Upar(c)} pour vous</small></span>
-      ${rang([`Vendu ${nf2.format(m.prix)} €/${ux}`], m.tr>0 && [`Transport −${nf2.format(m.tr)} €`, 'w'], temps>.005 && [`Temps de vente −${nf2.format(temps)} €`, 'w'])}
-      ${rang(...trajet.map(t => t && [t]))}${cal ? rang([`Relevé DAAF : ${nf2.format(cal.last.prix)} €/${ux} (${fd(cal.last.date)})`]) : ''}</li>`; };
+      <span class="bd-row">${bd(`Vendu ${nf2.format(m.prix)} €/${ux}`)}${m.tr>0 ? bd(`− Transport ${nf2.format(m.tr)} €`, 'w') : ''}${temps>.005 ? bd(`− Temps de vente ${nf2.format(temps)} €`, 'w') : ''}</span>
+      <span class="m-info"><span>${esc(trajet)}</span>${cal ? `<span>Relevé DAAF du ${esc(fd(cal.last.date))} : ${nf2.format(cal.last.prix)} €/${ux}</span>` : ''}</span></li>`; };
   $('#vList').innerHTML = mk.slice(0,3).map(mcard).join(''); $('#vList2').innerHTML = mk.slice(3).map(mcard).join('');
   $('#vMore').hidden = mk.length <= 3; $('#vMoreSum').textContent = `Voir les ${mk.length-3} autres marchés`;
-  const r = saturation(s);
-  $('#vSat').innerHTML = r.on ? `<p class="sat big"><span class="sat-ic" aria-hidden="true"></span><span><b>Marché saturé pour ${esc(nomCourt(c).toLowerCase())}.</b> ${esc(satText(s, r))}. ${esc(satAlt(s, r))}</span></p>`
-    : (r.tr ? `<div class="bd-row">${[`<span class="bd ${r.tr.ch>=0 ? 'g' : 'w'}">DAAF : ${pct(Math.abs(r.tr.ch))} ${r.tr.ch>=0?'de plus':'de moins'} que les semaines d’avant</span>`, r.now && '<span class="bd w">Marché chargé en ce moment</span>', `<span class="bd g">${V ? 'Pas de marché saturé en vue ces prochaines semaines' : `Pas de marché saturé en vue pour une récolte ${esc(plage([s.h0, s.h1]))}`}</span>`].filter(Boolean).join('')}</div>` : '');
-  const second = mk[1], F = FUEL[state.fuel];
-  const dn = DERNIER[c.id], anyReal = s.mk.some(m=>m.src!=='estim');
-  const bd = (t, k = 'n') => `<span class="bd ${k}">${esc(t)}</span>`, rangee = (...b) => `<div class="bd-row">${b.filter(Boolean).join('')}</div>`;
+  const r = saturation(s), nom = nomCourt(c);
+  $('#vSat').innerHTML = r.on ? `<p class="sat big"><span class="sat-ic" aria-hidden="true"></span><span><b>Marché saturé pour ${esc(nom.toLowerCase())}.</b> ${esc(satText(s, r))}. ${esc(satAlt(s, r))}</span></p>` : '';
+  const second = mk[1], F = FUEL[state.fuel], dn = DERNIER[c.id], anyReal = s.mk.some(m=>m.src!=='estim');
+  const lab = (t, ...x) => { const l = x.filter(Boolean); return l.length ? `<div class="pa-l"><b>${esc(t)}</b><span class="bd-row">${l.join('')}</span></div>` : ''; };   // une ligne : un titre, puis des pastilles
   const ecartM = second && best.net > second.net ? `${eur((best.net-second.net)*sold)} de plus que ${second.m.nom} ${V ? 'par an' : 'sur toute la récolte'}` : '';
-  $('#vNote').innerHTML = rangee(bd(`Meilleur : ${best.m.nom}`, 'g'), ecartM && bd(ecartM)) +
-    (LOC.mode==='fret' ? '' : rangee(bd(`Carburant : ${nf1.format(state.conso)} L/100 km`), bd(`${carb.charAt(0).toUpperCase() + carb.slice(1)} à ${nf2.format(F.last.v)} €/L en ${moisCle(F.last.k)} (prix préfectoral), prolongé jusqu’à la récolte`))) +
-    rangee(...(dn ? [bd(`DAAF le ${fd(dn.d)} : ${nf2.format(dn.prix)} ${Up(c)} en moyenne ${TERR.en}`), dn.min && dn.max && bd(`de ${nf2.format(dn.min)} à ${nf2.format(dn.max)} €`), dn.min && dn.max && dn.obs && bd(`le plus souvent ${nf2.format(dn.obs)} €`)] : [bd('Prix estimés : pas encore de relevé DAAF pour ce produit', 'w')]),
-      !anyReal && bd('Sans mercuriales, les marchés côtiers ont le même prix estimé : le transport les départage', 'w')) +
+  const sens = r.tr && !r.on ? bd(`Prix ${pct(Math.abs(r.tr.ch))} ${r.tr.ch>=0 ? 'plus haut' : 'plus bas'} que les semaines d’avant`, r.tr.ch>=0 ? 'g' : 'w') : '';
+  $('#vNote').innerHTML =
+    lab(`${nom} : prix relevés`, ...(dn ? [bd(`DAAF du ${fd(dn.d)} : ${nf2.format(dn.prix)} ${Up(c)} en moyenne ${TERR.en}`), dn.min && dn.max && bd(`de ${nf2.format(dn.min)} à ${nf2.format(dn.max)} €${dn.obs ? `, le plus souvent ${nf2.format(dn.obs)} €` : ''}`), sens] : [bd('Pas encore de relevé DAAF pour ce produit : prix estimés', 'w')]),
+      !anyReal && bd('Sans relevés, les marchés côtiers ont le même prix estimé : le transport les départage', 'w')) +
+    (r.on || !r.tr ? '' : lab(`${nom} : marché saturé ?`, r.now && bd('Marché chargé en ce moment', 'w'), bd(V ? 'Aucun en vue ces prochaines semaines' : `Aucun en vue pour une récolte ${plage([s.h0, s.h1])}`, 'g'))) +
+    lab('Où vendre le mieux', bd(best.m.nom, 'g'), ecartM && bd(ecartM)) +
+    (LOC.mode==='fret' ? '' : lab('Frais de route', bd(`${carb.charAt(0).toUpperCase() + carb.slice(1)} à ${nf2.format(F.last.v)} €/L (${moisCle(F.last.k)}, prix préfectoral)`), bd(`${nf1.format(state.conso)} L/100 km`), bd('Prix supposé stable jusqu’à la récolte'))) +
     '<p class="small muted">Réglez votre véhicule et vos frais dans « Mes réglages ».</p>';
 }
 function bestWeek(id){ const a = GRID[id]; let b = 0; for (let i=1;i<52;i++) if (a[i].score > a[b].score) b = i; return b; }
@@ -1004,15 +1011,23 @@ function initControls(){
     Object.assign(state, keep);
     return `récolte vers le ${fd(weekDate(sm.h0))}, environ ${nf0.format(sm.rdt*surf)} kg`;
   }
-  $('#plForm').addEventListener('submit', e=>{ e.preventDefault(); const parc = $('#plParc').value, P = state.parcelles.find(q=>q.id===parc);
-    if (!P){ $('#plMsg').textContent = 'Ajoutez d’abord une parcelle (onglet Parcelles).'; return; }
+  $('#plParc').addEventListener('change', lieuAutre);
+  $('#plForm').addEventListener('submit', e=>{ e.preventDefault(); let parc = $('#plParc').value, P = state.parcelles.find(q=>q.id===parc), neuf = '';
+    if (parc === AUTRE){ // un emplacement qui n'est pas une parcelle déclarée : il rejoint la liste des parcelles, à placer sur le plan plus tard
+      const nom = $('#plLieu').value.trim() || 'Autre emplacement', su = parseFloat($('#plSurf').value);
+      if (!(su > 0)){ $('#plMsg').textContent = 'Indiquez la surface plantée, en m².'; return; }
+      P = state.parcelles.find(q=>q.nom.toLowerCase() === nom.toLowerCase());
+      if (!P){ P = {id:uid(), nom, surface:Math.round(su), basse:0}; state.parcelles.push(P); neuf = ` L’emplacement « ${nom} » est ajouté à vos parcelles : vous pourrez le placer sur le plan plus tard.`; }
+      parc = P.id; $('#plLieu').value = '';
+    }
+    if (!P){ $('#plMsg').textContent = 'Choisissez où vous plantez.'; return; }
     const cult = $('#plCult').value, date = $('#plDate').value || isoDay(new Date()), surf = parseFloat($('#plSurf').value) || P.surface, ex = extras();
     const as = PRO.a('fiche_plantation') ? $('#plAssoc').value : '';
     if (as && as !== cult && !CROP[cult].perenne && !CROP[as].perenne){ // deux cultures sur la même planche : deux lignes du carnet reliées entre elles
       const part = Math.min(90, Math.max(5, parseFloat($('#plPart').value) || 30)), s2 = Math.round(surf*part/100), s1 = surf - s2, gid = uid();
       const m1 = planter(P, parc, cult, date, s1, Object.assign({assoc:gid}, ex)), m2 = planter(P, parc, as, date, s2, Object.assign({assoc:gid}, ex));
-      $('#plMsg').textContent = `C’est noté : ${CROP[cult].nom} (${nf0.format(s1)} m²) associé à ${CROP[as].nom} (${nf0.format(s2)} m²) sur « ${P.nom} ». ${CROP[cult].nom} : ${m1}. ${CROP[as].nom} : ${m2}.`;
-    } else $('#plMsg').textContent = `C’est noté : ${CROP[cult].nom} sur « ${P.nom} ». ${planter(P, parc, cult, date, surf, ex).replace(/^./, m=>m.toUpperCase())}.`;
+      $('#plMsg').textContent = `C’est noté : ${CROP[cult].nom} (${nf0.format(s1)} m²) associé à ${CROP[as].nom} (${nf0.format(s2)} m²) sur « ${P.nom} ». ${CROP[cult].nom} : ${m1}. ${CROP[as].nom} : ${m2}.${neuf}`;
+    } else $('#plMsg').textContent = `C’est noté : ${CROP[cult].nom} sur « ${P.nom} ». ${planter(P, parc, cult, date, surf, ex).replace(/^./, m=>m.toUpperCase())}.${neuf}`;
     update(); });
   const plArbre = () => { const c = CROP[$('#plCult').value]; $('#plArbreInfo').hidden = !(c && c.perenne); };
   const plAssocInfo = () => { const c = $('#plCult').value, a = $('#plAssoc').value, el = $('#plAssocInfo'); if (!el) return;
@@ -1020,8 +1035,8 @@ function initControls(){
     if (a === c){ el.textContent = 'Choisissez une culture différente.'; return; }
     if (!CROP[c] || !CROP[a]){ el.textContent = ''; return; }
     el.textContent = (BONS_DE[c]||[]).includes(a) ? `${CROP[a].nom} est un bon voisin de ${CROP[c].nom} : bonne association.` : (RAV_VOIS[c] && RAV_VOIS[c].has(a)) ? `Attention : ${CROP[a].nom} et ${CROP[c].nom} attirent les mêmes insectes. Séparez-les si vous le pouvez.` : `Pas d’effet particulier connu entre ${CROP[c].nom} et ${CROP[a].nom}.`; };
-  const plEcartInfo = () => { const d = DENS[$('#plCult').value], el = $('#plEcartInfo'); if (!el) return; $('#plR').placeholder = d ? `conseillé ${d.r}` : ''; $('#plP').placeholder = d ? `conseillé ${d.p}` : '';
-    el.textContent = d ? `Repère de l’appli pour ce légume : ${ecart(CROP[$('#plCult').value])}. Notez ce que vous avez réellement fait : cela aide à comparer les rendements.` : ''; };
+  const plEcartInfo = () => { const id = $('#plCult').value, v = VERGER.find(q => q.id === id), d = DENS[id] || (v && v.d), el = $('#plEcartInfo'); if (!el) return; $('#plR').placeholder = d ? `conseillé ${d.r}` : ''; $('#plP').placeholder = d ? `conseillé ${d.p}` : '';
+    el.textContent = d ? `Repère de l’appli pour ${v ? 'cet arbre' : 'ce légume'} : ${v ? ecartArbre(v) : ecart(CROP[id])}. Notez ce que vous avez réellement fait : cela aide à comparer les rendements.` : ''; };
   $('#plAssoc').innerHTML = '<option value="">Aucune culture associée</option>' + Object.entries(CATS).filter(([k])=>k!=='verger').map(([k,v])=>`<optgroup label="${esc(v.nom)}">${ALL.filter(c=>c.cat===k).map(c=>`<option value="${c.id}">${esc(c.nom)}</option>`).join('')}</optgroup>`).join('');
   $('#plCult').addEventListener('change', ()=>{ plAssocInfo(); plEcartInfo(); plArbre(); }); plArbre(); $('#plAssoc').addEventListener('change', plAssocInfo); plAssocInfo(); plEcartInfo();
   $('#ferme').addEventListener('click', e=>{ const b = e.target.closest('[data-act]'); if (!b) return; const id = b.dataset.id, act = b.dataset.act;
@@ -1739,9 +1754,10 @@ function prixAnnonce(cid, mid, iso){ // prix producteur que l'appli annonce pour
 }
 function renderCarnet(){
   const P = state.parcelles, L = state.plantations;
-  $('#plParc').innerHTML = P.length ? P.map(q=>`<option value="${q.id}">${esc(q.nom)}</option>`).join('') : '<option value="">Ajoutez d’abord une parcelle</option>';
-  if (state.parcelle && P.some(q=>q.id===state.parcelle)) $('#plParc').value = state.parcelle;
-  $('#plNoParc').hidden = P.length > 0; $('#plForm').hidden = !P.length;
+  const vParc = $('#plParc').value;
+  $('#plParc').innerHTML = P.map(q=>`<option value="${q.id}">${esc(q.nom)}</option>`).join('') + `<option value="${AUTRE}">Autre emplacement (pas encore déclaré)</option>`;
+  $('#plParc').value = P.some(q=>q.id===vParc) || vParc === AUTRE ? vParc : state.parcelle && P.some(q=>q.id===state.parcelle) ? state.parcelle : P.length ? P[0].id : AUTRE;
+  $('#plNoParc').hidden = P.length > 0; $('#plForm').hidden = false; lieuAutre();
   const today = new Date();
   $('#plList').innerHTML = L.length ? L.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>{ const c = CROP[x.culture], q = P.find(r=>r.id===x.parcelle), d = new Date(x.date+'T12:00:00');
       const pr = x.predRdt ? x.predRdt*(PERSO_F[x.culture] ? PERSO_F[x.culture].f : 1)*x.surface : null, rd = x.recolteDate ? new Date(x.recolteDate+'T12:00:00') : null;
@@ -1935,7 +1951,7 @@ window.CMG = {
   territoire: TERR_ID,
   etat: () => JSON.parse(JSON.stringify(state)),
   /* Ce dont js/ferme.js (Ma ferme : plan, arbres, rendement réel) a besoin ; il lit et modifie le même état que l'appli */
-  api: {get state(){ return state; }, TERR, TERR_ID, VERGER, CROP, DENS, MOISL, SOLS, get SOILFX(){ return SOILFX; }, PRO, vergerCalc, esc, nf0, nf1, nf2, eur, sgn, fd, fdy, isoDay, uid, update, save, openAcc},
+  api: {get state(){ return state; }, TERR, TERR_ID, VERGER, CROP, DENS, MOISL, SOLS, get SOILFX(){ return SOILFX; }, PRO, vergerCalc, ecartArbre, esc, nf0, nf1, nf2, eur, sgn, fd, fdy, isoDay, uid, update, save, openAcc},
   appliquer: (partiel) => { const keep = state.week; Object.assign(state, partiel); if (!Array.isArray(state.parcelles)) state.parcelles = []; if (!Array.isArray(state.plantations)) state.plantations = []; if (!Array.isArray(state.arbres)) state.arbres = []; if (partiel.onboarded) $('#onboard').hidden = true; update(); state.week = keep; renderDetail(); markHeatSel(); majCloche(); },
   archives: a => TERR.cloud ? appliquerArchives(a) : null // la base en ligne ne contient que les archives de la Guyane
 };

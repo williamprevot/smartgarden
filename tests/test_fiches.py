@@ -126,6 +126,10 @@ def chiffres(t):
     manque = [a for a in attendu if a not in txt]
     labels = pg.evaluate("() => [...document.querySelectorAll('#dRef dt')].map(d => d.textContent)")
     ok(not manque and all(l in labels for l in ('Première récolte', 'Plants', 'Rendement', 'Mise en place', 'Entretien par an', 'Travail pour 100 m²')) and 'Principaux ennemis' not in labels, 'fruit (ananas) : 1re récolte, plants, rendement, mise en place, entretien, travail ; ennemis dans l’identité %s' % manque)
+    ok('Avec d’autres cultures' not in labels, 'ananas : pas d’écart d’agroforesterie dans la fiche (aucune source)')
+    t.fiche(pg, 'avocat'); pg.evaluate(CHIFFRES); pg.wait_for_timeout(150)
+    txt = pg.locator('#dRef').text_content().replace('\xa0', ' ').replace('\u202f', ' ')
+    ok('Avec d’autres cultures' in txt and '10 m entre arbres' in txt and 'étage moyen ou haut' in txt, 'avocat : écart de 10 m entre arbres en agroforesterie dans la fiche')
     ok(errs == [], 'aucune erreur %s' % errs[:2]); ctx.close()
     # toutes les cultures, dans chaque territoire : des chiffres complets, jamais « undefined » ni « NaN »
     for terr, q, pas in (('guyane', '', 1), ('guadeloupe', '?t=guadeloupe&test=1', 5), ('martinique', '?t=martinique&test=1', 5), ('reunion', '?t=reunion&test=1', 5)):
