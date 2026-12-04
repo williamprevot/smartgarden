@@ -1,5 +1,6 @@
 """Ma ferme : parcours complet, rubrique unique, intitulés, mode hors connexion, verrou Pro."""
 import json
+from commun import PARCOURS_VU
 KEY = 'calendrier-maraicher-guyane-v3'
 OLD = {'onboarded': True, 'parcelles': [{'id': 'p1', 'nom': 'Haut', 'surface': 800, 'basse': 20}, {'id': 'p2', 'nom': 'Bas', 'surface': 1200, 'basse': 60}],
        'parcelle': 'p1', 'surface': 800, 'basse': 20,
@@ -118,7 +119,7 @@ def rubrique(t):
     """Anciennes données, fiches de parcelle, bouton « Je plante », onglets sur petit écran."""
     ok = t.ok
     # ---- 1. données d'une version précédente, sans compte
-    ctx = t.contexte(init=["localStorage.setItem('cmg-tour-v1','1');", "if(!localStorage.getItem('%s')) localStorage.setItem('%s', %s);" % (KEY, KEY, json.dumps(json.dumps(OLD)))], routes=t.routes_locales())
+    ctx = t.contexte(init=["localStorage.setItem('cmg-tour-v1','1');", PARCOURS_VU, "if(!localStorage.getItem('%s')) localStorage.setItem('%s', %s);" % (KEY, KEY, json.dumps(json.dumps(OLD)))], routes=t.routes_locales())
     pg, errs = t.page(ctx); pg.goto(t.BASE); pg.wait_for_timeout(1500)
     ok(len(t.etat(pg)['parcelles']) == 2 and len(t.etat(pg)['plantations']) == 1, 'données d’avant retrouvées : 2 parcelles, 1 plantation')
     pg.evaluate("() => { document.getElementById('accFerme').open = true; }"); pg.wait_for_timeout(500)
@@ -231,7 +232,7 @@ def hors_connexion(t):
     """Sans Supabase : pas de bouton Se connecter, Ma ferme reste utilisable (stockage local)."""
     ok = t.ok
     # configuration d'origine : aucun placeholder remplacé
-    ctx, pg, errs = t.nouveau(cloud=False, attente=1500, etat=False)
+    ctx, pg, errs = t.nouveau(cloud=False, attente=1500)
     ok(not pg.locator('#compteBtn').is_visible(), 'config d’origine : bouton Se connecter caché (pas de Supabase)')
     ok(pg.locator('#accFerme').count() == 1 and pg.locator('#ferme').count() == 1, 'Ma ferme présent')
     pg.evaluate("() => { document.getElementById('accFerme').open = true; }"); pg.wait_for_timeout(400)

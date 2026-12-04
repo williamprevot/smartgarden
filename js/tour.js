@@ -1,7 +1,8 @@
-/* Visite guidée : quelques écrans qui montrent, un à un, les parties de l'appli.
-   - Démarre toute seule à la fin du guide de départ (les 3 questions), une seule fois par appareil.
+/* Visite guidée : quatre écrans courts qui montrent la page d'accueil, rien de plus.
+   - Démarre toute seule à la fin des questions de départ, une seule fois par appareil (sauf si on a choisi « Passer »).
    - Pour ceux qui ont déjà un profil : une invitation discrète, une seule fois.
-   - Se relance à tout moment avec « Revoir la visite guidée » dans les réglages. */
+   - Se relance à tout moment avec « Revoir la visite guidée » dans les réglages.
+   Chaque rubrique a ensuite son propre petit guide, la première fois qu'on y arrive (js/parcours.js). */
 (function(){
   'use strict';
   const CLE = 'cmg-tour-v1';
@@ -10,56 +11,42 @@
   const reduit = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const vu = () => { try { return localStorage.getItem(CLE) === '1'; } catch(e){ return false; } };
   const marquerVu = () => { try { localStorage.setItem(CLE, '1'); } catch(e){} };
-  const pro = f => PRO.actif && !PRO.a(f) ? ' Cette rubrique fait partie de SmartGarden Pro.' : '';
 
-  /* Chaque étape : une phrase courte, puis des puces (badges) qui résument l'essentiel */
+  /* Chaque étape : une phrase courte, puis des puces qui résument l'essentiel. Les cadres ne montrent que ce qui est sur la page d'accueil. */
   const ETAPES = [
-    {sel: '#settings > summary', titre: 'Vos réglages',
-     texte: () => 'L’appli calcule tous les gains pour votre ferme.',
-     puces: ['Votre lieu', 'Votre surface', 'Votre façon de cultiver', 'Votre véhicule']},
     {sel: '#recoList .rcard', titre: 'Quoi planter cette semaine',
-     texte: () => 'Chaque carte est un légume qui rapporte.' + (PRO.actif && !PRO.a('detail_culture') ? ' Le détail fait partie de SmartGarden Pro.' : ' Touchez-la pour tout savoir.'),
-     puces: ['Gros chiffre vert : votre gain', 'Quand récolter', 'Où vendre']},
-    {sel: '#tri', titre: 'Classer les légumes',
-     texte: () => 'Choisissez ce qui passe en premier.' + (PRO.actif && !PRO.a('tri_concurrence') ? ' Le second classement fait partie de SmartGarden Pro.' : ''),
-     puces: ['Plus gros gain', 'Moins de concurrence']},
-    {sel: '#cloche', titre: 'La cloche',
-     texte: () => 'Elle vous dit chaque semaine quoi planter et quoi récolter.',
-     puces: ['Démarrez votre plan', 'Un chiffre rouge = à faire', 'Touchez « Fait » une fois terminé']},
+     texte: () => 'Un légume à planter maintenant, avec ce qu’il peut vous rapporter.' + (PRO.actif && !PRO.a('detail_culture') ? ' Le détail fait partie de SmartGarden Pro.' : ' Touchez-la pour tout savoir.'),
+     puces: ['Gain possible', 'Quand récolter', 'Où vendre']},
     {sel: 'nav.quick', titre: 'Les quatre rubriques',
-     texte: () => 'Touchez-en une pour y aller directement.',
+     texte: () => 'Touchez-en une pour y aller. La première fois, un petit guide vous explique comment la lire.',
      puces: ['Quoi planter', 'Fruits et légumes', 'Où vendre', 'En savoir plus']},
-    {sel: '#fiches > .block-head', titre: 'Détails de mes fruits et légumes',
-     texte: () => 'Choisissez une culture dans le menu.' + pro('detail_culture'),
-     puces: ['Fiche d’identité', 'Quand planter', 'Ce qu’elle rapporte', 'Tous les chiffres', 'Voisins et rotation']},
-    {sel: '#vendre > .block-head', titre: 'Où vendre',
-     texte: () => 'Les marchés comparés pour la culture choisie, une fois carburant et place payés.' + pro('marches'),
-     puces: ['Reste par kilo', 'Distance', 'Prix relevés']},
-    {sel: '#plus > h2', titre: 'En savoir plus',
-     texte: () => 'Votre plan de l’année défile semaine par semaine.' + (pro('plan_annuel') || pro('ferme')),
-     puces: ['Mon plan de l’année', 'Calendrier annuel', 'Climat', 'Ma ferme', 'À propos, en bas de page']},
-    {sel: null, titre: 'Bon à savoir',
-     texte: () => 'Les gains sont des estimations, pas une promesse de revenu.',
-     puces: ['Variez vos légumes', 'Étalez vos semis', 'Visite à revoir dans les réglages']}
+    {sel: '#settings > summary', titre: 'Vos réponses',
+     texte: () => 'Elles sont ici, et vous pouvez tout changer à tout moment.',
+     puces: ['Lieu', 'Surface', 'Façon de travailler', 'Véhicule']},
+    {sel: '#premiers:not([hidden])', titre: 'Vos premiers pas',
+     texte: () => 'Trois petites actions pour bien démarrer. Elles se cochent toutes seules.',
+     puces: ['Dans l’ordre que vous voulez', 'Vous pouvez les masquer']}
   ];
 
-  let racine = null, etapes = [], i = 0, ouvert = false, retour = null, raf = 0;
+  let racine = null, etapes = [], i = 0, ouvert = false, retour = null, raf = 0, mode = null;
 
   function visible(el){ if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; }
   function construire(){
     racine = document.createElement('div'); racine.className = 'tour'; racine.id = 'tour'; racine.hidden = true;
     racine.innerHTML = `<div class="tour-fond"></div><div class="tour-anneau" hidden></div>
       <div class="tour-carte" role="dialog" aria-modal="true" aria-labelledby="tourT" aria-describedby="tourX" tabindex="-1">
-        <div class="tour-etape" id="tourN"></div>
+        <div class="tour-haut"><div class="tour-etape" id="tourN"></div><div class="ob-steps" id="tourB" aria-hidden="true"></div></div>
         <h2 id="tourT"></h2><p id="tourX"></p><div class="bd-row tour-puces" id="tourP"></div>
         <div class="tour-nav"><button type="button" class="linkbtn" id="tourPasser">Passer la visite</button><span class="tour-grow"></span>
           <button type="button" class="btn ghost" id="tourPrec">Précédent</button><button type="button" class="btn" id="tourSuiv">Suivant</button></div>
+        <button type="button" class="linkbtn tour-plus" id="tourPlus" hidden>Ne plus afficher ces explications</button>
       </div>`;
     document.body.append(racine);
     racine.addEventListener('click', e => {
       if (e.target.closest('#tourSuiv')) return i >= etapes.length - 1 ? fermer() : aller(i + 1);
       if (e.target.closest('#tourPrec')) return aller(i - 1);
       if (e.target.closest('#tourPasser')) return fermer();
+      if (e.target.closest('#tourPlus')) { if (mode && mode.plus) mode.plus(); return fermer(); }
     });
     racine.addEventListener('keydown', e => {
       if (e.key === 'Escape') return fermer();
@@ -90,12 +77,14 @@
   function aller(n){
     i = Math.max(0, Math.min(etapes.length - 1, n));
     const e = etapes[i], el = e.sel ? $(e.sel) : null;
-    $('#tourN').textContent = `${i + 1} sur ${etapes.length}`;
+    $('#tourN').textContent = (mode && mode.nom ? mode.nom + ', ' : '') + `${i + 1} sur ${etapes.length}`;
+    $('#tourB').innerHTML = etapes.map((_, k) => `<span${k <= i ? ' class="on"' : ''}></span>`).join('');
     $('#tourT').textContent = e.titre; $('#tourX').textContent = e.texte();
     $('#tourP').replaceChildren(...(e.puces || []).map(t => { const b = document.createElement('span'); b.className = 'bd'; b.textContent = t; return b; }));
     $('#tourPrec').hidden = i === 0;
-    $('#tourSuiv').textContent = i === etapes.length - 1 ? 'Terminer' : 'Suivant';
-    $('#tourPasser').hidden = i === etapes.length - 1;
+    $('#tourSuiv').textContent = i === etapes.length - 1 ? (mode && mode.terminer) || 'Terminer' : 'Suivant';
+    $('#tourPasser').hidden = i === etapes.length - 1; $('#tourPasser').textContent = (mode && mode.passer) || 'Passer la visite';
+    $('#tourPlus').hidden = !(mode && mode.plus);
     if (el && visible(el)) {
       const r = el.getBoundingClientRect(), H = innerHeight, haut = Math.min(r.height, H * .45);
       const y = r.top + scrollY - Math.max(70, (H * .5 - haut) / 2 - (H > 600 ? 40 : 0));
@@ -105,29 +94,34 @@
     $('#tourSuiv').focus({preventScroll: true});
   }
 
-  function demarrer(){
-    if (ouvert) return;
+  /* Sans argument : la visite de la page d'accueil. Avec {nom, etapes, terminer, passer, fin, plus} : le tutoriel d'une rubrique, dans la même fenêtre. */
+  function demarrer(opts){
+    if (ouvert) return false;
     if (!racine) construire();
-    etapes = ETAPES.filter(e => !e.sel || visible($(e.sel)));
-    if (!etapes.length) return;
+    mode = opts && opts.etapes ? opts : null;
+    etapes = (mode ? mode.etapes : ETAPES).filter(e => !e.sel || visible($(e.sel)));
+    if (!etapes.length) { mode = null; return false; }
     const inv = $('.tour-invite'); if (inv) inv.remove();
     retour = document.activeElement; ouvert = true; racine.hidden = false; document.body.classList.add('tour-ouvert');
     const st = $('#settings'); if (st) st.open = false;
-    scrollTo({top: 0, behavior: 'auto'});
+    if (!mode) scrollTo({top: 0, behavior: 'auto'});
     aller(0); cancelAnimationFrame(raf); raf = requestAnimationFrame(placer);
+    return true;
   }
   function fermer(){
     if (!ouvert) return;
+    const m = mode; mode = null;
     ouvert = false; cancelAnimationFrame(raf); racine.hidden = true; document.body.classList.remove('tour-ouvert');
-    marquerVu();
-    scrollTo({top: 0, behavior: reduit() ? 'auto' : 'smooth'});
     if (retour && retour.focus) { try { retour.focus({preventScroll: true}); } catch(e){} }
+    if (m) { if (m.ferme) m.ferme(); return; }          // tutoriel d'une rubrique : on la marque comme vue
+    marquerVu();
+    window.dispatchEvent(new Event('cmg:tourfin'));
   }
 
   /* Invitation pour ceux qui ont déjà fini le guide de départ avant l'arrivée de la visite */
   function inviter(){
     if (vu() || ouvert || document.querySelector('.tour-invite')) return;
-    const ob = $('#onboard'); if (!ob || !ob.hidden) return;
+    const ob = $('#onboard'); if (!ob || !ob.hidden || document.body.classList.contains('premier')) return;
     const cible = $('nav.quick'); if (!cible) return;
     const b = document.createElement('div'); b.className = 'tour-invite'; b.setAttribute('role', 'note');
     b.innerHTML = '<p><b>Nouveau : la visite guidée.</b> Une minute pour voir comment lire les conseils de l’appli.</p><div class="row-btns"><button type="button" class="btn" id="tiOui">Faire la visite</button><button type="button" class="btn ghost" id="tiNon">Non merci</button></div>';
@@ -137,9 +131,9 @@
   }
 
   /* Branchements */
-  window.addEventListener('cmg:onboarded', () => { if (!vu()) setTimeout(demarrer, 500); });
+  window.addEventListener('cmg:onboarded', ev => { if (ev.detail && ev.detail.applique && !vu()) setTimeout(demarrer, 400); });
   const again = $('#tourAgain'); if (again) again.addEventListener('click', demarrer);
   const etat = window.CMG && window.CMG.etat ? window.CMG.etat() : null;
   if (etat && etat.onboarded) setTimeout(inviter, 1500);
-  window.TOUR = {demarrer, fermer};
+  window.TOUR = {demarrer, fermer, prevue: () => !vu(), ouverte: () => ouvert};
 })();

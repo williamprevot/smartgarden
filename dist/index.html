@@ -89,16 +89,26 @@
 
   <section class="block onboard" id="onboard" hidden aria-labelledby="obTitle">
     <div class="ob-top">
-      <div class="eyebrow">Bienvenue ! 3 questions pour commencer</div>
-      <div class="ob-steps" aria-hidden="true"><span data-s="1"></span><span data-s="2"></span><span data-s="3"></span></div>
+      <div class="eyebrow" id="obEyebrow">Bienvenue !</div>
+      <div class="ob-steps" id="obSteps" aria-hidden="true"></div>
     </div>
-    <div class="ob-step" data-step="1">
-      <h2 id="obTitle">Où est votre exploitation ?</h2>
+    <div class="ob-step" data-step="profil">
+      <h2 id="obTitle">Qu’est-ce qui vous amène ?</h2>
+      <p class="muted">Choisissez ce qui vous ressemble le plus : l’appli vous guide pas à pas. Vous pourrez changer plus tard.</p>
+      <div class="ob-choices" id="obProfil">
+        <button type="button" data-v="debut"><b>Je démarre</b><span>Je veux savoir quoi planter et quand récolter</span></button>
+        <button type="button" data-v="vendeur"><b>Je vends sur les marchés</b><span>Je veux savoir où vendre pour gagner le plus</span></button>
+        <button type="button" data-v="fruits"><b>J’ai des arbres fruitiers</b><span>Écartement, rendement et vente de mes fruits</span></button>
+        <button type="button" data-v="ferme"><b>Je gère toute ma ferme</b><span>Parcelles, plan de l’année, rotation des cultures</span></button>
+      </div>
+    </div>
+    <div class="ob-step" data-step="lieu" hidden>
+      <h2>Où est votre exploitation ?</h2>
       <p class="muted">Pour connaître la pluie de votre zone, votre sol et la route jusqu'aux marchés.</p>
       <div class="locrow"><select id="obLieu" aria-label="Commune ou lieu-dit"></select><button type="button" class="btn ghost" id="obGps">Me localiser</button></div>
       <p class="small muted" id="obLieuInfo" role="status"></p>
     </div>
-    <div class="ob-step" data-step="2" hidden>
+    <div class="ob-step" data-step="culture" hidden>
       <h2>Comment cultivez-vous ?</h2>
       <p class="muted">Vous pourrez changer plus tard.</p>
       <div class="ob-choices" id="obCond">
@@ -108,8 +118,10 @@
       </div>
       <label class="small" for="obSurf">Surface que vous voulez planter (m²)</label>
       <input type="number" id="obSurf" min="10" step="50" inputmode="numeric" class="ob-input">
+      <span class="small" id="lblObMeca">Comment travaillez-vous la terre ?</span>
+      <div class="seg ob-fuel" id="obMeca" role="group" aria-labelledby="lblObMeca"><button type="button" data-v="main">À la main</button><button type="button" data-v="moto">Motoculteur</button><button type="button" data-v="tracteur">Tracteur</button></div>
     </div>
-    <div class="ob-step" data-step="3" hidden>
+    <div class="ob-step" data-step="vehicule" hidden>
       <h2>Avec quel véhicule allez-vous au marché ?</h2>
       <p class="muted">Pour calculer le carburant au prix de la préfecture.</p>
       <div class="ob-choices" id="obVeh">
@@ -117,6 +129,8 @@
         <button type="button" data-v="10"><b>Pick-up</b><span>environ 10 L aux 100 km</span></button>
         <button type="button" data-v="13"><b>Camionnette</b><span>environ 13 L aux 100 km</span></button>
       </div>
+      <label class="small" for="obConso">Votre consommation réelle, si vous la connaissez (L aux 100 km)</label>
+      <input type="number" id="obConso" min="2" max="60" step="0.5" inputmode="decimal" class="ob-input">
       <div class="seg ob-fuel" id="obFuel" role="group" aria-label="Carburant"><button type="button" data-v="essence">Essence</button><button type="button" data-v="gazole">Diesel</button></div>
     </div>
     <div class="ob-nav">
@@ -133,11 +147,23 @@
       <span class="set-grid" id="profil">
         <span class="set-cell"><span class="set-k">Lieu</span><b id="pLieu"></b><span class="set-s" id="pLieuS"></span></span>
         <span class="set-cell"><span class="set-k">Façon de cultiver</span><b id="pCond"></b></span>
-        <span class="set-cell"><span class="set-k">Surface</span><b id="pSurf"></b></span>
+        <span class="set-cell"><span class="set-k">Surface</span><b id="pSurf"></b><span class="set-s" id="pSurfS"></span></span>
         <span class="set-cell"><span class="set-k">Véhicule</span><b id="pVeh"></b><span class="set-s" id="pVehS"></span></span>
       </span>
     </summary>
   <div class="controls" role="group" aria-label="Réglages">
+    <p class="set-h">Mon profil</p>
+    <div class="field wide">
+      <span class="lbl" id="lblProfil">Ce qui m’intéresse le plus</span>
+      <div class="seg" id="profilSel" role="group" aria-labelledby="lblProfil">
+        <button type="button" data-v="debut">Je démarre</button>
+        <button type="button" data-v="vendeur">Je vends</button>
+        <button type="button" data-v="fruits">Mes arbres</button>
+        <button type="button" data-v="ferme">Ma ferme</button>
+      </div>
+      <span class="small muted">Change les « premiers pas » proposés sur l’écran d’accueil.</span>
+    </div>
+    <p class="set-h">Mon exploitation</p>
     <div class="field wide">
       <label for="lieu">Emplacement de l'exploitation</label>
       <div class="locrow"><select id="lieu"></select><button type="button" class="btn ghost" id="gps">Me localiser</button></div>
@@ -159,10 +185,6 @@
       <input type="number" id="surface" min="10" step="50" inputmode="numeric">
     </div>
     <div class="field">
-      <label for="vendu">Part de la récolte que vous vendez (%)</label>
-      <input type="number" id="vendu" min="10" max="100" step="5" inputmode="numeric">
-    </div>
-    <div class="field">
       <label for="parcSel">Parcelle</label>
       <select id="parcSel"></select>
     </div>
@@ -171,6 +193,20 @@
       <input type="range" id="basse" min="0" max="100" step="10">
       <span class="small muted" id="solInfo"></span>
     </div>
+    <p class="set-h">Mon travail</p>
+    <div class="field wide">
+      <span class="lbl" id="lblMeca">Comment vous travaillez la terre</span>
+      <div class="seg" id="meca" role="group" aria-labelledby="lblMeca">
+        <button type="button" data-v="main">À la main</button>
+        <button type="button" data-v="moto">Motoculteur</button>
+        <button type="button" data-v="tracteur">Tracteur</button>
+      </div>
+      <span class="small muted" id="mecaInfo"></span>
+    </div>
+    <div class="field">
+      <label for="hmod">Mes heures de travail au champ (% du référentiel)</label>
+      <input type="number" id="hmod" min="30" max="200" step="5" inputmode="numeric">
+    </div>
     <div class="field">
       <span class="lbl" id="lblMo">Votre temps de travail</span>
       <div class="seg" id="mo" role="group" aria-labelledby="lblMo">
@@ -178,9 +214,15 @@
         <button type="button" data-v="famille">Non compté</button>
       </div>
     </div>
+    <p class="set-h">Mes ventes et mon véhicule</p>
     <div class="field">
-      <label for="conso">Consommation du véhicule (L/100 km)</label>
-      <input type="number" id="conso" min="3" max="40" step="0.5" inputmode="decimal">
+      <label for="vendu">Part de la récolte que vous vendez (%)</label>
+      <input type="number" id="vendu" min="10" max="100" step="5" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label for="conso">Consommation de mon véhicule (L aux 100 km)</label>
+      <input type="number" id="conso" min="2" max="60" step="0.5" inputmode="decimal">
+      <span class="small muted">Petite voiture 6, pick-up 10, camionnette 13. Mettez le chiffre réel si vous le connaissez.</span>
     </div>
     <div class="field">
       <span class="lbl" id="lblFuel">Carburant du véhicule</span>
@@ -190,6 +232,7 @@
       </div>
       <span class="small muted" id="fuelInfo"></span>
     </div>
+    <p class="set-h">Animaux, prudence et affichage</p>
     <div class="field wide">
       <span class="lbl" id="lblAnim">Animaux et insectes nuisibles</span>
       <div class="seg" id="pression" role="group" aria-labelledby="lblAnim">
@@ -228,9 +271,11 @@
         <div class="field"><label for="taux">Valeur d'une heure de travail (€)</label><input type="number" id="taux" min="0" step="0.1" inputmode="decimal"></div>
       </div>
     </details>
-    <div class="set-foot"><button type="button" class="linkbtn" id="obAgain">Revoir le guide de départ</button> <button type="button" class="linkbtn" id="tourAgain">Revoir la visite guidée</button></div>
+    <div class="set-foot"><button type="button" class="linkbtn" id="obAgain">Refaire les questions de départ</button> <button type="button" class="linkbtn" id="tourAgain">Revoir la visite guidée</button> <button type="button" class="linkbtn" id="guidesAgain">Réafficher les tutoriels</button></div>
   </div>
   </details>
+
+  <section class="block premiers" id="premiers" hidden aria-labelledby="premTitre"></section>
 
   <nav class="quick" aria-label="Aller à">
     <a href="#now">Quoi planter</a><a href="#fiches">Fruits et légumes</a><a href="#vendre">Où vendre</a><a href="#plus" class="more">En savoir plus</a>
@@ -261,8 +306,8 @@
 
   <section class="block" id="fiches">
     <div class="block-head">
-      <h2>Détails de mes fruits et légumes</h2>
-      <p>Choisissez un légume ou un fruit.</p>
+      <h2>Fiche d’un fruit ou d’un légume</h2>
+      <p>Choisissez-en un : quand le planter, ce qu’il rapporte, avec quoi le cultiver.</p>
     </div>
     <div class="fiche-pick">
       <div class="field">
@@ -629,6 +674,7 @@
 <script src="js/cloud.js" defer></script>
 <script src="js/installer.js" defer></script>
 <script src="js/tour.js" defer></script>
+<script src="js/parcours.js" defer></script>
 <script>
   if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 </script>

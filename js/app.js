@@ -268,7 +268,7 @@ const CONDUITE_TXT = {sec:'plein champ sans arrosage', irrigue:'plein champ arro
 const LUNE_BONUS = .03;
 
 /* ---------- État ---------- */
-const DEF = {zone:TERR.zoneDefaut, lieu:{mode:'node', id:TERR.lieuDefaut}, conso:10, fuel:'gazole', trips:2, place:15, usure:0.10, conduite:'sec', surface:1000, vendu:80, basse:30, mo:'smic', taux:12.31, parcelle:'', parcelles:[], plantations:[], pression:'moyenne', metric:'mois', scenario:'moyenne', tri:'gain',
+const DEF = {zone:TERR.zoneDefaut, lieu:{mode:'node', id:TERR.lieuDefaut}, conso:10, fuel:'gazole', profil:'', meca:'moto', hmod:100, trips:2, place:15, usure:0.10, conduite:'sec', surface:1000, vendu:80, basse:30, mo:'smic', taux:12.31, parcelle:'', parcelles:[], plantations:[], pression:'moyenne', metric:'mois', scenario:'moyenne', tri:'gain',
   cats:{feuille:true,fruit:true,courge:true,racine:true,verger:true}, crop:'tomate', week:0, overrides:{}, planches:4, planMode:'max', suivi:null};
 let state = JSON.parse(JSON.stringify(DEF));
 const KEY = TERR.cle;
@@ -319,7 +319,9 @@ function interp12(arr, d){ const x = monthPos(d) - 0.5; const i = Math.floor(x);
 function outside(v, lo, hi){ return v < lo ? lo - v : (v > hi ? v - hi : 0); }
 const joursPluie = p => 27*(1 - Math.exp(-p/170));
 const zone = () => ZONE[state.zone];
-function eff(c, k){ const o = state.overrides[c.id]; return (o && o[k] != null && isFinite(o[k])) ? o[k] : c[k]; }
+/* Façon de travailler la terre. Le référentiel de la Guyane (RTE 2019) compte le motoculteur : 100 %. Les deux autres chiffres sont des repères de départ, pas des mesures : l'agriculteur les corrige avec ses propres heures. */
+const MECA = {main:{nom:'À la main', pct:125}, moto:{nom:'Motoculteur', pct:100}, tracteur:{nom:'Tracteur', pct:75}};
+function eff(c, k){ const o = state.overrides[c.id]; return (o && o[k] != null && isFinite(o[k])) ? o[k] : (k === 'h' ? c.h * state.hmod / 100 : c[k]); }
 
 /* ---------- Emplacement de l'exploitation ---------- */
 function hav(a1,o1,a2,o2){ const r = Math.PI/180, da = (a2-a1)*r, dO = (o2-o1)*r; const x = Math.sin(da/2)**2 + Math.cos(a1*r)*Math.cos(a2*r)*Math.sin(dO/2)**2; return 2*6371*Math.asin(Math.sqrt(x)); }
@@ -798,7 +800,7 @@ function renderVergerDetail(c){
   $('#vgBody').innerHTML = h; $('#vgFactors').innerHTML = pourquoi; $('#vgVoisBody').innerHTML = voisinsHTML(c);
 }
 
-/* ---------- Détails de mes fruits et légumes ----------
+/* ---------- Fiche d’un fruit ou d’un légume ----------
    Un menu déroulant « Légume ou fruit » (légumes par famille, puis fruits), et sous lui la fiche de la culture choisie, dans cet ordre :
    1. sa fiche d'identité (nom botanique, famille, origine, usages, multiplication, conditions idéales, nuisibles),
    2. quand la planter et ce qu'elle rapporte (réservé à Pro), puis, dans cet ordre : « Tous les chiffres » (qui contient ses chiffres de référence
@@ -932,7 +934,7 @@ function satChip(s){
 /* ---------- Où vendre ---------- */
 function renderVendre(){
   const vis = visible(), top = vis.map(c=>GRID[c.id][0]).sort((a,b)=>b.score-a.score)[0];
-  const id = (CROP[state.crop] && state.cats[CROP[state.crop].cat]) ? state.crop : (top ? top.c.id : vis[0].id);   // même choix que « Détails de mes fruits et légumes »
+  const id = (CROP[state.crop] && state.cats[CROP[state.crop].cat]) ? state.crop : (top ? top.c.id : vis[0].id);   // même choix que « Fiche d’un fruit ou d’un légume »
   $('#vCrop').innerHTML = Object.entries(CATS).filter(([k])=>state.cats[k]).map(([k,v])=>`<optgroup label="${esc(v.nom)}">${ALL.filter(c=>c.cat===k).map(c=>`<option value="${c.id}">${esc(c.nom)}</option>`).join('')}</optgroup>`).join('');
   $('#vCrop').value = id;
   const c = CROP[id], V = c.perenne ? vergerCalc(c) : null;
@@ -986,7 +988,8 @@ function initControls(){
   });
   $('#coordGo').addEventListener('click', ()=>{ const num = v => parseFloat(String(v).replace(',','.').replace(/[^0-9.\-]/g,'')); setPos('coords', num($('#lat').value), num($('#lon').value)); });
   const seg = (id, key) => $(id).addEventListener('click', e=>{ const b = e.target.closest('button'); if (!b) return; state[key] = b.dataset.v; update(); });
-  seg('#conduite','conduite'); seg('#fuel','fuel'); seg('#mo','mo'); seg('#metric','metric'); seg('#scenario','scenario'); seg('#pression','pression'); seg('#tri','tri');
+  seg('#conduite','conduite'); seg('#fuel','fuel'); seg('#mo','mo'); seg('#metric','metric'); seg('#scenario','scenario'); seg('#pression','pression'); seg('#tri','tri'); seg('#profilSel','profil');
+  $('#meca').addEventListener('click', e=>{ const b = e.target.closest('button'); if (!b || !MECA[b.dataset.v]) return; state.meca = b.dataset.v; state.hmod = MECA[b.dataset.v].pct; update(); });
   $('#cats').addEventListener('click', e=>{ const b = e.target.closest('button'); if (!b) return; const k=b.dataset.v; const on = CAT_ORD.filter(x=>state.cats[x]).length; if (k!=='verger' && state.cats[k] && on===1) return; state.cats[k] = !state.cats[k]; if (!state.cats[CROP[state.crop].cat]) state.crop = visible()[0].id; update(); });
   let t; const deb = fn => { clearTimeout(t); t = setTimeout(fn, 300); };
   const curParc = () => state.parcelles.find(q=>q.id===state.parcelle);
@@ -1051,7 +1054,7 @@ function initControls(){
   });
   $('#vendu').addEventListener('input', e=>{ const v = parseFloat(e.target.value); if (v>=10 && v<=100){ state.vendu = v; deb(update); } });
   const numIn = (id, key, lo, hi) => $('#'+id).addEventListener('input', e=>{ const v = parseFloat(String(e.target.value).replace(',','.')); if (v>=lo && v<=hi){ state[key] = v; deb(update); } });
-  numIn('taux','taux',0,300); numIn('conso','conso',2,60); numIn('trips','trips',1,14); numIn('place','place',0,500); numIn('usure','usure',0,2);
+  numIn('taux','taux',0,300); numIn('conso','conso',2,60); numIn('hmod','hmod',30,200); numIn('trips','trips',1,14); numIn('place','place',0,500); numIn('usure','usure',0,2);
   $('#dWeek').addEventListener('input', e=>{ state.week = +e.target.value; renderDetail(); markHeatSel(); });
   $('#goBest').addEventListener('click', ()=>{ state.week = bestWeek(state.crop); renderDetail(); markHeatSel(); });
   $('#ycal').addEventListener('click', e=>{ const b = e.target.closest('.yc'); if (!b) return; if (e.detail && drag.fait) { drag.fait = false; return; } pickWeek(+b.dataset.week); });
@@ -1087,10 +1090,11 @@ function syncControls(){
   $('#parcSel').innerHTML = '<option value="">Nouvelle parcelle (sans historique)</option>' + state.parcelles.map(q=>`<option value="${q.id}">${esc(q.nom)} (${nf0.format(q.surface)} m²)</option>`).join('');
   $('#parcSel').value = state.parcelles.some(q=>q.id===state.parcelle) ? state.parcelle : '';
   const F = FUEL[state.fuel]; $('#fuelInfo').textContent = `${state.fuel==='gazole'?'Gazole':'Sans plomb'} à ${nf2.format(F.last.v)} € le litre en ${moisCle(F.last.k)}, prix fixé par la préfecture.`;
-  for (const [id,key] of [['#conduite','conduite'],['#metric','metric'],['#scenario','scenario'],['#pression','pression'],['#tri','tri'],['#fuel','fuel'],['#mo','mo']])
+  const M = MECA[state.meca] || MECA.moto; $('#mecaInfo').textContent = state.hmod === M.pct ? `${M.nom} : ${M.pct} % des heures du référentiel (calculé pour un motoculteur). Corrigez avec vos propres heures.` : `${M.nom}, avec vos heures : ${state.hmod} % du référentiel (le repère est ${M.pct} %).`;
+  for (const [id,key] of [['#conduite','conduite'],['#metric','metric'],['#scenario','scenario'],['#pression','pression'],['#tri','tri'],['#fuel','fuel'],['#mo','mo'],['#meca','meca'],['#profilSel','profil']])
     document.querySelectorAll(id+' button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===state[key]));
   document.querySelectorAll('#cats button').forEach(b=>b.setAttribute('aria-pressed', !!state.cats[b.dataset.v]));
-  for (const id of ['surface','vendu','conso','trips','place','usure','taux']) if (document.activeElement !== $('#'+id)) $('#'+id).value = state[id];
+  for (const id of ['surface','vendu','conso','trips','place','usure','taux','hmod']) if (document.activeElement !== $('#'+id)) $('#'+id).value = state[id];
   $('#semaineTxt').textContent = 'Semaine du ' + fdy(START);
   $('#scenInfo').textContent = state.scenario==='prudent'
     ? 'Les sommes affichées sont celles d’une mauvaise année. 4 années sur 5 font mieux.'
@@ -1100,6 +1104,7 @@ function syncControls(){
   $('#pLieu').textContent = LOC.label; $('#pLieuS').textContent = 'zone ' + ZONE[state.zone].nom;
   $('#pCond').textContent = cap(CONDUITE_TXT[state.conduite]);
   $('#pSurf').textContent = nf0.format(state.surface) + ' m²';
+  $('#pSurfS').textContent = (MECA[state.meca] || MECA.moto).nom.toLowerCase() + (state.hmod === (MECA[state.meca] || MECA.moto).pct ? '' : ', ' + state.hmod + ' % des heures');
   $('#pVeh').textContent = `${state.fuel==='gazole'?'Diesel':'Essence'}, ${nfL.format(state.conso)} L aux 100 km`;
   $('#pVehS').textContent = `${nf2.format(F.last.v)} € le litre en ce moment`;
   $('#metricInfo').textContent = state.metric==='mois'
@@ -1724,7 +1729,7 @@ function renderClimate(){
 }
 
 /* ---------- Hypothèses ---------- */
-function renderSources(){ // d'où viennent les chiffres de référence (lignes « D'où viennent ces chiffres » de Détails de mes fruits et légumes)
+function renderSources(){ // d'où viennent les chiffres de référence (lignes « D'où viennent ces chiffres » de Fiche d’un fruit ou d’un légume)
   const pi = plantsIdx(new Date());
   const b = (t, k = 'n') => `<span class="bd ${k}">${t}</span>`, l = (t, ...x) => `<div class="pa-l"><b>${t}</b><span class="bd-row">${x.join('')}</span></div>`;
   $('#hypNote').innerHTML = l('Plants : écartements', b('Fiches FREDON Guyane : tomate, concombre, chou, aubergine, piment'), b('Référentiel CGER Guyane : laitue, poivron'), b('DAG Polynésie : melon, pastèque'), b('Repères agronomiques courants : les autres')) +
@@ -1872,27 +1877,34 @@ window.addEventListener('scroll', hideTip, {passive:true});
 /* ---------- Mise à jour ---------- */
 function update(){ computeFuel(); resolveLoc(); syncControls(); buildCal(); computeAll(); renderStatus(); renderNow(); renderVendre(); renderPlanAnnee(); renderHeat(); renderDetail(); renderFiches(); renderClimate(); renderSources(); renderEnso(); renderCarnet(); renderFooter(); if (window.FERME) window.FERME.rendre(); save(); }
 /* ---------- Guide de départ ---------- */
-const OB = {step:1, lieu:null, conduite:'sec', surface:1000, conso:10, fuel:'gazole'};
+/* Premier lancement : un seul écran, avec « Passer ». Les questions dépendent de ce qui amène la personne ; tout le reste de l'appli se découvre ensuite, rubrique par rubrique (js/parcours.js). */
+const PARCOURS = {debut:['profil','lieu','culture'], vendeur:['profil','lieu','culture','vehicule'], fruits:['profil','lieu'], ferme:['profil','lieu','culture','vehicule']};
+const OB = {i:0, profil:'', lieu:null, conduite:'sec', surface:1000, meca:'moto', hmod:100, conso:10, fuel:'gazole'};
+const obEtapes = () => PARCOURS[OB.profil] || ['profil'];
+const obPress = (id, test) => document.querySelectorAll(id+' button').forEach(b=>b.setAttribute('aria-pressed', test(b.dataset.v)));
 function obRender(){
-  document.querySelectorAll('.ob-step').forEach(el=> el.hidden = +el.dataset.step !== OB.step);
-  document.querySelectorAll('.ob-steps span').forEach(el=> el.classList.toggle('on', +el.dataset.s <= OB.step));
-  $('#obBack').hidden = OB.step===1; $('#obNext').textContent = OB.step===3 ? 'Voir mes conseils' : 'Suivant';
-  document.querySelectorAll('#obCond button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===OB.conduite));
-  document.querySelectorAll('#obVeh button').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.v===OB.conso));
-  document.querySelectorAll('#obFuel button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===OB.fuel));
-  $('#obSurf').value = OB.surface;
+  const et = obEtapes(), cur = et[OB.i], multi = et.length > 1, dernier = multi && OB.i === et.length-1;
+  document.querySelectorAll('.ob-step').forEach(el=> el.hidden = el.dataset.step !== cur);
+  $('#obSteps').innerHTML = multi ? et.map((_,k)=>`<span${k<=OB.i?' class="on"':''}></span>`).join('') : '';
+  $('#obEyebrow').textContent = multi ? `Étape ${OB.i+1} sur ${et.length}` : 'Bienvenue sur SmartGarden';
+  $('#obBack').hidden = OB.i === 0; $('#obNext').hidden = cur === 'profil'; $('#obNext').textContent = dernier ? 'Voir mes conseils' : 'Suivant';
+  obPress('#obProfil', v=>v===OB.profil); obPress('#obCond', v=>v===OB.conduite); obPress('#obMeca', v=>v===OB.meca);
+  obPress('#obVeh', v=>+v===OB.conso); obPress('#obFuel', v=>v===OB.fuel);
+  if (document.activeElement !== $('#obSurf')) $('#obSurf').value = OB.surface;
+  if (document.activeElement !== $('#obConso')) $('#obConso').value = OB.conso;
 }
 function obOpen(){
-  Object.assign(OB, {step:1, lieu:null, conduite:state.conduite, surface:state.surface, conso:state.conso, fuel:state.fuel});
+  Object.assign(OB, {i:0, profil:state.profil||'', lieu:null, conduite:state.conduite, surface:state.surface, meca:state.meca, hmod:state.hmod, conso:state.conso, fuel:state.fuel});
   $('#obLieu').innerHTML = $('#lieu').innerHTML; $('#obLieu').value = state.lieu.mode==='node' ? state.lieu.id : TERR.lieuDefaut;
-  $('#obLieuInfo').textContent = ''; $('#onboard').hidden = false; $('#settings').open = false; obRender();
-  $('#onboard').scrollIntoView({block:'start'}); $('#obLieu').focus({preventScroll:true});
+  $('#obLieuInfo').textContent = ''; $('#onboard').hidden = false; $('#settings').open = false; document.body.classList.add('premier'); obRender();
+  (window.scrollTo && window.scrollTo(0, 0));
 }
 function obClose(apply){
-  if (apply){ state.lieu = OB.lieu || {mode:'node', id:$('#obLieu').value}; Object.assign(state, {conduite:OB.conduite, surface:OB.surface, conso:OB.conso, fuel:OB.fuel}); }
-  state.onboarded = true; $('#onboard').hidden = true; update();
-  window.dispatchEvent(new Event('cmg:onboarded')); // js/tour.js : lance la visite guidée la première fois
-  if (apply) $('#now').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+  const et = obEtapes();
+  if (apply){ state.profil = OB.profil || 'debut'; state.lieu = OB.lieu || {mode:'node', id:$('#obLieu').value}; Object.assign(state, {conduite:OB.conduite, surface:OB.surface, meca:OB.meca, hmod:OB.hmod, conso:OB.conso, fuel:OB.fuel}); }
+  state.onboarded = true; $('#onboard').hidden = true; document.body.classList.remove('premier'); update();
+  window.dispatchEvent(new CustomEvent('cmg:onboarded', {detail:{applique:!!apply, profil:state.profil, etapes:et}})); // js/tour.js et js/parcours.js prennent le relais
+  if (!apply) (window.scrollTo && window.scrollTo(0, 0));
 }
 $('#obLieu').addEventListener('change', ()=>{ OB.lieu = null; $('#obLieuInfo').textContent = ''; });
 $('#obGps').addEventListener('click', ()=>{
@@ -1902,12 +1914,16 @@ $('#obGps').addEventListener('click', ()=>{
       if (!inTerr(la, lo)) { $('#obLieuInfo').textContent = `Votre position est hors ${TERR.de} : choisissez votre commune dans la liste.`; return; }
       OB.lieu = {mode:'gps', lat:la, lon:lo}; const r = locate(la, lo); $('#obLieuInfo').textContent = `Position trouvée, près de ${r.near.nom}.`; }, fail, {enableHighAccuracy:true, timeout:15000, maximumAge:600000}); } catch(e){ fail(); }
 });
-$('#obCond').addEventListener('click', e=>{ const b = e.target.closest('button'); if (!b) return; OB.conduite = b.dataset.v; obRender(); });
-$('#obVeh').addEventListener('click', e=>{ const b = e.target.closest('button'); if (!b) return; OB.conso = +b.dataset.v; obRender(); });
-$('#obFuel').addEventListener('click', e=>{ const b = e.target.closest('button'); if (!b) return; OB.fuel = b.dataset.v; obRender(); });
+const obPick = (id, fn) => $(id).addEventListener('click', e=>{ const b = e.target.closest('button'); if (!b) return; fn(b.dataset.v); obRender(); });
+obPick('#obProfil', v=>{ OB.profil = v; OB.i = 1; });
+obPick('#obCond', v=>{ OB.conduite = v; });
+obPick('#obMeca', v=>{ OB.meca = v; OB.hmod = MECA[v].pct; });
+obPick('#obVeh', v=>{ OB.conso = +v; });
+obPick('#obFuel', v=>{ OB.fuel = v; });
 $('#obSurf').addEventListener('input', e=>{ const v = parseFloat(e.target.value); if (v>0) OB.surface = v; });
-$('#obNext').addEventListener('click', ()=>{ if (OB.step < 3){ OB.step++; obRender(); } else obClose(true); });
-$('#obBack').addEventListener('click', ()=>{ if (OB.step > 1){ OB.step--; obRender(); } });
+$('#obConso').addEventListener('input', e=>{ const v = parseFloat(String(e.target.value).replace(',','.')); if (v>=2 && v<=60){ OB.conso = v; obPress('#obVeh', x=>+x===OB.conso); } });
+$('#obNext').addEventListener('click', ()=>{ if (OB.i < obEtapes().length-1){ OB.i++; obRender(); } else obClose(true); });
+$('#obBack').addEventListener('click', ()=>{ if (OB.i > 0){ OB.i--; obRender(); } });
 $('#obSkip').addEventListener('click', ()=> obClose(false));
 $('#obAgain').addEventListener('click', obOpen);
 
@@ -1952,7 +1968,7 @@ window.CMG = {
   etat: () => JSON.parse(JSON.stringify(state)),
   /* Ce dont js/ferme.js (Ma ferme : plan, arbres, rendement réel) a besoin ; il lit et modifie le même état que l'appli */
   api: {get state(){ return state; }, TERR, TERR_ID, VERGER, CROP, DENS, MOISL, SOLS, get SOILFX(){ return SOILFX; }, PRO, vergerCalc, ecartArbre, esc, nf0, nf1, nf2, eur, sgn, fd, fdy, isoDay, uid, update, save, openAcc},
-  appliquer: (partiel) => { const keep = state.week; Object.assign(state, partiel); if (!Array.isArray(state.parcelles)) state.parcelles = []; if (!Array.isArray(state.plantations)) state.plantations = []; if (!Array.isArray(state.arbres)) state.arbres = []; if (partiel.onboarded) $('#onboard').hidden = true; update(); state.week = keep; renderDetail(); markHeatSel(); majCloche(); },
+  appliquer: (partiel) => { const keep = state.week; Object.assign(state, partiel); if (!Array.isArray(state.parcelles)) state.parcelles = []; if (!Array.isArray(state.plantations)) state.plantations = []; if (!Array.isArray(state.arbres)) state.arbres = []; if (partiel.onboarded){ $('#onboard').hidden = true; document.body.classList.remove('premier'); } update(); state.week = keep; renderDetail(); markHeatSel(); majCloche(); },
   archives: a => TERR.cloud ? appliquerArchives(a) : null // la base en ligne ne contient que les archives de la Guyane
 };
 })();

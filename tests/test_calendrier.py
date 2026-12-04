@@ -1,6 +1,6 @@
 """Calendrier : ordre et titres des sections, calendrier de plantation d'un légume sur téléphone
 (la zone de récolte reste visible), calendrier annuel des plantations (cadre jaune des semaines idéales)."""
-ORDRE = ['accPlan', 'accAnnee', 'accFerme', 'accClimat']   # « En savoir plus » (le détail des cultures est dans « Détails de mes fruits et légumes »)
+ORDRE = ['accPlan', 'accAnnee', 'accFerme', 'accClimat']   # « En savoir plus » (le détail des cultures est dans « Fiche d’un fruit ou d’un légume »t légumes »)
 GEO = """() => { const y = document.getElementById('ycal'), s = y.parentElement, h = y.querySelector('.yh'); if (!h) return null;
   const hr = h.getBoundingClientRect(), sr = s.getBoundingClientRect();
   return {dedans: hr.left >= sr.left - .5 && hr.right <= sr.right + .5 && hr.width > 2, sw: s.scrollWidth, cw: s.clientWidth, w: hr.width}; }"""
@@ -19,7 +19,7 @@ def tester(t):
             ok(sections == ['now', 'fiches', 'vendre', 'plus'], 'ordre de la page : quoi planter, détails de mes fruits et légumes, où vendre, en savoir plus (%s)' % sections)
             liens = pg.evaluate("() => [...document.querySelectorAll('nav.quick a')].map(a => a.getAttribute('href') + ' ' + a.textContent)")
             ok(liens == ['#now Quoi planter', '#fiches Fruits et légumes', '#vendre Où vendre', '#plus En savoir plus'], 'barre de rubriques : « Fruits et légumes » avant « Où vendre » (%s)' % liens)
-        ok(pg.locator('#fiches h2').inner_text() == 'Détails de mes fruits et légumes', '%d px : section « Détails de mes fruits et légumes »' % w)
+        ok(pg.locator('#fiches h2').inner_text() == 'Fiche d’un fruit ou d’un légume', '%d px : section « Fiche d’un fruit ou d’un légumes »' % w)
         ok('Calendrier annuel des plantations' in pg.locator('#accAnnee > summary').inner_text(), '%d px : section « Calendrier annuel des plantations »' % w)
         anciens = [i for i in ('accDetail', 'accVerger', 'accHyp', 'fichesListe', 'ficheStock') if pg.locator('#' + i).count()]
         ok(not anciens and pg.locator('#dCrop').count() == 1 and 'Chiffres de chaque légume' not in pg.content() and 'Un légume ou un fruit en détail' not in pg.content(), '%d px : un seul menu « Légume ou fruit », plus d’ancienne section en double %s' % (w, anciens))

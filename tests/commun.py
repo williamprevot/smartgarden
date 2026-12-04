@@ -17,11 +17,17 @@ CFG_PRO = CFG.replace('actif:false', 'actif:true')
 # Configuration « d'origine » (sans Supabase, tout ouvert) : les tests hors comptes n'utilisent JAMAIS votre vrai js/config.js,
 # pour ne pas changer de résultat le jour où vous y mettez vos vraies clés.
 CFG_ORIGINE = "window.CMG_CONFIG={supabaseUrl:'VOTRE_URL_SUPABASE',supabaseAnonKey:'VOTRE_CLE_ANON_SUPABASE',auth:{google:false,apple:false},pro:{actif:false,prix:{mois:'5,99 €',an:'49 €'},essaiJours:14,graceJours:14,gratuit:[],achatDansTWA:false}};"
-CLES_PROFIL = ['calendrier-maraicher-guyane-v3', 'calendrier-maraicher-guadeloupe-v1']
+CLES_PROFIL = ['calendrier-maraicher-guyane-v3', 'calendrier-maraicher-guadeloupe-v1', 'calendrier-maraicher-martinique-v1', 'calendrier-maraicher-reunion-v1']
 
 
 class _Serveur(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
+
+
+GUIDES_PARCOURS = ['now', 'fiches', 'vendre', 'planAn', 'annee', 'ferme', 'climat']   # les rubriques qui ont un petit guide (js/parcours.js)
+
+
+PARCOURS_VU = "localStorage.setItem('cmg-parcours-v1', '%s');" % json.dumps({'vus': {k: 1 for k in GUIDES_PARCOURS}, 'faits': {}, 'masque': 1, 'rappel': 4000000000000})
 
 
 class Banc:
@@ -69,10 +75,12 @@ class Banc:
         ctx.clock.resume()                    # l'horloge part de l'instant figé puis avance normalement
         return pg, errs
 
-    def nouveau(self, cloud=True, q='', scheme='light', w=390, h=844, grant=True, pro=False, touch=False, scale=None, reduced=False, etat=None, tour_vu=True, attente=1800):  # etat : profil de départ (None = déjà configuré, False = première visite)
+    def nouveau(self, cloud=True, q='', scheme='light', w=390, h=844, grant=True, pro=False, touch=False, scale=None, reduced=False, etat=None, tour_vu=True, attente=1800, parcours_vu=None):  # etat : profil de départ (None = déjà configuré, False = première visite) ; parcours_vu : petits guides de rubrique déjà lus et « premiers pas » masqués (par défaut comme tour_vu)
         """Ouvre l'appli avec un profil déjà configuré. cloud=True : faux Supabase (comptes) ; False : mode local."""
         init = []
         if tour_vu: init.append("localStorage.setItem('cmg-tour-v1','1');")
+        if tour_vu if parcours_vu is None else parcours_vu:
+            init.append("localStorage.setItem('cmg-parcours-v1', %s);" % json.dumps(json.dumps({'vus': {k: 1 for k in GUIDES_PARCOURS}, 'faits': {}, 'masque': 1, 'rappel': 4000000000000})))
         if etat is not False:                 # etat=False : première visite, aucun profil enregistré
             profil = json.dumps(json.dumps(etat if etat is not None else {'onboarded': True}))
             init.append("(()=>{%s.forEach(x=>{if(!localStorage.getItem(x))localStorage.setItem(x,%s)});})();" % (json.dumps(CLES_PROFIL), profil))
@@ -104,7 +112,7 @@ class Banc:
         pg.evaluate("(ids) => ids.forEach(i => { const d = document.getElementById(i); if (d) d.open = true; })", list(ids)); pg.wait_for_timeout(400)
 
     def cultures(self, pg):
-        """Identifiants de toutes les cultures du menu « Légume ou fruit » de « Détails de mes fruits et légumes », dans l'ordre du menu."""
+        """Identifiants de toutes les cultures du menu « Légume ou fruit » de « Fiche d’un fruit ou d’un légume », dans l'ordre du menu."""
         return pg.evaluate("() => [...document.querySelectorAll('#dCrop option')].map(o => o.value)")
 
     def fiche(self, pg, culture, attente=120):

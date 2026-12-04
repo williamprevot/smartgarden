@@ -15,7 +15,7 @@
   PRO.brancher(sb);
   const TERR = window.CMG.territoire || 'guyane';
   const AUTH = cfg.auth || {};
-  const REGLAGES = ['lieu','conso','fuel','trips','place','usure','conduite','surface','vendu','basse','mo','taux','pression','metric','scenario','cats','crop','vcrop','planches','planMode','suivi','parcelle','overrides','onboarded'];
+  const REGLAGES = ['lieu','conso','fuel','profil','meca','hmod','trips','place','usure','conduite','surface','vendu','basse','mo','taux','pression','metric','scenario','cats','crop','vcrop','planches','planMode','suivi','parcelle','overrides','onboarded'];
   const TABLES = ['parcelles', 'plantations', 'arbres'];
   const FACULTATIVES = ['arbres'];       // base pas encore mise à jour (supabase/ferme.sql) : le reste continue de fonctionner
   const terrDe = r => (r && r.data && r.data.terr) || 'guyane';

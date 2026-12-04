@@ -1,7 +1,7 @@
 """Visite guidée (nouvel utilisateur, profil existant, déjà vue) et verrou SmartGarden Pro
 (déconnecté, gratuit, Pro actif, échu, hors ligne, horloge reculée, fonctions rendues gratuites, essai)."""
 import json
-from commun import INSTANT_S
+from commun import INSTANT_S, PARCOURS_VU
 
 KEY = 'calendrier-maraicher-guyane-v3'
 ETAT_TOUR = """() => { const x = document.getElementById('tour'); if (!x || x.hidden) return null;
@@ -12,24 +12,26 @@ ETAT_TOUR = """() => { const x = document.getElementById('tour'); if (!x || x.hi
 
 def visite(t):
     ok = t.ok
-    # ---- 1. nouvel utilisateur : guide de départ puis visite, sur téléphone
+    # ---- 1. nouvel utilisateur : un seul écran, puis une courte visite, sur téléphone
     ctx, pg, errs = t.nouveau(cloud=False, scheme='dark', w=390, h=844, reduced=True, tour_vu=False, etat=False, attente=2500)
     ok(pg.evaluate("() => !document.getElementById('onboard').hidden") and pg.evaluate(ETAT_TOUR) is None, 'nouvel utilisateur : le guide de départ s’affiche, pas encore la visite')
-    for _ in range(3): pg.locator('#obNext').click(); pg.wait_for_timeout(250)
+    pg.locator('#obProfil button[data-v=debut]').click(); pg.wait_for_timeout(250)
+    for _ in range(2): pg.locator('#obNext').click(); pg.wait_for_timeout(250)
     pg.wait_for_timeout(1500)
     suite = []
     for _ in range(10):
         s = pg.evaluate(ETAT_TOUR)
         if not s: break
         suite.append(s); pg.locator('#tourSuiv').click(); pg.wait_for_timeout(450)
-    ok(len(suite) == 9 and suite[0]['n'] == '1 sur 9' and suite[-1]['n'] == '9 sur 9', 'la visite compte 9 étapes (%d : %s)' % (len(suite), [s['titre'] for s in suite]))
-    ok('Détails de mes fruits et légumes' in [s['titre'] for s in suite], 'la visite présente « Détails de mes fruits et légumes »')
-    ok(all(s['titre'] for s in suite) and suite[0]['titre'] == 'Vos réglages' and suite[-1]['titre'] == 'Bon à savoir', 'première étape « Vos réglages », dernière « Bon à savoir »')
+    ok(len(suite) == 4 and suite[0]['n'] == '1 sur 4' and suite[-1]['n'] == '4 sur 4', 'la visite compte 4 étapes (%d : %s)' % (len(suite), [s['titre'] for s in suite]))
+    ok([s['titre'] for s in suite] == ['Quoi planter cette semaine', 'Les quatre rubriques', 'Vos réponses', 'Vos premiers pas'], 'la visite montre dans l’ordre : les conseils, les rubriques, les réponses, les premiers pas')
     mal = [s['titre'] for s in suite if s['carte'][1] > s['H'] or s['carte'][0] < 0 or (s['anneau'] and (s['anneau'][1] < 0 or s['anneau'][0] < 0))]
     ok(not mal, 'chaque étape tient dans l’écran du téléphone, carte et anneau %s' % mal)
     cache = [s['titre'] for s in suite if s['anneau'] and not (s['anneau'][1] + s['anneau'][3] <= s['carte'][0] + 4 or s['anneau'][1] >= s['carte'][1])]
     ok(not cache, 'la carte d’explication ne cache pas l’élément montré %s' % cache)
     ok(pg.evaluate(ETAT_TOUR) is None and pg.evaluate("() => localStorage.getItem('cmg-tour-v1')") == '1', 'visite terminée : fermée et mémorisée')
+    pg.wait_for_timeout(600)
+    ok(pg.evaluate("() => { const r = document.getElementById('now').getBoundingClientRect(); return r.top > -40 && r.top < 260; }"), 'à la fin de la visite on arrive dans « Quoi planter » (profil « Je démarre »)')
     pg.reload(); pg.wait_for_timeout(3200)
     ok(pg.evaluate(ETAT_TOUR) is None and pg.locator('.tour-invite').count() == 0, 'après rechargement : ni visite ni invitation')
     ok(errs == [], 'aucune erreur %s' % errs[:2]); ctx.close()
@@ -42,9 +44,9 @@ def visite(t):
     ok(pg.locator('.tour-invite').count() == 0 and pg.evaluate("() => localStorage.getItem('cmg-tour-v1')") == '1', '« Non merci » ferme l’invitation et s’en souvient')
     pg.evaluate("() => { document.getElementById('settings').open = true; }"); pg.wait_for_timeout(200)
     pg.locator('#tourAgain').click(); pg.wait_for_timeout(700)
-    ok((pg.evaluate(ETAT_TOUR) or {}).get('n') == '1 sur 9', '« Revoir la visite guidée » (réglages) relance la visite')
+    ok((pg.evaluate(ETAT_TOUR) or {}).get('n') == '1 sur 4', '« Revoir la visite guidée » (réglages) relance la visite')
     pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(500); pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(500)
-    ok((pg.evaluate(ETAT_TOUR) or {}).get('n') == '3 sur 9', 'flèche droite deux fois : étape 3')
+    ok((pg.evaluate(ETAT_TOUR) or {}).get('n') == '3 sur 4', 'flèche droite deux fois : étape 3')
     pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
     ok(pg.evaluate(ETAT_TOUR) is None and pg.evaluate("() => getComputedStyle(document.body).overflow") != 'hidden', 'Échap ferme la visite et rend le défilement')
     ok(errs == [], 'aucune erreur %s' % errs[:2]); ctx.close()
@@ -86,7 +88,7 @@ def pro(t):
     ok = t.ok
 
     def scen(sc, gratuit='[]', cache=None):
-        init = ["localStorage.setItem('cmg-tour-v1','1');",
+        init = ["localStorage.setItem('cmg-tour-v1','1');", PARCOURS_VU,
                 "localStorage.setItem('%s', JSON.stringify(%s)); window.__SC = %s;" % (KEY, json.dumps({'onboarded': True, 'defautSec': 1, 'conduite': 'irrigue', 'surface': 1000}), json.dumps(sc))]
         if cache: init.append("localStorage.setItem('cmg-pro-v1', JSON.stringify(%s));" % json.dumps(cache))
         init.append(FAUX)

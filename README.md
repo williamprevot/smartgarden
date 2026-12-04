@@ -47,7 +47,8 @@ outils/minifier.py — construit dist/ : le même site avec JS et CSS minifiés 
 sw.js                    — fonctionnement hors connexion
 manifest.webmanifest     — installation sur téléphone
 js/installer.js          — bouton « Installer l'appli »
-js/tour.js               — visite guidée de la première connexion (8 écrans, rejouable depuis les réglages)
+js/tour.js               — visite guidée de la première connexion (4 écrans, rejouable depuis les réglages)
+js/parcours.js           — parcours de découverte : premiers pas selon le profil, tutoriel en fenêtre la première fois qu’on s’arrête dans une rubrique, invitation à enregistrer son profil
 img/                     — icônes et captures d'écran
 stores/                  — fiche, bannière et guide pour le Play Store
 confidentialite.html     — politique de confidentialité (à compléter : contact)

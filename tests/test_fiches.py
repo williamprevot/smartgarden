@@ -1,4 +1,4 @@
-"""Détails de mes fruits et légumes : un menu déroulant « Légume ou fruit », puis la fiche d'identité de la culture (une première ligne
+"""Fiche d’un fruit ou d’un légume : un menu déroulant « Légume ou fruit », puis la fiche d'identité de la culture (une première ligne
 toujours visible, le reste se déplie), « quand planter » (Pro) avec « Voisins et rotation » et « Tous les chiffres » qui se déplient,
 les chiffres de référence rangés dans « Tous les chiffres ». « Où vendre » n'est que dans sa section, dont le menu suit le choix."""
 
@@ -15,7 +15,7 @@ def structure(t):
     for (w, h, scheme) in ((390, 844, 'dark'), (1280, 900, 'light')):
         ctx, pg, errs = t.nouveau(cloud=False, scheme=scheme, w=w, h=h)
         tot = pg.evaluate(TOTAL)
-        ok(pg.locator('#fiches select#dCrop').count() == 1 and pg.locator('#fiches label[for=dCrop]').text_content() == 'Légume ou fruit', '%d px : un menu « Légume ou fruit » dans « Détails de mes fruits et légumes »' % w)
+        ok(pg.locator('#fiches select#dCrop').count() == 1 and pg.locator('#fiches label[for=dCrop]').text_content() == 'Légume ou fruit', '%d px : un menu « Légume ou fruit » dans « Fiche d’un fruit ou d’un légume »' % w)
         groupes = pg.evaluate("() => [...document.querySelectorAll('#dCrop optgroup')].map(g => [g.label, g.children.length])")
         ok([g[0] for g in groupes] == ['Légumes-feuilles', 'Légumes-fruits', 'Courges, haricots, maïs', 'Racines et tubercules', 'Fruits et cultures pérennes'] and sum(g[1] for g in groupes) == tot['legumes'] + tot['fruits'], '%d px : le menu range les %d cultures par famille (%s)' % (w, tot['legumes'] + tot['fruits'], [g[0] for g in groupes]))
         noms = pg.evaluate("() => [...document.querySelectorAll('#dCrop optgroup:first-child option')].map(o => o.textContent)")
@@ -151,7 +151,7 @@ def acces(t):
     pg.locator('#heat .rlabel[data-crop="gombo"]').evaluate("e => e.click()"); pg.wait_for_timeout(700)
     haut = pg.evaluate("() => document.querySelector('#fiches').getBoundingClientRect().top")
     ok(pg.evaluate("() => document.getElementById('dCrop').value") == 'gombo' and pg.locator('#dIdent').inner_text().count('Abelmoschus esculentus') == 1, 'calendrier annuel : toucher Gombo met le menu sur Gombo et affiche sa fiche')
-    ok(-5 <= haut < 200, 'calendrier annuel : la page remonte jusqu’à « Détails de mes fruits et légumes » (haut à %d px)' % haut)
+    ok(-5 <= haut < 200, 'calendrier annuel : la page remonte jusqu’à « Fiche d’un fruit ou d’un légume » (haut à %d px)' % haut)
     carte = pg.locator('#recoList .rcard').first; cid = carte.get_attribute('data-crop')
     carte.evaluate("e => e.click()"); pg.wait_for_timeout(700)
     ok(pg.evaluate("() => document.getElementById('dCrop').value") == cid, 'Quoi planter : toucher la carte « %s » met le menu sur cette culture' % cid)

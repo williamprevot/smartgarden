@@ -174,8 +174,8 @@ def badges(t):
         e = pg.evaluate("() => { const x = document.getElementById('tour'); if (!x || x.hidden) return null; return {t: document.getElementById('tourT').textContent, x: document.getElementById('tourX').textContent, p: [...document.querySelectorAll('#tourP .bd')].map(b => b.textContent)}; }")
         if not e: break
         vus.append(e); pg.locator('#tourSuiv').click(); pg.wait_for_timeout(450)
-    ok(len(vus) == 9 and all(len(v['x']) < 130 and len(v['p']) >= 2 for v in vus), 'visite guidée : 9 étapes, une phrase courte et au moins 2 puces chacune (%s)' % [(len(v['x']), len(v['p'])) for v in vus])
-    ok('La cloche' in [v['t'] for v in vus], 'la visite présente la cloche')
+    ok(len(vus) == 4 and all(len(v['x']) < 130 and len(v['p']) >= 2 for v in vus), 'visite guidée : 4 étapes, une phrase courte et au moins 2 puces chacune (%s)' % [(len(v['x']), len(v['p'])) for v in vus])
+    ok('Les quatre rubriques' in [v['t'] for v in vus], 'la visite présente les quatre rubriques')
     ok(errs == [], 'aucune erreur %s' % errs[:2]); ctx.close()
 
 
