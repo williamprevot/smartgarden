@@ -1,1 +1,1 @@
-window.CMG_CONFIG={supabaseUrl:"VOTRE_URL_SUPABASE",supabaseAnonKey:"VOTRE_CLE_ANON_SUPABASE",auth:{google:!1,apple:!1},pro:{actif:!1,prix:{mois:"5,99 €",an:"49 €"},essaiJours:14,graceJours:14,gratuit:[],achatDansTWA:!1}};
+window.CMG_CONFIG={supabaseUrl:"VOTRE_URL_SUPABASE",supabaseAnonKey:"VOTRE_CLE_ANON_SUPABASE",auth:{google:!1,apple:!1},pro:{actif:!1,prix:{vendeur:{mois:"2,99 €",an:"29 €"},pro:{mois:"5,99 €",an:"49 €"}},essaiJours:30,moyens:"carte bancaire, Apple Pay, Google Pay ou PayPal",graceJours:14,gratuit:[],payant:[],achatDansTWA:!1}};

@@ -8,6 +8,10 @@ on:
     paths: ['data/**']
   workflow_dispatch:
 
+# Droits minimaux : ces tâches ne font que lire le code
+permissions:
+  contents: read
+
 jobs:
   donnees:
     runs-on: ubuntu-latest

@@ -15,8 +15,8 @@ from pathlib import Path
 
 DOSSIER = Path(__file__).resolve().parent
 sys.path.insert(0, str(DOSSIER))
-SUITES_NODE = {'statique': ['statique.js'], 'modele': ['modele.js', 'verifier']}
-SUITES_CHROME = ['calendrier', 'fiches', 'etapes', 'pied', 'parcelle', 'ferme', 'comptes', 'visite_pro', 'parcours', 'territoires']
+SUITES_NODE = {'statique': ['statique.js'], 'webhook': ['webhook.js'], 'modele': ['modele.js', 'verifier']}
+SUITES_CHROME = ['calendrier', 'fiches', 'etapes', 'pied', 'parcelle', 'ferme', 'comptes', 'visite_pro', 'parcours', 'territoires', 'securite']
 TOUTES = list(SUITES_NODE) + SUITES_CHROME
 
 

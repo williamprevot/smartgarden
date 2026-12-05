@@ -1,0 +1,7 @@
+# Propose une mise à jour quand une action GitHub utilisée par les tests a une nouvelle version (ou une faille corrigée).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

@@ -4,6 +4,8 @@
    - Caché quand l'appli est déjà installée ou ouverte depuis le Play Store. */
 (function(){
   'use strict';
+  // Mode hors connexion : enregistrer le service worker (ici et non dans la page, pour que la politique de sécurité interdise tout script en ligne)
+  if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   const btn = document.getElementById('installBtn'), aide = document.getElementById('installAide');
   if (!btn || !aide) return;
   const installee = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true || document.referrer.startsWith('android-app://');

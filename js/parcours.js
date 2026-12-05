@@ -3,17 +3,17 @@
    2. « Vos premiers pas » : trois petites actions selon ce qui amène la personne, cochées au fur et à mesure.
    3. Un tutoriel en fenêtre la première fois qu'on s'arrête dans une rubrique, avec un bouton « Aide » pour le revoir.
    4. Une invitation à enregistrer son profil (compte gratuit), une fois qu'il y a quelque chose à garder.
-   Tout est rangé dans cet appareil (clé cmg-parcours-v1) : rien ne dépend du réseau, l'appli marche hors connexion. */
+   Tout est rangé dans cet appareil (clé cmg-parcours-v2) : rien ne dépend du réseau, l'appli marche hors connexion. */
 (function(){
   'use strict';
-  const CLE = 'cmg-parcours-v1';
+  const CLE = 'cmg-parcours-v2';   // v2 : les tutoriels en fenêtre remplacent les petits guides en ligne, tout le monde les revoit une fois
   const $ = s => document.querySelector(s);
   const PRO = window.PRO || {actif: false, a: () => true};
   const dispo = f => !f || !PRO.actif || PRO.a(f);
   const reduit = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const html = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const S = () => (window.CMG && window.CMG.api ? window.CMG.api.state : {});
-  const ATTERRIR = {debut: '#now', vendeur: '#vendre', fruits: '#fiches', ferme: '#premiers'};
+  const ATTERRIR = {debut: '#fiches', vendeur: '#now', ferme: '#premiers'};   // la première rubrique de chaque niveau
 
   /* ---------- Mémoire de l'appareil ---------- */
   let M = {vus: {}, faits: {}, masque: 0, rappel: 0, auto: 1};
@@ -47,6 +47,11 @@
       {sel: '#heatLegend', titre: 'La légende des couleurs', texte: () => 'Elle dit ce que rapporte chaque couleur, et marque la meilleure semaine de chaque légume.', puces: ['Gain', 'Perte', 'Meilleure semaine']}]},
     ferme: {nom: 'Ma ferme', sec: '#ferme', etapes: [
       {sel: '#fOnglets', titre: 'Cinq rubriques', texte: () => 'Commencez par une parcelle, puis notez ce que vous plantez, récoltez et vendez.' + pro('ferme'), puces: ['Parcelles', 'Cultures', 'Arbres', 'Plan', 'Bilan']}]},
+    reglages: {nom: 'Mes réglages', sec: '#settings', garder: true, etapes: [
+      {sel: '#gProfil > summary', titre: 'Mon profil', texte: () => 'Ce qui vous intéresse le plus. Cela choisit les rubriques de l’accueil. Changez-le quand vous voulez.', puces: ['Je démarre', 'Je vends', 'Ma ferme']},
+      {sel: '#gExpl > summary', titre: 'Mon exploitation', texte: () => 'Votre commune, la façon de cultiver et la surface. La pluie, le sol et les conseils en dépendent.', puces: ['Commune', 'Cultiver', 'Surface']},
+      {sel: '#gTrav > summary', titre: 'Mon travail', texte: () => 'À la main, au motoculteur ou au tracteur : l’appli compte le temps de travail qu’il faut.', puces: ['À la main', 'Motoculteur', 'Tracteur']},
+      {sel: '#gVente > summary', titre: 'Mes ventes et mon véhicule', texte: () => 'La part que vous vendez et la consommation de votre véhicule servent à compter le coût de la route.', puces: ['Part vendue', 'Consommation', 'Carburant']}]},
     climat: {nom: 'Climat de ma zone', sec: '#climat', etapes: [
       {sel: '#climSum', titre: 'Votre zone en bref', texte: () => 'La pluie, la température et le soleil de votre zone, comparés aux saisons normales.', puces: ['Pluie', 'Température', 'Soleil']},
       {sel: '#climTable', titre: 'Saison par saison', texte: () => 'Faites défiler le tableau : l’écart montre si l’année est plus sèche ou plus humide que d’habitude.', puces: ['Relevés', 'Attendu']}]}
@@ -56,7 +61,8 @@
   function ouvrirTuto(k){
     const g = TUTOS[k];
     if (!g || !window.TOUR || attente()) return false;
-    return window.TOUR.demarrer({nom: g.nom, etapes: g.etapes, passer: 'Fermer', terminer: 'J’ai compris',
+    if (g.garder) { const d = $(g.sec); if (d) d.open = true; }
+    return window.TOUR.demarrer({nom: g.nom, etapes: g.etapes, garder: g.garder, passer: 'Fermer', terminer: 'J’ai compris',
       plus: () => { M.auto = 0; ranger(); },
       ferme: () => { M.vus[k] = 1; if (LU[k]) M.faits[LU[k]] = 1; ranger(); premiers(); }});
   }
@@ -73,7 +79,8 @@
      ou juste après qu'elle a ouvert un volet. Jamais pendant la visite ni sur l'écran de bienvenue. */
   let muet = 0, minuteur = 0;
   function verifier(){
-    if (M.auto === 0 || attente() || Date.now() < muet) return;
+    if (M.auto === 0 || attente()) return;
+    if (Date.now() < muet) return bientot(muet - Date.now() + 150);      // juste après l'arrivée : on regarde un peu plus tard, sans attendre un nouveau défilement
     const H = innerHeight, k = Object.keys(TUTOS).find(x => {
       if (M.vus[x]) return false;
       const e = $(TUTOS[x].sec); if (!e || !e.offsetParent) return false;
@@ -87,27 +94,30 @@
   /* ---------- Vos premiers pas ---------- */
   const aller = sel => { const el = $(sel); if (el) el.scrollIntoView({behavior: reduit() ? 'auto' : 'smooth', block: 'start'}); };
   const ferme = onglet => () => { if (window.FERME && window.FERME.ouvrir) window.FERME.ouvrir(onglet); else { const d = $('#accFerme'); if (d) d.open = true; aller('#accFerme'); } };
-  const reglages = champ => () => { const d = $('#settings'); if (d) d.open = true; const c = $(champ); if (c) { c.scrollIntoView({block: 'center', behavior: reduit() ? 'auto' : 'smooth'}); setTimeout(() => c.focus({preventScroll: true}), 350); } };
+  const reglages = champ => () => { const d = $('#settings'); if (d) d.open = true; const c = $(champ), g = c && c.closest('.set-grp'); if (g) g.open = true; if (c) { c.scrollIntoView({block: 'center', behavior: reduit() ? 'auto' : 'smooth'}); setTimeout(() => c.focus({preventScroll: true}), 350); } };
   const n = k => (S()[k] || []).length;
+  // Une parcelle de légumes n'a pas besoin du plan des arbres, et inversement. Sans parcelle encore (ou parcelle ancienne sans type), on propose tout.
+  const genre = g => { const P = S().parcelles || []; return !P.length || P.some(p => (p.type || 'mixte') === g || (p.type || 'mixte') === 'mixte'); };
+  const ouvrirAcc = sel => () => { const d = $(sel); if (d) d.open = true; aller(sel); };
+  const NOMS = {debut: 'Je démarre', vendeur: 'Je vends', ferme: 'Ma ferme'};   // les mêmes noms que dans l’assistant et les réglages
   const ITEMS = {
     debut: [
-      {t: 'Choisir un légume', s: 'Touchez une carte dans « À planter cette semaine »', ok: () => M.faits.carte, va: () => aller('#now')},
-      {t: 'Voir où le vendre', s: 'Les marchés comparés, carburant payé', ok: () => M.faits.vendre, va: () => aller('#vendre'), f: 'marches'},
-      {t: 'Noter ma première plantation', s: 'Pour suivre la récolte et les ventes', ok: () => n('plantations') > 0, va: ferme('cult'), f: 'ferme'}],
+      {t: 'Choisir un fruit ou un légume', s: 'Sa fiche dit quand le planter et ce qu’il rapporte', ok: () => M.faits.fiche, va: () => aller('#fiches')},
+      {t: 'Voir le calendrier des plantations', s: 'Tous les légumes, semaine par semaine', ok: () => M.faits.cal, va: ouvrirAcc('#accAnnee'), f: 'calendrier_annee'},
+      {t: 'Lire le climat de ma zone', s: 'Pluie, température et soleil', ok: () => M.faits.clim, va: ouvrirAcc('#accClimat')}],
     vendeur: [
-      {t: 'Voir les marchés de la semaine', s: 'Là où il vous reste le plus par kilo', ok: () => M.faits.vendre, va: () => aller('#vendre'), f: 'marches'},
-      {t: 'Vérifier la consommation de mon véhicule', s: 'Pour un carburant calculé juste', ok: () => M.faits.veh, va: reglages('#conso')},
-      {t: 'Choisir un légume à vendre', s: 'Touchez une carte dans « À planter cette semaine »', ok: () => M.faits.carte, va: () => aller('#now')}],
-    fruits: [
-      {t: 'Voir la fiche d’un fruit', s: 'Écartement, premières récoltes, rendement', ok: () => M.faits.fiche, va: () => aller('#fiches')},
-      {t: 'Placer mes arbres sur un plan', s: 'Chaque arbre à sa place, avec son écartement', ok: () => n('arbres') > 0, va: ferme('arb'), f: 'ferme'},
-      {t: 'Voir où vendre mes fruits', s: 'Les marchés comparés', ok: () => M.faits.vendre, va: () => aller('#vendre'), f: 'marches'}],
+      {t: 'Voir quoi planter cette semaine', s: 'Touchez une carte pour tout savoir', ok: () => M.faits.carte, va: () => aller('#now')},
+      {t: 'Voir où vendre', s: 'Les marchés comparés, carburant payé', ok: () => M.faits.vendre, va: () => aller('#vendre'), f: 'marches'},
+      {t: 'Vérifier la consommation de mon véhicule', s: 'Pour un carburant calculé juste', ok: () => M.faits.veh, va: reglages('#conso')}],
     ferme: [
-      {t: 'Créer ma première parcelle', s: 'Un nom et une surface suffisent', ok: () => n('parcelles') > 0, va: ferme('parc'), f: 'ferme'},
-      {t: 'Voir mon plan de l’année', s: 'Quoi planter, où et quand', ok: () => M.faits.plan, va: () => { const d = $('#accPlan'); if (d) d.open = true; aller('#accPlan'); }, f: 'plan_annuel'},
-      {t: 'Noter une plantation', s: 'Pour suivre récolte et ventes', ok: () => n('plantations') > 0, va: ferme('cult'), f: 'ferme'}]
+      {t: 'Créer ma première parcelle', s: 'Légumes ou arbres fruitiers : un nom et une surface suffisent', ok: () => n('parcelles') > 0, va: ferme('parc'), f: 'ferme'},
+      {t: 'Noter une plantation', s: 'Pour suivre récolte et ventes', ok: () => n('plantations') > 0, va: ferme('cult'), f: 'ferme', si: () => genre('legumes')},
+      {t: 'Placer mes arbres sur un plan', s: 'Chaque arbre à sa place, avec son écartement', ok: () => n('arbres') > 0, va: ferme('arb'), f: 'ferme', si: () => genre('fruitiers')},
+      {t: 'Voir mon plan de l’année', s: 'Quoi planter, où et quand', ok: () => M.faits.plan, va: ouvrirAcc('#accPlan'), f: 'plan_annuel'}]
   };
-  const liste = () => (ITEMS[S().profil] || ITEMS.debut).filter(x => dispo(x.f));
+  // « Ma ferme » sans abonnement : tout ce qui est proposé est Pro, alors le seul premier pas est de passer à Pro
+  const PASSER_PRO = {t: 'Passer à SmartGarden Pro', s: 'Pour gérer mes parcelles, mes arbres et mon plan de l’année', ok: () => !!(PRO.estPro && PRO.estPro()), va: () => PRO.ouvrir && PRO.ouvrir('ferme')};
+  const liste = () => { const l = (ITEMS[S().profil] || ITEMS.debut).filter(x => dispo(x.f) && (!x.si || x.si())); return l.length || !PRO.actif ? l : [PASSER_PRO]; };
 
   function premiers(){
     const box = $('#premiers'); if (!box) return;
@@ -115,9 +125,9 @@
     if (!st.onboarded || document.body.classList.contains('premier') || M.masque || !items.length) { box.hidden = true; invitation(); return; }
     box.hidden = false;
     box.setAttribute('aria-labelledby', 'premTitre');
-    box.innerHTML = `<div class="prem-top"><h2 id="premTitre">${fini ? 'Bravo, vous avez fait le tour' : 'Vos premiers pas'}</h2><span class="prem-n">${faits} sur ${items.length}</span></div>
-      <ul class="prem-list">${items.map((x, i) => `<li class="${x.ok() ? 'fait' : ''}"><span class="ck" aria-hidden="true"></span><div><b>${html(x.t)}</b><span class="s">${html(x.s)}</span></div>${x.ok() ? '<span class="sr-only">Fait</span>' : `<button type="button" class="btn ghost" data-i="${i}">Y aller</button>`}</li>`).join('')}</ul>
-      <div class="prem-bas"><span class="small muted">${fini ? 'Vous retrouvez tout dans les quatre rubriques.' : 'Vous pouvez faire dans l’ordre que vous voulez.'}</span><button type="button" class="linkbtn" id="premMasquer">${fini ? 'Terminer' : 'Masquer'}</button></div>`;
+    box.innerHTML = `<div class="prem-top"><h2 id="premTitre">${fini ? 'Bravo, vous avez fait le tour' : 'Vos premiers pas'}</h2>${NOMS[st.profil] ? `<span class="bd act prem-who">${NOMS[st.profil]}</span>` : ''}<span class="prem-n">${faits} sur ${items.length}</span></div>
+      <ul class="prem-list">${items.map((x, i) => `<li class="${x.ok() ? 'fait' : ''}"><button type="button" class="prem-go" data-i="${i}"><span class="ck" aria-hidden="true"></span><span class="tx"><b>${html(x.t)}</b><span class="s">${html(x.s)}</span></span>${x.ok() ? '<span class="sr-only">Fait. </span>' : ''}<span class="go" aria-hidden="true">${x.ok() ? 'Revoir' : 'Y aller'}</span></button></li>`).join('')}</ul>
+      <div class="prem-bas"><span class="small muted">${fini ? 'Vous retrouvez tout dans les rubriques de l’accueil.' : 'Vous pouvez faire dans l’ordre que vous voulez.'}</span><button type="button" class="linkbtn" id="premMasquer">${fini ? 'Terminer' : 'Masquer'}</button></div>`;
     box.querySelectorAll('button[data-i]').forEach(b => b.addEventListener('click', () => items[+b.dataset.i].va()));
     $('#premMasquer').addEventListener('click', () => { M.masque = 1; ranger(); premiers(); });
     invitation();
@@ -149,13 +159,12 @@
     const k = ATTERRIR[S().profil] || '#now', el = $(k === '#premiers' && $('#premiers').hidden ? '#now' : k);
     muet = Date.now() + 3000;          // pas de tutoriel tout de suite après la visite : il viendra quand la personne s'arrêtera dans la rubrique
     if (el) el.scrollIntoView({behavior: 'auto', block: 'start'});
-    arrivee = null;
+    arrivee = null; bientot(3200);
   }
 
   /* ---------- Branchements ---------- */
   window.addEventListener('cmg:onboarded', ev => {
     const d = ev.detail || {};
-    if (d.applique && d.etapes && d.etapes.indexOf('vehicule') >= 0) M.faits.veh = 1;
     ranger(); premiers();
     if (!d.applique) return;
     arrivee = true;
@@ -163,7 +172,7 @@
     setTimeout(atterrir, 60);
   });
   window.addEventListener('cmg:tourfin', () => {
-    M.vus.now = 1; ranger();           // la visite a déjà expliqué « Quoi planter »
+    M.vus[window.TOUR && window.TOUR.premiere ? window.TOUR.premiere() : 'now'] = 1; ranger();   // la visite vient d'expliquer la première rubrique
     if (arrivee) atterrir(); else { premiers(); window.scrollTo({top: 0, behavior: reduit() ? 'auto' : 'smooth'}); }
   });
   window.addEventListener('cmg:save', () => { premiers(); });
@@ -183,11 +192,13 @@
       if (k && M.auto !== 0 && !attente() && Date.now() >= muet && d.open && r.bottom > 0 && r.top < innerHeight * .8) ouvrirTuto(k);
     }, 700);
   }));
-  const plan = $('#accPlan'); if (plan) plan.addEventListener('toggle', () => { if (plan.open) fait('plan'); });
+  [['#accPlan', 'plan'], ['#accAnnee', 'cal'], ['#accClimat', 'clim']].forEach(([sel, k]) => { const d = $(sel); if (d) d.addEventListener('toggle', () => { if (d.open) fait(k); }); });
+  // Ouvrir « Mes réglages » : on explique ce qu'on y trouve, une seule fois
+  const reg = $('#settings'); if (reg) reg.addEventListener('toggle', () => { if (reg.open) setTimeout(() => { if (reg.open && !M.vus.reglages && M.auto !== 0 && !attente() && Date.now() >= muet) ouvrirTuto('reglages'); }, 600); });
   const again = $('#guidesAgain');
   if (again) again.addEventListener('click', () => {
     M = {vus: {}, faits: M.faits, masque: 0, rappel: 0, auto: 1}; ranger(); premiers();
-    const st = $('#settings'); if (st) st.open = false; aller('#now'); bientot(1300);
+    const st = $('#settings'); if (st) st.open = false; aller(window.TOUR && window.TOUR.premiere && window.TOUR.premiere() === 'fiches' ? '#fiches' : '#now'); bientot(1300);
   });
 
   Object.keys(TUTOS).forEach(monter);

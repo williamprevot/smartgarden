@@ -4,7 +4,7 @@ Rien à configurer : le dossier du projet est servi tel quel sur un port libre, 
 est figée sur le mardi 1er décembre 2026 (heure de Cayenne), pour que les résultats ne changent pas avec la date.
 Variable facultative : CHROME_PATH (chemin d'un Chrome ou Chromium déjà installé, sinon celui de Playwright).
 """
-import functools, http.server, json, os, socketserver, threading
+import functools, http.server, json, os, re, socketserver, threading
 from pathlib import Path
 
 DOSSIER = Path(__file__).resolve().parent
@@ -20,14 +20,19 @@ CFG_ORIGINE = "window.CMG_CONFIG={supabaseUrl:'VOTRE_URL_SUPABASE',supabaseAnonK
 CLES_PROFIL = ['calendrier-maraicher-guyane-v3', 'calendrier-maraicher-guadeloupe-v1', 'calendrier-maraicher-martinique-v1', 'calendrier-maraicher-reunion-v1']
 
 
+def _sans_sri(route):
+    rep = route.fetch()
+    route.fulfill(response=rep, body=re.sub(r'\sintegrity="[^"]*"', '', rep.text()))
+
+
 class _Serveur(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 
 
-GUIDES_PARCOURS = ['now', 'fiches', 'vendre', 'planAn', 'annee', 'ferme', 'climat']   # les rubriques qui ont un petit guide (js/parcours.js)
+GUIDES_PARCOURS = ['now', 'fiches', 'vendre', 'planAn', 'annee', 'ferme', 'climat', 'reglages']   # les rubriques qui ont un tutoriel (js/parcours.js)
 
 
-PARCOURS_VU = "localStorage.setItem('cmg-parcours-v1', '%s');" % json.dumps({'vus': {k: 1 for k in GUIDES_PARCOURS}, 'faits': {}, 'masque': 1, 'rappel': 4000000000000})
+PARCOURS_VU = "localStorage.setItem('cmg-parcours-v2', '%s');" % json.dumps({'vus': {k: 1 for k in GUIDES_PARCOURS}, 'faits': {}, 'masque': 1, 'rappel': 4000000000000})
 
 
 class Banc:
@@ -56,7 +61,7 @@ class Banc:
         if self.detail: print('         ' + ' '.join(str(x) for x in a), flush=True)
 
     # ---- navigateur
-    def contexte(self, w=390, h=844, scheme='light', touch=False, scale=None, reduced=False, init=None, routes=None):
+    def contexte(self, w=390, h=844, scheme='light', touch=False, scale=None, reduced=False, init=None, routes=None, sans_sri=True):
         """Contexte propre : horloge figée, fuseau de Cayenne, pas de service worker."""
         kw = dict(viewport={'width': w, 'height': h}, service_workers='block', timezone_id='America/Cayenne', locale='en-US', color_scheme=scheme)  # langue fixée : mêmes résultats sur toutes les machines
         if touch: kw['has_touch'] = True
@@ -64,6 +69,9 @@ class Banc:
         if reduced: kw['reduced_motion'] = 'reduce'
         ctx = self.b.new_context(**kw)
         ctx.clock.install(time=INSTANT)
+        # Le vrai script Supabase est verrouillé par une empreinte (SRI) : le faux script des tests en a une autre, on la retire de la page servie.
+        # (sans_sri=False garde la page telle quelle, pour les tests qui vérifient l'empreinte)
+        if sans_sri: ctx.route('**/index.html*', _sans_sri)
         for js in (init or []): ctx.add_init_script(js)
         for motif, rep in (routes or {}).items(): ctx.route(motif, rep)
         return ctx
@@ -80,13 +88,13 @@ class Banc:
         init = []
         if tour_vu: init.append("localStorage.setItem('cmg-tour-v1','1');")
         if tour_vu if parcours_vu is None else parcours_vu:
-            init.append("localStorage.setItem('cmg-parcours-v1', %s);" % json.dumps(json.dumps({'vus': {k: 1 for k in GUIDES_PARCOURS}, 'faits': {}, 'masque': 1, 'rappel': 4000000000000})))
+            init.append("localStorage.setItem('cmg-parcours-v2', %s);" % json.dumps(json.dumps({'vus': {k: 1 for k in GUIDES_PARCOURS}, 'faits': {}, 'masque': 1, 'rappel': 4000000000000})))
         if etat is not False:                 # etat=False : première visite, aucun profil enregistré
             profil = json.dumps(json.dumps(etat if etat is not None else {'onboarded': True}))
             init.append("(()=>{%s.forEach(x=>{if(!localStorage.getItem(x))localStorage.setItem(x,%s)});})();" % (json.dumps(CLES_PROFIL), profil))
         routes = {}
         if cloud:
-            routes['**/@supabase/supabase-js@2'] = lambda r: r.fulfill(status=200, content_type='application/javascript', body=MOCK)
+            routes['**/@supabase/supabase-js@**'] = lambda r: r.fulfill(status=200, content_type='application/javascript', body=MOCK)
             routes['**/js/config.js'] = lambda r: r.fulfill(status=200, content_type='application/javascript', body=CFG_PRO if pro else CFG)
         else:
             routes.update(self.routes_locales())
@@ -99,7 +107,7 @@ class Banc:
 
     def routes_locales(self):
         """Pas de Supabase et configuration d'origine."""
-        return {'**/@supabase/supabase-js@2': lambda r: r.abort(),
+        return {'**/@supabase/supabase-js@**': lambda r: r.abort(),
                 '**/js/config.js': lambda r: r.fulfill(status=200, content_type='application/javascript', body=CFG_ORIGINE)}
 
     def calls(self, pg, fn=None):

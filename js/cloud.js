@@ -116,12 +116,16 @@
   const supprBtn = $('#cSupprBtn'), supprMsg = (t, err) => { const m = $('#cMsg3'); m.textContent = t; m.className = 'msg' + (err ? ' err' : ''); };
   const supprReset = () => { supprBtn.disabled = false; supprBtn.dataset.ok = ''; supprBtn.textContent = 'Supprimer définitivement'; };
   supprBtn.addEventListener('click', async () => {
-    if (PRO.abonnementPayantEnCours()) return supprMsg('Votre abonnement est encore en cours. Résiliez-le d’abord avec « Gérer mon abonnement », puis supprimez votre compte.', true);
-    if (supprBtn.dataset.ok !== '1') { supprBtn.dataset.ok = '1'; supprBtn.textContent = 'Confirmer : tout effacer'; return supprMsg('Action définitive. Touchez à nouveau pour confirmer.', true); }
+    const payant = PRO.abonnementPayantEnCours();   // abonnement Stripe en cours : la suppression le résilie aussi, sans nouveau prélèvement
+    if (supprBtn.dataset.ok !== '1') { supprBtn.dataset.ok = '1'; supprBtn.textContent = 'Confirmer : tout effacer'; return supprMsg(payant ? 'Action définitive. Votre abonnement sera résilié en même temps, sans nouveau prélèvement. Touchez à nouveau pour confirmer.' : 'Action définitive. Touchez à nouveau pour confirmer.', true); }
     supprBtn.disabled = true; supprMsg('Suppression en cours…');
     supprime = true; clearTimeout(timer);
-    const {error} = await sb.rpc('supprimer_mon_compte');
-    if (error) { supprime = false; supprReset(); return supprMsg('Suppression impossible : ' + error.message + '. Écrivez-nous (adresse sur la page Confidentialité).', true); }
+    let error;
+    if (payant) {
+      const r = await sb.functions.invoke('delete-account'); error = r.error || (r.data && r.data.erreur ? {message: r.data.erreur} : null);
+      if (r.error && r.error.context && r.error.context.json) { try { const j = await r.error.context.json(); if (j && j.erreur) error = {message: j.erreur}; } catch(e){} }
+    } else ({error} = await sb.rpc('supprimer_mon_compte'));
+    if (error) { supprime = false; supprReset(); return supprMsg('Suppression impossible : ' + String(error.message).replace(/[.\s]*$/, '.') + ' Écrivez-nous (adresse sur la page Confidentialité).', true); }
     await sb.auth.signOut();
     supprReset(); supprMsg(''); $('#cSuppr').open = false;
     box.hidden = false; msg('Votre compte et ses données ont été supprimés de nos serveurs. Ce qui est enregistré sur cet appareil y reste, sauf si vous l’effacez aussi.');

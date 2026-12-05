@@ -12,4 +12,16 @@
     } catch(e){}
     return n;
   };
+
+  // Bouton de la page Confidentialité (en deux temps)
+  const b = document.getElementById('effacerLocal'), m = document.getElementById('effacerMsg');
+  if (b && m) {
+    let pret = false;
+    b.addEventListener('click', () => {
+      if (!pret) { pret = true; b.textContent = 'Confirmer : tout effacer sur cet appareil'; b.className = 'bt confirm'; return; }
+      const n = window.CMG_EFFACER();
+      pret = false; b.textContent = 'Effacer les données de cet appareil'; b.className = 'bt';
+      m.textContent = n ? 'Fait : les données de cet appareil sont effacées.' : 'Rien à effacer sur cet appareil.';
+    });
+  }
 })();

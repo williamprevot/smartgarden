@@ -7,7 +7,7 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 DIST = RACINE / 'dist'
-COPIER = ['index.html', 'cgv.html', 'confidentialite.html', 'mentions-legales.html', 'manifest.webmanifest', 'robots.txt', 'sw.js', 'img', 'data']
+COPIER = ['index.html', 'cgv.html', 'confidentialite.html', 'mentions-legales.html', 'manifest.webmanifest', 'robots.txt', 'sw.js', '_headers', 'LICENSE', 'img', 'data']
 
 
 def esbuild():

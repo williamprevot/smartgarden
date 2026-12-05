@@ -240,6 +240,29 @@ def hors_connexion(t):
     ok(errs == [], 'aucune erreur dans la page %s' % errs[:2]); ctx.close()
 
 
+def type_parcelle(t):
+    """Une parcelle porte des légumes, des arbres fruitiers ou les deux (« Mes arbres » est réuni avec « Ma ferme »)."""
+    ok = t.ok
+    ctx, pg, errs = t.nouveau(cloud=False, w=390, h=844, etat={'onboarded': True, 'profil': 'ferme', 'parcelles': [{'id': 'v0', 'nom': 'Ancienne', 'surface': 300, 'basse': 20}], 'plantations': []})
+    pg.evaluate("() => { document.getElementById('accFerme').open = true; }"); pg.wait_for_timeout(400)
+    pg.locator('#fOnglets [data-v=parc]').click(); pg.wait_for_timeout(300)
+    card = pg.locator('.f-card').first
+    ok('Légumes et arbres' in card.locator('> summary').inner_text(), 'une ancienne parcelle sans type compte pour « légumes et arbres »')
+    noms = [x.strip() for x in pg.locator('#fpType button').all_text_contents()]
+    ok(noms == ['Légumes', 'Arbres fruitiers', 'Légumes et arbres'] and pg.locator('#fpType button[aria-pressed=true]').get_attribute('data-v') == 'legumes', 'la création propose trois choix, « Légumes » coché au départ (%s)' % noms)
+    pg.locator('#fpType button[data-v=fruitiers]').click(); pg.wait_for_timeout(150)
+    ok(pg.locator('#fpType button[aria-pressed=true]').get_attribute('data-v') == 'fruitiers', 'on peut choisir « Arbres fruitiers »')
+    pg.fill('#fpNom', 'Verger du haut'); pg.fill('#fpSurf', '800'); pg.locator('#fParcAdd button[type=submit]').click(); pg.wait_for_timeout(500)
+    P = t.etat(pg)['parcelles']
+    ok(len(P) == 2 and P[1]['type'] == 'fruitiers' and P[1]['nom'] == 'Verger du haut', 'la parcelle créée garde son type (%s)' % [x.get('type') for x in P])
+    ok(pg.locator('.f-card').nth(1).locator('> summary .gen').inner_text() == 'Arbres fruitiers', 'le résumé de la parcelle dit ce qu’elle porte')
+    c2 = pg.locator('.f-card').nth(1)
+    if not pg.evaluate("() => document.querySelectorAll('.f-card')[1].open"): c2.locator('> summary').click()
+    c2.locator('[data-f=ptype-set][data-v=legumes]').click(); pg.wait_for_timeout(400)
+    ok(t.etat(pg)['parcelles'][1]['type'] == 'legumes' and pg.locator('.f-card').nth(1).locator('> summary .gen').inner_text() == 'Légumes', 'on peut changer le type d’une parcelle ensuite')
+    ok(errs == [], 'aucune erreur dans la page %s' % errs[:2]); ctx.close()
+
+
 def verrou_pro(t):
     """Facturation active et pas d'abonnement : Ma ferme est verrouillée."""
     ok = t.ok
@@ -254,6 +277,6 @@ def verrou_pro(t):
 
 
 def tester(t):
-    for f in (parcours, rubrique, intitules, hors_connexion, verrou_pro):
+    for f in (parcours, rubrique, intitules, hors_connexion, type_parcelle, verrou_pro):
         print('  -- ' + f.__doc__.split('.')[0], flush=True)
         f(t)

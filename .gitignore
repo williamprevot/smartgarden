@@ -5,3 +5,11 @@ Thumbs.db
 mercuriales_pdf/
 __pycache__/
 node_modules/
+# Secrets : ne jamais les mettre dans le dépôt (voir SECURITY.md)
+.env
+.env.*
+.dev.vars
+supabase/.temp/
+supabase/.env*
+*.pem
+*.key

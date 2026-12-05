@@ -18,12 +18,15 @@ export async function utilisateur(req: Request) {
 /** Adresse du site, sans « / » final (variable SITE_URL). */
 export const site = () => (Deno.env.get('SITE_URL') || '').replace(/\/+$/, '');
 
-/** En-têtes CORS : seul le site de l'appli (et localhost pour les essais) peut appeler les fonctions. */
+/** En-têtes CORS : seul le site de l'appli peut appeler les fonctions depuis un navigateur.
+ *  Pour des essais sur votre ordinateur, ajoutez la variable ALLOW_LOCALHOST=1 (jamais en production). */
 export function cors(req: Request) {
   const origin = req.headers.get('origin') || '';
-  const ok = origin === site() || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+  const s = site();
+  const local = Deno.env.get('ALLOW_LOCALHOST') === '1' && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+  const ok = !!s && (origin === s || local);   // SITE_URL absente : personne n'est accepté
   return {
-    'Access-Control-Allow-Origin': ok ? origin : site(),
+    'Access-Control-Allow-Origin': ok ? origin : (s || 'null'),
     'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Vary': 'Origin',

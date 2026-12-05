@@ -17,19 +17,41 @@ async function proprietaire(sub: Stripe.Subscription): Promise<string | null> {
   return data?.user_id ?? null;
 }
 
-async function appliquer(sub: Stripe.Subscription, ts: number) {
-  const uid = await proprietaire(sub);
-  if (!uid) return; // compte supprimé entre-temps : rien à tenir à jour
-  const { data: ex } = await db.from('abonnements').select('evenement_ts').eq('user_id', uid).maybeSingle();
+/** La formule achetée d'après le tarif Stripe. Tarif inconnu : null (on n'accorde jamais une formule « par défaut »). */
+function offreDe(sub: Stripe.Subscription): 'vendeur' | 'pro' | null {
+  const id = sub.items?.data?.[0]?.price?.id;
+  if (!id) return null;
+  const vendeur = [Deno.env.get('STRIPE_PRICE_VENDEUR_MOIS'), Deno.env.get('STRIPE_PRICE_VENDEUR_AN')].filter(Boolean);
+  const pro = [Deno.env.get('STRIPE_PRICE_MOIS'), Deno.env.get('STRIPE_PRICE_AN')].filter(Boolean);
+  if (vendeur.includes(id)) return 'vendeur';
+  if (pro.includes(id)) return 'pro';
+  return null;
+}
+
+async function appliquer(brut: Stripe.Subscription, ts: number, uidConnu?: string) {
+  const uid = uidConnu ?? await proprietaire(brut);
+  if (!uid) return; // pas un abonnement SmartGarden (ou compte supprimé entre-temps) : rien à tenir à jour
+
+  // On relit l'abonnement chez Stripe : son état actuel fait foi, même si les événements arrivent dans le désordre.
+  let sub = brut;
+  try { sub = await stripe.subscriptions.retrieve(brut.id); }
+  catch (e) { if ((e as { code?: string }).code !== 'resource_missing') throw e; }
+
+  const offre = offreDe(sub);
+  if (!offre) throw new Error(`Tarif Stripe inconnu (${sub.items?.data?.[0]?.price?.id}) : vérifiez les quatre variables STRIPE_PRICE_*`);
+
+  const { data: ex, error: errLecture } = await db.from('abonnements').select('evenement_ts').eq('user_id', uid).maybeSingle();
+  if (errLecture) throw errLecture;
   if (ex && ex.evenement_ts > ts) return; // événement plus ancien que celui déjà enregistré
 
   const item = sub.items?.data?.[0];
   // Selon la version de l'API Stripe, la fin de période est sur l'abonnement ou sur sa ligne.
   const fin = (sub as any).current_period_end ?? (item as any)?.current_period_end ?? null;
-  await db.from('abonnements').upsert({
+  const { error } = await db.from('abonnements').upsert({
     user_id: uid,
     statut: sub.status,
     plan: item?.price?.recurring?.interval === 'year' ? 'an' : 'mois',
+    offre,
     periode_fin: fin ? new Date(fin * 1000).toISOString() : null,
     annule_en_fin_de_periode: !!sub.cancel_at_period_end,
     source: 'stripe',
@@ -38,6 +60,10 @@ async function appliquer(sub: Stripe.Subscription, ts: number) {
     evenement_ts: ts,
     maj: new Date().toISOString(),
   }, { onConflict: 'user_id' });
+  if (error) {
+    if (error.code === '23503') return; // le compte vient d'être supprimé (clé étrangère) : normal, rien à enregistrer
+    throw error;                         // toute autre erreur : on répond 500, Stripe réessaiera (jamais un client qui paie sans accès, en silence)
+  }
 }
 
 Deno.serve(async (req) => {
@@ -57,8 +83,7 @@ Deno.serve(async (req) => {
         const s = event.data.object as Stripe.Checkout.Session;
         if (s.mode === 'subscription' && s.subscription) {
           const sub = await stripe.subscriptions.retrieve(typeof s.subscription === 'string' ? s.subscription : s.subscription.id);
-          if (s.client_reference_id) sub.metadata = { ...sub.metadata, user_id: s.client_reference_id };
-          await appliquer(sub, event.created);
+          await appliquer(sub, event.created, s.client_reference_id ?? undefined);
         }
         break;
       }

@@ -53,23 +53,10 @@ drop policy if exists "archives lisibles" on public.archives;
 create policy "archives lisibles" on public.archives for select to anon, authenticated using (true);
 -- Pas de règle d'écriture : seules la tâche planifiée (clé serveur) et l'éditeur SQL peuvent modifier les archives.
 
--- 5. Résultats anonymes : écart moyen entre récolte réelle et prévision, par culture,
---    seulement quand au moins 3 récoltes existent (aucune identité, aucune position).
-create or replace function public.resultats_anonymes()
-returns table (culture text, recoltes bigint, ratio_reel_prevu numeric)
-language sql security definer set search_path = public as $$
-  select data->>'culture',
-         count(*),
-         round(avg((data->>'recolteKg')::numeric / nullif((data->>'surface')::numeric, 0) / nullif((data->>'predRdt')::numeric, 0)), 3)
-  from public.plantations
-  where (data->>'recolteKg') is not null and (data->>'predRdt') is not null
-  group by 1
-  having count(*) >= 3;
-$$;
-revoke all on function public.resultats_anonymes() from public;
-grant execute on function public.resultats_anonymes() to anon, authenticated;
+-- 5. Résultats anonymes (récoltes, prix, arbres) : voir ferme.sql, qui les calcule avec des garde-fous
+--    (au moins 3 agriculteurs différents, médiane, valeurs absurdes écartées).
 
--- 5. Suppression du compte par l'agriculteur lui-même (exigée par Google Play et l'App Store)
+-- 6. Suppression du compte par l'agriculteur lui-même (exigée par Google Play et l'App Store)
 --    Efface le compte ; ses réglages, parcelles et plantations partent avec (on delete cascade).
 --    Si votre base existe déjà, collez seulement cette partie dans SQL Editor puis « Run ».
 create or replace function public.supprimer_mon_compte()
@@ -88,3 +75,42 @@ $$;
 revoke all on function public.supprimer_mon_compte() from public, anon;
 grant execute on function public.supprimer_mon_compte() to authenticated;
 
+-- 7. Garde-fous contre les abus : chacun écrit dans ses propres lignes, mais pas n'importe combien ni n'importe quoi.
+--    Taille maximale d'une ligne et nombre maximal de lignes par compte (une ferme très grande reste loin de ces limites).
+create or replace function public.cmg_taille_ok(j jsonb, max_octets int)
+returns boolean language sql immutable set search_path = '' as $$
+  select octet_length(j::text) <= max_octets;
+$$;
+
+create or replace function public.cmg_limite_lignes()
+returns trigger language plpgsql set search_path = public as $$
+declare n int;
+begin
+  -- une ligne qui existe déjà est une mise à jour : toujours permise
+  execute format('select count(*) from public.%I where user_id = $1 and id = $2', tg_table_name) into n using new.user_id, new.id;
+  if n > 0 then return new; end if;
+  execute format('select count(*) from public.%I where user_id = $1', tg_table_name) into n using new.user_id;
+  if n >= 5000 then raise exception 'Limite de 5000 lignes atteinte pour cette table' using errcode = 'check_violation'; end if;
+  return new;
+end;
+$$;
+
+do $$
+declare r record;
+begin
+  for r in select * from (values ('profils', 'reglages', 200000), ('parcelles', 'data', 50000), ('plantations', 'data', 50000)) as v(t, c, m) loop
+    if not exists (select 1 from pg_constraint where conname = 'taille_' || r.t) then
+      -- « not valid » : les lignes déjà présentes ne sont pas revérifiées, les nouvelles le sont
+      execute format('alter table public.%I add constraint %I check (public.cmg_taille_ok(%I, %s)) not valid', r.t, 'taille_' || r.t, r.c, r.m);
+    end if;
+  end loop;
+end $$;
+
+do $$
+declare t text;
+begin
+  foreach t in array array['parcelles', 'plantations'] loop
+    execute format('drop trigger if exists limite_lignes on public.%I', t);
+    execute format('create trigger limite_lignes before insert on public.%I for each row execute function public.cmg_limite_lignes()', t);
+  end loop;
+end $$;

@@ -12,7 +12,11 @@
   const $ = s => ROOT.querySelector(s), $$ = s => [...ROOT.querySelectorAll(s)];
   const ACC = document.getElementById('accFerme');
   const AN = new Date().getFullYear();
-  const ui = {onglet: 'parc', choisi: false, couleur: 'recolte', echelle: true, arbre: null, parc: {}, grp: {}, vue: null, espRdt: '', ok: {}, msg: {}};
+  /* Ce que la parcelle porte : des légumes, des arbres fruitiers ou les deux. Une ancienne parcelle sans type compte pour « les deux ». */
+  const GENRES = {legumes: 'Légumes', fruitiers: 'Arbres fruitiers', mixte: 'Légumes et arbres'};
+  const genreDe = p => GENRES[p && p.type] ? p.type : 'mixte';
+  const segGenre = (cur, f) => `<div class="seg seg3" role="group" aria-label="Cette parcelle porte">${Object.keys(GENRES).map(k => `<button type="button" data-f="${f}" data-v="${k}" aria-pressed="${k === cur}">${GENRES[k]}</button>`).join('')}</div>`;
+  const ui = {ptype: 'legumes', onglet: 'parc', choisi: false, couleur: 'recolte', echelle: true, arbre: null, parc: {}, grp: {}, vue: null, espRdt: '', ok: {}, msg: {}};
 
   /* ---------- Géométrie : on travaille en mètres autour d'un point d'origine ---------- */
   const rad = d => d*Math.PI/180, M_LAT = 110574, M_LNG = 111320;
@@ -238,9 +242,10 @@
   function carte(p){
     const pl = poly(p), ar = pl ? aire(pl) : null, c = p.centre || {}, r = p.rect || {}, coins = p.coins || [];
     const last = S().plantations.filter(x => x.parcelle === p.id && CROP[x.culture]).sort((a, b) => b.date.localeCompare(a.date))[0], nArb = S().arbres.filter(a => a.parcelle === p.id).length, cur = p.id === S().parcelle;
-    return `<details class="f-card" data-id="${p.id}"${ui.parc[p.id] ? ' open' : ''}><summary><b>${esc(p.nom)}</b>, ${nf0.format(p.surface)} m² <span class="badge${pl ? '' : ' est'}">${pl ? 'placée' : 'à placer'}</span>${cur ? ' <span class="badge">utilisée pour les calculs</span>' : ''}</summary>
+    return `<details class="f-card" data-id="${p.id}"${ui.parc[p.id] ? ' open' : ''}><summary><b>${esc(p.nom)}</b>, ${nf0.format(p.surface)} m² <span class="badge gen">${GENRES[genreDe(p)]}</span> <span class="badge${pl ? '' : ' est'}">${pl ? 'placée' : 'à placer'}</span>${cur ? ' <span class="badge">utilisée pour les calculs</span>' : ''}</summary>
       <div class="f-in">
         <h4>Cette parcelle</h4>
+        ${segGenre(genreDe(p), 'ptype-set')}
         <div class="locrow"><input data-k="nom" data-lab="Nom" aria-label="Nom de la parcelle" value="${esc(p.nom)}"><input data-k="surf" data-lab="Surface, en m²" type="number" min="10" step="10" inputmode="decimal" aria-label="Surface en m²" value="${p.surface}"></div>
         <label class="small">Part en terre basse : <span class="num" data-v="basse">${p.basse} %</span></label>
         <input data-k="basse" type="range" min="0" max="100" step="10" value="${p.basse}" aria-label="Part en terre basse, en pour cent">
@@ -269,7 +274,7 @@
   function parcPanel(){
     const P = S().parcelles;
     $('#fParc').innerHTML = (P.length ? '' : '<p class="muted">Aucune parcelle pour l’instant. Ajoutez la première ci-dessous.</p>') + P.map(carte).join('') +
-      `<form id="fParcAdd" class="miniform"><div class="locrow"><input id="fpNom" placeholder="Nom, ex. Verger du haut" aria-label="Nom de la parcelle" required><input id="fpSurf" type="number" min="10" step="10" placeholder="Surface en m²" aria-label="Surface en m²" required></div><label class="small">Part en terre basse : <span class="num" data-v="fpBasse">30 %</span></label><input id="fpBasse" type="range" min="0" max="100" step="10" value="30" aria-label="Part en terre basse, en pour cent"><button class="btn ghost" type="submit">Ajouter une parcelle</button></form>`;
+      `<form id="fParcAdd" class="miniform"><p class="small muted">Que cultivez-vous sur cette parcelle ?</p><div id="fpType">${segGenre(ui.ptype, 'ptype')}</div><div class="locrow"><input id="fpNom" placeholder="Nom, ex. Verger du haut" aria-label="Nom de la parcelle" required><input id="fpSurf" type="number" min="10" step="10" placeholder="Surface en m²" aria-label="Surface en m²" required></div><label class="small">Part en terre basse : <span class="num" data-v="fpBasse">30 %</span></label><input id="fpBasse" type="range" min="0" max="100" step="10" value="30" aria-label="Part en terre basse, en pour cent"><button class="btn ghost" type="submit">Ajouter une parcelle</button></form>`;
   }
 
   /* ====================================================================================
@@ -471,7 +476,7 @@
     e.preventDefault();
     if (e.target.id === 'fArbForm') return ajouter();
     if (e.target.id === 'fParcAdd'){ const nom = $('#fpNom').value.trim(), su = num($('#fpSurf').value); if (!nom || !(su > 0)) return;
-      const id = uid(), b = +$('#fpBasse').value || 0; S().parcelles.push({id, nom, surface: su, basse: b}); ui.parc[id] = true;
+      const id = uid(), b = +$('#fpBasse').value || 0; S().parcelles.push({id, nom, surface: su, basse: b, type: ui.ptype}); ui.parc[id] = true;
       if (!S().parcelle){ S().parcelle = id; S().surface = su; S().basse = b; } // la première parcelle sert aux calculs
       A.update(); parcPanel(); }
   });
@@ -481,6 +486,8 @@
     const f = b.dataset.f, card = b.closest('.f-card'), P = card && S().parcelles.find(q => q.id === card.dataset.id), m = card && card.querySelector('[data-m]');
     const confirmer = txt => { if (b.dataset.ok === '1') return true; b.dataset.ok = '1'; b.dataset.txt = b.textContent; b.textContent = txt; return false; };
     if (P) delete ui.msg[P.id]; // le message de l'action précédente n'a plus lieu d'être
+    if (f === 'ptype'){ ui.ptype = b.dataset.v; b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); return; }
+    if (P && f === 'ptype-set'){ P.type = b.dataset.v; maj(); return; }
     if (f === 'onglet'){ ui.onglet = b.dataset.v; ui.choisi = true; rendre(); }
     else if (f === 'zoom'){ if (geo) zoomer(+b.dataset.v, geo.W/2, geo.H/2); }
     else if (f === 'fit'){ ui.vue = null; dessiner(); }

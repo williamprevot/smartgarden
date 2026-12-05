@@ -2,7 +2,7 @@
    - Démarre toute seule à la fin des questions de départ, une seule fois par appareil (sauf si on a choisi « Passer »).
    - Pour ceux qui ont déjà un profil : une invitation discrète, une seule fois.
    - Se relance à tout moment avec « Revoir la visite guidée » dans les réglages.
-   Chaque rubrique a ensuite son propre petit guide, la première fois qu'on y arrive (js/parcours.js). */
+   Chaque rubrique a ensuite son propre tutoriel, la première fois qu'on s'y arrête (js/parcours.js). */
 (function(){
   'use strict';
   const CLE = 'cmg-tour-v1';
@@ -12,21 +12,28 @@
   const vu = () => { try { return localStorage.getItem(CLE) === '1'; } catch(e){ return false; } };
   const marquerVu = () => { try { localStorage.setItem(CLE, '1'); } catch(e){} };
 
-  /* Chaque étape : une phrase courte, puis des puces qui résument l'essentiel. Les cadres ne montrent que ce qui est sur la page d'accueil. */
+  /* Chaque étape : une phrase courte, puis des puces qui résument l'essentiel. Les cadres ne montrent que ce qui est sur la page d'accueil,
+     et la première étape montre la première rubrique du niveau choisi : « Quoi planter » pour « Je vends », les fiches pour « Je démarre ». */
+  const val = x => typeof x === 'function' ? x() : x;
+  const rubriques = () => [...document.querySelectorAll('nav.quick a')].filter(visible).map(a => a.textContent.trim());
   const ETAPES = [
     {sel: '#recoList .rcard', titre: 'Quoi planter cette semaine',
      texte: () => 'Un légume à planter maintenant, avec ce qu’il peut vous rapporter.' + (PRO.actif && !PRO.a('detail_culture') ? ' Le détail fait partie de SmartGarden Pro.' : ' Touchez-la pour tout savoir.'),
      puces: ['Gain possible', 'Quand récolter', 'Où vendre']},
-    {sel: 'nav.quick', titre: 'Les quatre rubriques',
-     texte: () => 'Touchez-en une pour y aller. La première fois, un petit guide vous explique comment la lire.',
-     puces: ['Quoi planter', 'Fruits et légumes', 'Où vendre', 'En savoir plus']},
+    {sel: 'nav.quick', titre: () => rubriques().length > 2 ? 'Les rubriques' : 'Les deux rubriques',
+     texte: () => 'Touchez-en une pour y aller. La première fois, un petit tutoriel vous explique comment la lire.',
+     puces: rubriques},
     {sel: '#settings > summary', titre: 'Vos réponses',
-     texte: () => 'Elles sont ici, et vous pouvez tout changer à tout moment.',
-     puces: ['Lieu', 'Surface', 'Façon de travailler', 'Véhicule']},
+     texte: () => 'Elles sont ici, et vous pouvez tout changer à tout moment, même ce qui vous intéresse.',
+     puces: ['Lieu', 'Surface', 'Façon de travailler', 'Ce qui m’intéresse']},
     {sel: '#premiers:not([hidden])', titre: 'Vos premiers pas',
      texte: () => 'Trois petites actions pour bien démarrer. Elles se cochent toutes seules.',
      puces: ['Dans l’ordre que vous voulez', 'Vous pouvez les masquer']}
   ];
+  const ETAPE_FICHES = {sel: '#dCrop', titre: 'Un fruit ou un légume',
+     texte: () => 'Choisissez-en un dans le menu : sa fiche dit quand le planter, ce qu’il rapporte et avec quoi le cultiver.',
+     puces: ['Quand planter', 'Ce qu’il rapporte', 'Ses voisins']};
+  const premiere = () => { const q = $('#recoList .rcard'); return visible(q) ? ETAPES[0] : ETAPE_FICHES; };
 
   let racine = null, etapes = [], i = 0, ouvert = false, retour = null, raf = 0, mode = null;
 
@@ -79,8 +86,8 @@
     const e = etapes[i], el = e.sel ? $(e.sel) : null;
     $('#tourN').textContent = (mode && mode.nom ? mode.nom + ', ' : '') + `${i + 1} sur ${etapes.length}`;
     $('#tourB').innerHTML = etapes.map((_, k) => `<span${k <= i ? ' class="on"' : ''}></span>`).join('');
-    $('#tourT').textContent = e.titre; $('#tourX').textContent = e.texte();
-    $('#tourP').replaceChildren(...(e.puces || []).map(t => { const b = document.createElement('span'); b.className = 'bd'; b.textContent = t; return b; }));
+    $('#tourT').textContent = val(e.titre); $('#tourX').textContent = e.texte();
+    $('#tourP').replaceChildren(...(val(e.puces) || []).map(t => { const b = document.createElement('span'); b.className = 'bd'; b.textContent = t; return b; }));
     $('#tourPrec').hidden = i === 0;
     $('#tourSuiv').textContent = i === etapes.length - 1 ? (mode && mode.terminer) || 'Terminer' : 'Suivant';
     $('#tourPasser').hidden = i === etapes.length - 1; $('#tourPasser').textContent = (mode && mode.passer) || 'Passer la visite';
@@ -99,11 +106,11 @@
     if (ouvert) return false;
     if (!racine) construire();
     mode = opts && opts.etapes ? opts : null;
-    etapes = (mode ? mode.etapes : ETAPES).filter(e => !e.sel || visible($(e.sel)));
+    etapes = (mode ? mode.etapes : [premiere()].concat(ETAPES.slice(1))).filter(e => !e.sel || visible($(e.sel)));
     if (!etapes.length) { mode = null; return false; }
     const inv = $('.tour-invite'); if (inv) inv.remove();
     retour = document.activeElement; ouvert = true; racine.hidden = false; document.body.classList.add('tour-ouvert');
-    const st = $('#settings'); if (st) st.open = false;
+    const st = $('#settings'); if (st && !(mode && mode.garder)) st.open = false;
     if (!mode) scrollTo({top: 0, behavior: 'auto'});
     aller(0); cancelAnimationFrame(raf); raf = requestAnimationFrame(placer);
     return true;
@@ -135,5 +142,5 @@
   const again = $('#tourAgain'); if (again) again.addEventListener('click', demarrer);
   const etat = window.CMG && window.CMG.etat ? window.CMG.etat() : null;
   if (etat && etat.onboarded) setTimeout(inviter, 1500);
-  window.TOUR = {demarrer, fermer, prevue: () => !vu(), ouverte: () => ouvert};
+  window.TOUR = {demarrer, fermer, prevue: () => !vu(), ouverte: () => ouvert, premiere: () => premiere().sel === '#dCrop' ? 'fiches' : 'now'};
 })();

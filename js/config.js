@@ -18,17 +18,26 @@ window.CMG_CONFIG = {
     apple: false
   },
 
-  /* Version gratuite / SmartGarden Pro (voir supabase/PRO.md).
+  /* Trois niveaux (voir supabase/PRO.md) :
+       « Je démarre » : gratuit sans limite.
+       « Je vends »   : le premier mois est offert à la création du compte, puis abonnement intermédiaire.
+       « Ma ferme »   : abonnement Pro (comprend tout « Je vends »).
      Tant que « actif » est à false, TOUT reste ouvert, comme avant. Passez-le à true seulement quand
      Supabase et Stripe sont prêts (guide pas à pas dans supabase/PRO.md). */
   pro: {
     actif: false,
-    prix: {mois: '5,99 €', an: '49 €'},   // à afficher : le vrai prix est celui que vous créez dans Stripe, mettez les mêmes
-    essaiJours: 14,                       // doit correspondre à la durée donnée dans supabase/pro.sql (0 si pas d'essai)
-    graceJours: 14,                       // jours de Pro gardés sans réseau (ferme sans couverture)
-    gratuit: [],                          // fonctions à laisser gratuites, par exemple ['ferme', 'verger']
-                                          // noms possibles : liste_complete, tri_concurrence, alertes, marches, plan_annuel,
-                                          // calendrier_annee, detail_culture, verger, fiche_plantation, ferme, sync
+    prix: {                               // à afficher : le vrai prix est celui que vous créez dans Stripe, mettez les mêmes (valeurs proposées, à ajuster)
+      vendeur: {mois: '2,99 €', an: '29 €'},
+      pro: {mois: '5,99 €', an: '49 €'}
+    },
+    essaiJours: 30,                       // premier mois offert de « Je vends » ; doit correspondre à la durée donnée dans supabase/pro.sql (0 si pas d'essai)
+    moyens: 'carte bancaire, Apple Pay, Google Pay ou PayPal',   // texte affiché ; les moyens réellement proposés se règlent dans Stripe
+    graceJours: 14,                       // jours de formule gardés sans réseau (ferme sans couverture)
+    gratuit: [],                          // fonctions payantes à laisser gratuites, par exemple ['ferme', 'verger']
+                                          // « Je vends » : liste_complete, tri_concurrence, alertes, marches, sync
+                                          // Pro : plan_annuel, verger, fiche_plantation, ferme
+                                          // (calendrier_annee et detail_culture sont gratuites d'office : c'est « Je démarre »)
+    payant: [],                           // fonctions gratuites d'office à remettre dans « Je vends », par exemple ['calendrier_annee']
     achatDansTWA: false                   // laisser false : dans l'appli du Play Store, Google impose son propre paiement
   }
 };

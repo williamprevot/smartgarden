@@ -1,6 +1,6 @@
 /* Fonctionnement hors connexion : l'appli s'ouvre même sans réseau au champ.
    Changez VERSION à chaque mise en ligne pour que les téléphones prennent la nouvelle version. */
-const VERSION = 'smartgarden-v42';
+const VERSION = 'smartgarden-v48';
 const COQUILLE = ['./', 'index.html', 'css/styles.css', 'js/config.js', 'js/territoires/guyane.js', 'js/territoires/guadeloupe.js', 'js/territoires/martinique.js', 'js/territoires/reunion.js', 'js/reference.js', 'js/app.js', 'js/cloud.js','js/ferme.js','js/effacer.js','js/pro.js', 'js/tour.js', 'js/parcours.js', 'js/installer.js', 'manifest.webmanifest', 'img/favicon.svg', 'img/logo.svg', 'img/icon-192.png', 'img/icon-512.png', 'img/icon-maskable-192.png', 'img/icon-maskable-512.png', 'img/apple-touch-icon.png', 'confidentialite.html', 'cgv.html', 'mentions-legales.html'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(COQUILLE)).then(() => self.skipWaiting())); });

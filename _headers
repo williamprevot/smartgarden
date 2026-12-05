@@ -1,0 +1,18 @@
+# En-têtes de sécurité envoyés avec chaque page (Cloudflare Pages et Netlify lisent ce fichier tel quel).
+# La politique de sécurité (CSP) est aussi dans chaque page (balise meta) : ici s'ajoutent les deux règles
+# que seule l'en-tête peut porter (frame-ancestors : personne ne peut afficher l'appli dans un cadre ; upgrade-insecure-requests).
+# Si votre projet Supabase utilise un nom de domaine à vous, ajoutez-le à « connect-src » (ici et dans les balises meta des pages).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=(), bluetooth=(), serial=()
+  Strict-Transport-Security: max-age=31536000
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+
+# Le mode hors connexion se met à jour tout de suite à chaque nouvelle version
+/sw.js
+  Cache-Control: no-cache
+/data/*
+  Cache-Control: no-cache

@@ -271,8 +271,10 @@ const LUNE_BONUS = .03;
 const DEF = {zone:TERR.zoneDefaut, lieu:{mode:'node', id:TERR.lieuDefaut}, conso:10, fuel:'gazole', profil:'', meca:'moto', hmod:100, trips:2, place:15, usure:0.10, conduite:'sec', surface:1000, vendu:80, basse:30, mo:'smic', taux:12.31, parcelle:'', parcelles:[], plantations:[], pression:'moyenne', metric:'mois', scenario:'moyenne', tri:'gain',
   cats:{feuille:true,fruit:true,courge:true,racine:true,verger:true}, crop:'tomate', week:0, overrides:{}, planches:4, planMode:'max', suivi:null};
 let state = JSON.parse(JSON.stringify(DEF));
+const PROFIL_ANCIEN = {fruits:'ferme'};   // « Mes arbres » a été réuni avec « Ma ferme » : on reprend l'ancien choix sans rien demander
 const KEY = TERR.cle;
 try { const s = JSON.parse(localStorage.getItem(KEY)||'null'); if (s && typeof s==='object') state = Object.assign(state, s, {week:0}); } catch(e){}
+if (PROFIL_ANCIEN[state.profil]) state.profil = PROFIL_ANCIEN[state.profil];
 if (!ZONE[state.zone]) state.zone = TERR.zoneDefaut;
 if (![1,2,3,4,6].includes(state.planches)) state.planches = 4;
 if (!['max','mix'].includes(state.planMode)) state.planMode = 'max';
@@ -321,6 +323,12 @@ const joursPluie = p => 27*(1 - Math.exp(-p/170));
 const zone = () => ZONE[state.zone];
 /* Façon de travailler la terre. Le référentiel de la Guyane (RTE 2019) compte le motoculteur : 100 %. Les deux autres chiffres sont des repères de départ, pas des mesures : l'agriculteur les corrige avec ses propres heures. */
 const MECA = {main:{nom:'À la main', pct:125}, moto:{nom:'Motoculteur', pct:100}, tracteur:{nom:'Tracteur', pct:75}};
+/* Trois niveaux selon ce qui amène la personne : 1 = base (« Je démarre »), 2 = intermédiaire (« Je vends »), 3 = Pro (« Ma ferme »).
+   Sans choix (« Passer »), tout est montré. Chaque rubrique porte data-niv : elle n'apparaît qu'à partir de ce niveau (css/styles.css). */
+const NIVEAU = {debut:1, vendeur:2, ferme:3};
+const niveau = () => NIVEAU[state.profil] || 3;
+const PROFIL_INFO = {debut:'Base : fiches des fruits et légumes, calendrier des plantations et climat de ma zone.', vendeur:'Intermédiaire : la base, plus quoi planter au bon moment et où vendre.', ferme:'Pro : tout ce qui précède, plus ma ferme (parcelles de légumes ou d’arbres fruitiers, plan) et mon plan de l’année.'};
+const MECA_INFO = {main:'À la main : le travail dure plus longtemps, l’appli le compte.', moto:'Motoculteur : c’est le repère du calcul.', tracteur:'Tracteur : le travail va plus vite, l’appli le compte.'};
 function eff(c, k){ const o = state.overrides[c.id]; return (o && o[k] != null && isFinite(o[k])) ? o[k] : (k === 'h' ? c.h * state.hmod / 100 : c[k]); }
 
 /* ---------- Emplacement de l'exploitation ---------- */
@@ -988,7 +996,9 @@ function initControls(){
   });
   $('#coordGo').addEventListener('click', ()=>{ const num = v => parseFloat(String(v).replace(',','.').replace(/[^0-9.\-]/g,'')); setPos('coords', num($('#lat').value), num($('#lon').value)); });
   const seg = (id, key) => $(id).addEventListener('click', e=>{ const b = e.target.closest('button'); if (!b) return; state[key] = b.dataset.v; update(); });
-  seg('#conduite','conduite'); seg('#fuel','fuel'); seg('#mo','mo'); seg('#metric','metric'); seg('#scenario','scenario'); seg('#pression','pression'); seg('#tri','tri'); seg('#profilSel','profil');
+  seg('#conduite','conduite'); seg('#fuel','fuel'); seg('#mo','mo'); seg('#metric','metric'); seg('#scenario','scenario'); seg('#pression','pression'); seg('#tri','tri');
+  $('#profilSel').addEventListener('click', e=>{ const b = e.target.closest('button'); if (!b) return; const avant = state.profil; state.profil = b.dataset.v; update();
+    if (NIVEAU[state.profil] >= 2 && NIVEAU[state.profil] > (NIVEAU[avant] || 1) && window.PRO && window.PRO.proposer) window.PRO.proposer(null, NIVEAU[state.profil]); });
   $('#meca').addEventListener('click', e=>{ const b = e.target.closest('button'); if (!b || !MECA[b.dataset.v]) return; state.meca = b.dataset.v; state.hmod = MECA[b.dataset.v].pct; update(); });
   $('#cats').addEventListener('click', e=>{ const b = e.target.closest('button'); if (!b) return; const k=b.dataset.v; const on = CAT_ORD.filter(x=>state.cats[x]).length; if (k!=='verger' && state.cats[k] && on===1) return; state.cats[k] = !state.cats[k]; if (!state.cats[CROP[state.crop].cat]) state.crop = visible()[0].id; update(); });
   let t; const deb = fn => { clearTimeout(t); t = setTimeout(fn, 300); };
@@ -1054,7 +1064,7 @@ function initControls(){
   });
   $('#vendu').addEventListener('input', e=>{ const v = parseFloat(e.target.value); if (v>=10 && v<=100){ state.vendu = v; deb(update); } });
   const numIn = (id, key, lo, hi) => $('#'+id).addEventListener('input', e=>{ const v = parseFloat(String(e.target.value).replace(',','.')); if (v>=lo && v<=hi){ state[key] = v; deb(update); } });
-  numIn('taux','taux',0,300); numIn('conso','conso',2,60); numIn('hmod','hmod',30,200); numIn('trips','trips',1,14); numIn('place','place',0,500); numIn('usure','usure',0,2);
+  numIn('taux','taux',0,300); numIn('conso','conso',2,60); numIn('trips','trips',1,14); numIn('place','place',0,500); numIn('usure','usure',0,2);
   $('#dWeek').addEventListener('input', e=>{ state.week = +e.target.value; renderDetail(); markHeatSel(); });
   $('#goBest').addEventListener('click', ()=>{ state.week = bestWeek(state.crop); renderDetail(); markHeatSel(); });
   $('#ycal').addEventListener('click', e=>{ const b = e.target.closest('.yc'); if (!b) return; if (e.detail && drag.fait) { drag.fait = false; return; } pickWeek(+b.dataset.week); });
@@ -1080,21 +1090,28 @@ function initControls(){
   $('#aReset').addEventListener('click', ()=>{ delete state.overrides[state.crop]; update(); });
   $('#vCrop').addEventListener('change', e=>choisirCulture(e.target.value));
 }
+/* La phrase sous l'emplacement : où l'on est, les marchés les plus proches, la zone de pluie et de soleil */
+function texteLieu(){
+  const dd = MARCHES.filter(m=>!m.local).map(m=>({m, d:LOC.dist[m.id]})).sort((a,b)=>a.d-b.d);
+  return LOC.mode==='fret' ? `${LOC.label}. Pas de route jusqu’à la côte, le transport par pirogue ou avion est compté ${nf2.format(FRET_KG)} €/kg. Pluie et soleil de la zone ${zone().nom}.`
+    : `${LOC.label}. Marchés les plus proches : ${dd.slice(0,3).map(x=>x.m.nom+' à '+nf0.format(x.d)+' km').join(', ')}. Pluie et soleil de la zone ${zone().nom}.`;
+}
 function syncControls(){
   $('#lieu').value = state.lieu.mode==='node' ? state.lieu.id : '__pos';
-  const dd = MARCHES.filter(m=>!m.local).map(m=>({m, d:LOC.dist[m.id]})).sort((a,b)=>a.d-b.d);
-  $('#lieuInfo').textContent = LOC.mode==='fret' ? `${LOC.label}. Pas de route jusqu’à la côte, le transport par pirogue ou avion est compté ${nf2.format(FRET_KG)} €/kg. Pluie et soleil de la zone ${zone().nom}.`
-    : `${LOC.label}. Marchés les plus proches : ${dd.slice(0,3).map(x=>x.m.nom+' à '+nf0.format(x.d)+' km').join(', ')}. Pluie et soleil de la zone ${zone().nom}.`;
+  $('#lieuInfo').textContent = texteLieu();
   $('#basse').value = state.basse; $('#basseV').textContent = state.basse + ' %';
   $('#solInfo').textContent = `Près de ${LOC.near.nom}, la terre haute est surtout du ${SOLS[SOILFX.haut].nom} et la terre basse de l’${SOLS[SOILFX.bas].nom}.`;
   $('#parcSel').innerHTML = '<option value="">Nouvelle parcelle (sans historique)</option>' + state.parcelles.map(q=>`<option value="${q.id}">${esc(q.nom)} (${nf0.format(q.surface)} m²)</option>`).join('');
   $('#parcSel').value = state.parcelles.some(q=>q.id===state.parcelle) ? state.parcelle : '';
   const F = FUEL[state.fuel]; $('#fuelInfo').textContent = `${state.fuel==='gazole'?'Gazole':'Sans plomb'} à ${nf2.format(F.last.v)} € le litre en ${moisCle(F.last.k)}, prix fixé par la préfecture.`;
-  const M = MECA[state.meca] || MECA.moto; $('#mecaInfo').textContent = state.hmod === M.pct ? `${M.nom} : ${M.pct} % des heures du référentiel (calculé pour un motoculteur). Corrigez avec vos propres heures.` : `${M.nom}, avec vos heures : ${state.hmod} % du référentiel (le repère est ${M.pct} %).`;
+  $('#mecaInfo').textContent = MECA_INFO[state.meca] || MECA_INFO.moto;
+  document.body.dataset.niv = niveau();
+  $('#profilInfo').textContent = PROFIL_INFO[state.profil] || 'Choisissez ce qui vous intéresse : l’accueil n’affiche que ce qu’il vous faut.';
+  $('#plusTitre').textContent = $('#navPlus').textContent = niveau() === 1 ? 'Calendrier et climat' : 'En savoir plus';
   for (const [id,key] of [['#conduite','conduite'],['#metric','metric'],['#scenario','scenario'],['#pression','pression'],['#tri','tri'],['#fuel','fuel'],['#mo','mo'],['#meca','meca'],['#profilSel','profil']])
     document.querySelectorAll(id+' button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===state[key]));
   document.querySelectorAll('#cats button').forEach(b=>b.setAttribute('aria-pressed', !!state.cats[b.dataset.v]));
-  for (const id of ['surface','vendu','conso','trips','place','usure','taux','hmod']) if (document.activeElement !== $('#'+id)) $('#'+id).value = state[id];
+  for (const id of ['surface','vendu','conso','trips','place','usure','taux']) if (document.activeElement !== $('#'+id)) $('#'+id).value = state[id];
   $('#semaineTxt').textContent = 'Semaine du ' + fdy(START);
   $('#scenInfo').textContent = state.scenario==='prudent'
     ? 'Les sommes affichées sont celles d’une mauvaise année. 4 années sur 5 font mieux.'
@@ -1104,13 +1121,23 @@ function syncControls(){
   $('#pLieu').textContent = LOC.label; $('#pLieuS').textContent = 'zone ' + ZONE[state.zone].nom;
   $('#pCond').textContent = cap(CONDUITE_TXT[state.conduite]);
   $('#pSurf').textContent = nf0.format(state.surface) + ' m²';
-  $('#pSurfS').textContent = (MECA[state.meca] || MECA.moto).nom.toLowerCase() + (state.hmod === (MECA[state.meca] || MECA.moto).pct ? '' : ', ' + state.hmod + ' % des heures');
+  $('#pSurfS').textContent = (MECA[state.meca] || MECA.moto).nom.toLowerCase();
   $('#pVeh').textContent = `${state.fuel==='gazole'?'Diesel':'Essence'}, ${nfL.format(state.conso)} L aux 100 km`;
   $('#pVehS').textContent = `${nf2.format(F.last.v)} € le litre en ce moment`;
   $('#metricInfo').textContent = state.metric==='mois'
     ? 'Ce que rapporte chaque mois où la terre est occupée. Pratique pour comparer une laitue (2 mois) et une igname (10 mois).'
     : 'Ce que rapporte une récolte entière, quelle que soit sa durée. Utile si la place ne manque pas.';
+  /* Chaque groupe de réglages dit où il en est sur sa ligne : on voit tout d'un coup d'œil sans rien ouvrir */
+  const bas = t => t.charAt(0).toLowerCase() + t.slice(1), act = id => { const b = document.querySelector(`#${id} button[aria-pressed="true"]`); return b ? b.textContent.trim() : ''; };
+  $('#vProfil').textContent = act('profilSel') || 'Tout afficher';
+  $('#vExpl').textContent = `${LOC.label}, ${bas($('#pCond').textContent)}, ${$('#pSurf').textContent}`;
+  $('#vTrav').textContent = `${act('meca')}, ${bas(act('mo'))}`;
+  $('#vVente').textContent = `${state.vendu} % vendu, ${nfL.format(state.conso)} L aux 100 km, ${state.fuel==='gazole'?'diesel':'essence'}`;
+  $('#vAutre').textContent = `Nuisibles : ${bas(act('pression').split(' (')[0])}, prudence : ${bas(act('scenario'))}`;
 }
+/* Un seul groupe ouvert à la fois : on avance réglage par réglage. En fermant les réglages, tout se replie. */
+document.querySelectorAll('.set-grp').forEach(g => g.addEventListener('toggle', () => { if (g.open) document.querySelectorAll('.set-grp').forEach(o => { if (o !== g) o.open = false; }); }));
+$('#settings').addEventListener('toggle', e => { if (!e.target.open) document.querySelectorAll('.set-grp').forEach(g => { g.open = false; }); });
 
 /* ---------- Cette semaine ---------- */
 function nextFav(c, from){ for (let i=0;i<30;i++){ const d = new Date(from); d.setDate(d.getDate()+i); if (moonFav(c,d)) return d; } return null; }
@@ -1140,10 +1167,10 @@ function prixPorteur(s){
   return `<span class="sat opp"><span class="sat-ic" aria-hidden="true"></span><span><b>${hors ? 'Hors saison qui peut payer.' : 'Prix porteur.'}</b> La récolte tombe à une période où ce légume est plus rare : prix attendu ${pct(pi-1)} au-dessus de sa moyenne de l’année.</span></span>`;
 }
 function drawNow(){
-  const libre = PRO.a('liste_complete'), nb = nowTop.length, n = Math.min(libre ? nowShown : 3, nb), reste = nb - n, btn = $('#recoMoreBtn');
+  const libre = PRO.a('liste_complete'), formule = PRO.formule ? PRO.formule('liste_complete') : 'Pro', nb = nowTop.length, n = Math.min(libre ? nowShown : 3, nb), reste = nb - n, btn = $('#recoMoreBtn');
   $('#recoList').innerHTML = nb ? nowTop.slice(0,n).map(nowCard).join('') : '<p class="muted">Aucune culture rentable cette semaine avec ces réglages. Essayez une autre façon de cultiver ou regardez le calendrier.</p>';
   btn.hidden = reste <= 0;
-  btn.textContent = !libre ? (reste === 1 ? 'Voir le légume suivant avec Pro' : `Voir les ${reste} autres légumes avec Pro`) : reste > 3 ? 'Voir 3 légumes de plus' : reste === 1 ? 'Voir le dernier légume' : `Voir les ${reste} derniers légumes`;
+  btn.textContent = !libre ? (reste === 1 ? `Voir le légume suivant avec ${formule}` : `Voir les ${reste} autres légumes avec ${formule}`) : reste > 3 ? 'Voir 3 légumes de plus' : reste === 1 ? 'Voir le dernier légume' : `Voir les ${reste} derniers légumes`;
   $('#recoCount').textContent = !nb ? '' : reste > 0 ? `${n} légumes sur ${nb} rentables cette semaine` : nb === 1 ? 'Le seul légume rentable cette semaine' : `Les ${nb} légumes rentables cette semaine sont affichés`;
   $('#triInfo').textContent = (state.tri==='prix' ? 'Classés selon la rareté du légume au moment de la récolte : moins il y a de concurrence, mieux il est payé. Le gain reste positif pour tous. ' : 'Classés du plus gros gain au plus petit. ') + 'Pour voir ce qui devient possible hors saison, changez « Comment vous cultivez » dans les réglages (arrosage, sous abri).';
 }
@@ -1610,7 +1637,7 @@ function renderPlan(c, arr, s, bw){
   $('#chV').className = 'verdict ' + (k==='bon' ? 'bon' : k==='pos' ? 'pos' : 'no'); $('#chV').textContent = CLS_TXT[k];
   $('#chVal').className = 'rc-big ' + (s.val<0 ? 'perte' : 'gain'); $('#chVal').textContent = eur(total(s.val)); $('#chUnit').textContent = unit.trim();
   $('#chTxt').innerHTML = `<div class="bd-row">${DENS[c.id] ? (() => { const d = DENS[c.id], n = nbPl(c, state.surface); return `<span class="bd">Écart ${d.r} × ${d.p} cm</span><span class="bd">${nf0.format(n)} ${esc(d.u)} pour ${nf0.format(state.surface)} m²</span><span class="bd n">Prévoir ${nf0.format(Math.ceil(n*1.1/10)*10)}, réserve de 10 %</span>`; })() : ''}<span class="bd">Récolte ${plage([s.h0, s.h1])}</span></div>
-    <div class="a-duo a-trio"><span class="kv"><span class="k">À vendre</span><span class="v">${nf0.format(total(s.rdt))} kg</span></span><span class="kv"><span class="k">Où</span><span class="v">${esc(s.best.m.nom)}<span class="a-unit">${nf2.format(s.best.prix)} €/kg</span></span></span><span class="kv"><span class="k">Gain positif</span><span class="v">${dots10(s.rentables)}<span class="a-unit">${s.rentables} cas sur 10</span></span></span></div>` +
+    <div class="a-duo a-trio"><span class="kv"><span class="k">À vendre</span><span class="v">${nf0.format(total(s.rdt))} kg</span></span><span class="kv" data-niv="2"><span class="k">Où</span><span class="v">${esc(s.best.m.nom)}<span class="a-unit">${nf2.format(s.best.prix)} €/kg</span></span></span><span class="kv"><span class="k">Gain positif</span><span class="v">${dots10(s.rentables)}<span class="a-unit">${s.rentables} cas sur 10</span></span></span></div>` +
     (state.week!==bw && vmax > 0 ? `<div class="bd-row"><span class="bd g">Au meilleur moment : ${eur(total(arr[bw].val))}${esc(unit)}</span></div>` : '') +
     (()=>{ const r = saturation(s); return r.on ? `<br><b>Alerte marché saturé.</b> ${esc(satText(s, r))}. ${esc(satAlt(s, r))}` : ''; })();
   $('#goBest').hidden = state.week===bw;
@@ -1877,52 +1904,46 @@ window.addEventListener('scroll', hideTip, {passive:true});
 /* ---------- Mise à jour ---------- */
 function update(){ computeFuel(); resolveLoc(); syncControls(); buildCal(); computeAll(); renderStatus(); renderNow(); renderVendre(); renderPlanAnnee(); renderHeat(); renderDetail(); renderFiches(); renderClimate(); renderSources(); renderEnso(); renderCarnet(); renderFooter(); if (window.FERME) window.FERME.rendre(); save(); }
 /* ---------- Guide de départ ---------- */
-/* Premier lancement : un seul écran, avec « Passer ». Les questions dépendent de ce qui amène la personne ; tout le reste de l'appli se découvre ensuite, rubrique par rubrique (js/parcours.js). */
-const PARCOURS = {debut:['profil','lieu','culture'], vendeur:['profil','lieu','culture','vehicule'], fruits:['profil','lieu'], ferme:['profil','lieu','culture','vehicule']};
-const OB = {i:0, profil:'', lieu:null, conduite:'sec', surface:1000, meca:'moto', hmod:100, conso:10, fuel:'gazole'};
-const obEtapes = () => PARCOURS[OB.profil] || ['profil'];
-const obPress = (id, test) => document.querySelectorAll(id+' button').forEach(b=>b.setAttribute('aria-pressed', test(b.dataset.v)));
+/* Premier lancement : deux écrans seulement (ce qui m'intéresse, puis l'emplacement), avec « Passer ». Le reste (façon de cultiver, surface, véhicule) a une valeur de départ, visible et modifiable dans « Mes réglages » ; tout le reste de l'appli se découvre ensuite, rubrique par rubrique (js/parcours.js). */
+const OB = {i:0, profil:'debut', lieu:null};
+const OB_ETAPES = ['profil', 'lieu'];
 function obRender(){
-  const et = obEtapes(), cur = et[OB.i], multi = et.length > 1, dernier = multi && OB.i === et.length-1;
-  document.querySelectorAll('.ob-step').forEach(el=> el.hidden = el.dataset.step !== cur);
-  $('#obSteps').innerHTML = multi ? et.map((_,k)=>`<span${k<=OB.i?' class="on"':''}></span>`).join('') : '';
-  $('#obEyebrow').textContent = multi ? `Étape ${OB.i+1} sur ${et.length}` : 'Bienvenue sur SmartGarden';
-  $('#obBack').hidden = OB.i === 0; $('#obNext').hidden = cur === 'profil'; $('#obNext').textContent = dernier ? 'Voir mes conseils' : 'Suivant';
-  obPress('#obProfil', v=>v===OB.profil); obPress('#obCond', v=>v===OB.conduite); obPress('#obMeca', v=>v===OB.meca);
-  obPress('#obVeh', v=>+v===OB.conso); obPress('#obFuel', v=>v===OB.fuel);
-  if (document.activeElement !== $('#obSurf')) $('#obSurf').value = OB.surface;
-  if (document.activeElement !== $('#obConso')) $('#obConso').value = OB.conso;
+  const dernier = OB.i === OB_ETAPES.length-1;
+  document.querySelectorAll('.ob-step').forEach(el=> el.hidden = el.dataset.step !== OB_ETAPES[OB.i]);
+  $('#obSteps').innerHTML = OB_ETAPES.map((_,k)=>`<span${k<=OB.i?' class="on"':''}></span>`).join('');
+  $('#obEyebrow').textContent = `Étape ${OB.i+1} sur ${OB_ETAPES.length}`;
+  $('#obBack').hidden = OB.i === 0; $('#obNext').textContent = dernier ? 'Commencer' : 'Suivant';
+  document.querySelectorAll('#obProfil button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v === OB.profil));
+  $('#obProfilInfo').textContent = PROFIL_INFO[OB.profil];
+}
+/* Le texte sous l'emplacement est celui des réglages : on essaie l'emplacement choisi, on lit le texte, puis on remet l'emplacement de l'appli */
+function obLieuMaj(){
+  const sv = state.lieu; state.lieu = OB.lieu; resolveLoc(); const t = texteLieu(); state.lieu = sv; resolveLoc();
+  $('#obLieuInfo').textContent = t; $('#obLieu').value = OB.lieu.mode === 'node' ? OB.lieu.id : '__pos';
 }
 function obOpen(){
-  Object.assign(OB, {i:0, profil:state.profil||'', lieu:null, conduite:state.conduite, surface:state.surface, meca:state.meca, hmod:state.hmod, conso:state.conso, fuel:state.fuel});
-  $('#obLieu').innerHTML = $('#lieu').innerHTML; $('#obLieu').value = state.lieu.mode==='node' ? state.lieu.id : TERR.lieuDefaut;
-  $('#obLieuInfo').textContent = ''; $('#onboard').hidden = false; $('#settings').open = false; document.body.classList.add('premier'); obRender();
+  Object.assign(OB, {i:0, profil:state.profil || 'debut', lieu:state.lieu.mode==='node' ? state.lieu : {mode:'node', id:TERR.lieuDefaut}});
+  $('#obLieu').innerHTML = $('#lieu').innerHTML; obLieuMaj();
+  $('#onboard').hidden = false; $('#settings').open = false; document.body.classList.add('premier'); obRender();
   (window.scrollTo && window.scrollTo(0, 0));
 }
 function obClose(apply){
-  const et = obEtapes();
-  if (apply){ state.profil = OB.profil || 'debut'; state.lieu = OB.lieu || {mode:'node', id:$('#obLieu').value}; Object.assign(state, {conduite:OB.conduite, surface:OB.surface, meca:OB.meca, hmod:OB.hmod, conso:OB.conso, fuel:OB.fuel}); }
+  state.profil = OB.profil; state.lieu = OB.lieu;   // « Passer » garde aussi ce qui est coché : la page et les premiers pas disent la même chose ; il n'y a juste ni visite ni offre Pro
   state.onboarded = true; $('#onboard').hidden = true; document.body.classList.remove('premier'); update();
-  window.dispatchEvent(new CustomEvent('cmg:onboarded', {detail:{applique:!!apply, profil:state.profil, etapes:et}})); // js/tour.js et js/parcours.js prennent le relais
+  const fin = () => window.dispatchEvent(new CustomEvent('cmg:onboarded', {detail:{applique:!!apply, profil:state.profil, etapes:OB_ETAPES}})); // js/tour.js et js/parcours.js prennent le relais
+  if (apply && NIVEAU[state.profil] >= 2 && window.PRO && window.PRO.proposer) window.PRO.proposer(fin, NIVEAU[state.profil]); else fin();   // « Ma ferme » : l'offre Pro d'abord
   if (!apply) (window.scrollTo && window.scrollTo(0, 0));
 }
-$('#obLieu').addEventListener('change', ()=>{ OB.lieu = null; $('#obLieuInfo').textContent = ''; });
+const obPos = (mode, la, lo) => { if (!inTerr(la, lo)){ $('#obLieuInfo').textContent = `Cette position est hors ${TERR.de} : choisissez votre commune dans la liste.`; return; } OB.lieu = {mode, lat:la, lon:lo}; obLieuMaj(); };
+$('#obLieu').addEventListener('change', e=>{ if (e.target.value === '__pos') return; OB.lieu = {mode:'node', id:e.target.value}; obLieuMaj(); });
 $('#obGps').addEventListener('click', ()=>{
-  const fail = () => { $('#obLieuInfo').textContent = 'Localisation indisponible ici : choisissez votre commune dans la liste.'; };
+  const fail = () => { $('#obLieuInfo').textContent = 'Impossible de vous localiser ici. Ça marche dans l’appli installée sur votre téléphone. Sinon, choisissez votre commune dans la liste.'; };
   try { if (!navigator.geolocation) return fail(); $('#obLieuInfo').textContent = 'Recherche de votre position, un instant.';
-    navigator.geolocation.getCurrentPosition(pos=>{ const la = pos.coords.latitude, lo = pos.coords.longitude;
-      if (!inTerr(la, lo)) { $('#obLieuInfo').textContent = `Votre position est hors ${TERR.de} : choisissez votre commune dans la liste.`; return; }
-      OB.lieu = {mode:'gps', lat:la, lon:lo}; const r = locate(la, lo); $('#obLieuInfo').textContent = `Position trouvée, près de ${r.near.nom}.`; }, fail, {enableHighAccuracy:true, timeout:15000, maximumAge:600000}); } catch(e){ fail(); }
+    navigator.geolocation.getCurrentPosition(pos=>obPos('gps', pos.coords.latitude, pos.coords.longitude), fail, {enableHighAccuracy:true, timeout:15000, maximumAge:600000}); } catch(e){ fail(); }
 });
-const obPick = (id, fn) => $(id).addEventListener('click', e=>{ const b = e.target.closest('button'); if (!b) return; fn(b.dataset.v); obRender(); });
-obPick('#obProfil', v=>{ OB.profil = v; OB.i = 1; });
-obPick('#obCond', v=>{ OB.conduite = v; });
-obPick('#obMeca', v=>{ OB.meca = v; OB.hmod = MECA[v].pct; });
-obPick('#obVeh', v=>{ OB.conso = +v; });
-obPick('#obFuel', v=>{ OB.fuel = v; });
-$('#obSurf').addEventListener('input', e=>{ const v = parseFloat(e.target.value); if (v>0) OB.surface = v; });
-$('#obConso').addEventListener('input', e=>{ const v = parseFloat(String(e.target.value).replace(',','.')); if (v>=2 && v<=60){ OB.conso = v; obPress('#obVeh', x=>+x===OB.conso); } });
-$('#obNext').addEventListener('click', ()=>{ if (OB.i < obEtapes().length-1){ OB.i++; obRender(); } else obClose(true); });
+$('#obCoordGo').addEventListener('click', ()=>{ const num = v => parseFloat(String(v).replace(',','.').replace(/[^0-9.\-]/g,'')); obPos('coords', num($('#obLat').value), num($('#obLon').value)); });
+$('#obProfil').addEventListener('click', e=>{ const b = e.target.closest('button'); if (!b) return; OB.profil = b.dataset.v; obRender(); });
+$('#obNext').addEventListener('click', ()=>{ if (OB.i < OB_ETAPES.length-1){ OB.i++; obRender(); } else obClose(true); });
 $('#obBack').addEventListener('click', ()=>{ if (OB.i > 0){ OB.i--; obRender(); } });
 $('#obSkip').addEventListener('click', ()=> obClose(false));
 $('#obAgain').addEventListener('click', obOpen);
@@ -1968,7 +1989,7 @@ window.CMG = {
   etat: () => JSON.parse(JSON.stringify(state)),
   /* Ce dont js/ferme.js (Ma ferme : plan, arbres, rendement réel) a besoin ; il lit et modifie le même état que l'appli */
   api: {get state(){ return state; }, TERR, TERR_ID, VERGER, CROP, DENS, MOISL, SOLS, get SOILFX(){ return SOILFX; }, PRO, vergerCalc, ecartArbre, esc, nf0, nf1, nf2, eur, sgn, fd, fdy, isoDay, uid, update, save, openAcc},
-  appliquer: (partiel) => { const keep = state.week; Object.assign(state, partiel); if (!Array.isArray(state.parcelles)) state.parcelles = []; if (!Array.isArray(state.plantations)) state.plantations = []; if (!Array.isArray(state.arbres)) state.arbres = []; if (partiel.onboarded){ $('#onboard').hidden = true; document.body.classList.remove('premier'); } update(); state.week = keep; renderDetail(); markHeatSel(); majCloche(); },
+  appliquer: (partiel) => { const keep = state.week; Object.assign(state, partiel); if (PROFIL_ANCIEN[state.profil]) state.profil = PROFIL_ANCIEN[state.profil]; if (!Array.isArray(state.parcelles)) state.parcelles = []; if (!Array.isArray(state.plantations)) state.plantations = []; if (!Array.isArray(state.arbres)) state.arbres = []; if (partiel.onboarded){ $('#onboard').hidden = true; document.body.classList.remove('premier'); } update(); state.week = keep; renderDetail(); markHeatSel(); majCloche(); },
   archives: a => TERR.cloud ? appliquerArchives(a) : null // la base en ligne ne contient que les archives de la Guyane
 };
 })();

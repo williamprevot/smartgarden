@@ -14,6 +14,10 @@ concurrency:
   group: tests-${{ github.ref }}
   cancel-in-progress: true
 
+# Droits minimaux : ces tâches ne font que lire le code
+permissions:
+  contents: read
+
 jobs:
   tests:
     runs-on: ubuntu-latest
@@ -23,6 +27,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Installer esbuild (lit le TypeScript du webhook Stripe)
+        run: npm i -g esbuild
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

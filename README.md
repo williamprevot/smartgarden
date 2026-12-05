@@ -36,7 +36,7 @@ js/app.js                — calculs et affichage (modèle climat, marchés, fru
                            généré depuis la page maître de l'artifact ; css/styles.css et index.html aussi
 js/territoires/*.js      — tout ce qui est propre à un territoire (Guyane prête, Guadeloupe, Martinique et La Réunion en brouillon) : voir TERRITOIRES.md
 js/cloud.js              — comptes et sauvegarde en ligne (Supabase)
-js/pro.js                — version gratuite / SmartGarden Pro (droits, verrous, fenêtre d'offre)
+js/pro.js                — niveaux gratuit, « Je vends » et Pro (droits, verrous, fenêtre des formules)
 js/config.js             — les 2 clés Supabase à renseigner
 data/*.json              — archives de départ : climat, carburant, El Niño, mercuriales
 data/guadeloupe/*.json    — mêmes archives pour la Guadeloupe (brouillon, non visible dans l'appli)
@@ -45,19 +45,22 @@ data/reunion/*.json       — idem pour La Réunion (brouillon, un seul relevé 
 outils/importer_mercuriales.py — ajoute les PDF de mercuriales DAAF à data/mercuriales.json
 outils/minifier.py — construit dist/ : le même site avec JS et CSS minifiés (environ 20 % d'octets en moins). Les sources restent lisibles ; mettre en ligne dist/ si vous voulez la version allégée
 sw.js                    — fonctionnement hors connexion
+_headers                 — en-têtes de sécurité envoyés par l'hébergeur (voir SECURITY.md)
+LICENSE, SECURITY.md, MONETISATION.md — licence, politique de sécurité, guide pour commencer à encaisser
 manifest.webmanifest     — installation sur téléphone
 js/installer.js          — bouton « Installer l'appli »
-js/tour.js               — visite guidée de la première connexion (4 écrans, rejouable depuis les réglages)
-js/parcours.js           — parcours de découverte : premiers pas selon le profil, tutoriel en fenêtre la première fois qu’on s’arrête dans une rubrique, invitation à enregistrer son profil
+js/tour.js               — visite guidée de la première connexion (s’adapte au niveau choisi, rejouable depuis les réglages)
+js/parcours.js           — parcours de découverte : premiers pas selon le profil choisi (toute la ligne se touche), tutoriel en fenêtre la première fois qu’on s’arrête dans une rubrique (réglages compris), invitation à enregistrer son profil. Mémoire : clé `cmg-parcours-v2`
 img/                     — icônes et captures d'écran
 stores/                  — fiche, bannière et guide pour le Play Store
 confidentialite.html     — politique de confidentialité (à compléter : contact)
 supabase/schema.sql      — tables et règles de sécurité
-supabase/pro.sql         — abonnements, essai gratuit, sauvegarde réservée au Pro
+supabase/pro.sql         — abonnements (« Je vends » et Pro), premier mois offert, sauvegarde réservée aux formules payantes
 supabase/ferme.sql       — arbres de « Ma ferme » et résultats anonymes regroupés (3 agriculteurs minimum, refus respecté)
 supabase/AUTH.md         — connexion Google, Apple et lien par e-mail, pas à pas
-supabase/functions/      — paiement Stripe (create-checkout, stripe-webhook, billing-portal)
-supabase/PRO.md          — guide pas à pas pour ouvrir l'abonnement
+supabase/functions/      — paiement Stripe (create-checkout, stripe-webhook, billing-portal) et suppression de compte (delete-account)
+supabase/PRO.md          — guide pas à pas pour ouvrir les abonnements (trois niveaux, prix, moyens de paiement)
+supabase/COMPTES.md      — créer, aider et supprimer des comptes (e-mails en français, SQL utiles)
 cgv.html, mentions-legales.html — modèles à compléter avant d'encaisser
 supabase/archives_initiales.sql — chargement des archives dans la base
 ```
@@ -168,7 +171,14 @@ Pour les lancer chez vous : `pip install -r tests/requirements.txt`, `python -m 
 
 ## Sécurité
 
-- La clé *anon* de `js/config.js` est publique par nature : les règles RLS de `schema.sql`
-  garantissent que chaque compte ne lit et ne modifie que ses propres données.
+Le détail, ce qui est protégé où et les réglages à faire dans vos comptes sont dans **`SECURITY.md`**. En bref :
+
+- La clé *anon* de `js/config.js` est publique par nature : les règles RLS de `schema.sql` garantissent que chaque compte ne lit et ne modifie que ses propres données.
 - Les archives sont lisibles par tous et modifiables seulement depuis Supabase.
-- Aucune adresse e-mail réelle ni clé secrète ne doit figurer dans les fichiers du dépôt.
+- Aucune clé secrète (Stripe, `service_role`) ne figure dans le dépôt : elles vivent dans les secrets Supabase.
+- Une politique de sécurité du navigateur (`_headers` et balises `meta`), un script Supabase verrouillé par empreinte, et des tests qui essaient du code piégé : `python tests/run.py securite`.
+
+## Licence
+
+Le code est publié sous **Functional Source License 1.1 (FSL-1.1-ALv2)** : lecture, modification et usage libres, sauf pour republier le même service en concurrent ; chaque version devient Apache 2.0 au bout de 2 ans. Texte complet : `LICENSE`. Le nom et le logo SmartGarden ne sont pas concédés.
+Les données de prix et de climat viennent de sources publiques (DAAF, Météo-France, NOAA) : citez-les si vous les réutilisez. Pour encaisser et tenir le service : `MONETISATION.md`.

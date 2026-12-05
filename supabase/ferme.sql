@@ -13,8 +13,9 @@ create table if not exists public.arbres (
 );
 alter table public.arbres enable row level security;
 
--- Mêmes règles que les parcelles et plantations (voir pro.sql) : lire et supprimer ses arbres reste toujours possible,
--- ajouter ou modifier demande un abonnement valide. Si vous n'avez pas lancé pro.sql, la sauvegarde reste ouverte à tout compte connecté.
+-- Lire et supprimer ses arbres reste toujours possible. Ajouter ou modifier demande la formule Pro (« Ma ferme ») :
+-- les arbres sont une fonction Pro, la base le fait respecter même si quelqu'un contourne l'appli.
+-- Si vous n'avez pas lancé pro.sql, la sauvegarde reste ouverte à tout compte connecté.
 drop policy if exists "arbres perso" on public.arbres;
 drop policy if exists "lecture perso" on public.arbres;
 drop policy if exists "ajout pro" on public.arbres;
@@ -33,6 +34,16 @@ begin
   end if;
 end $$;
 
+-- Garde-fous contre les abus (fonctions créées dans schema.sql) : taille d'une ligne et nombre de lignes par compte.
+do $$
+begin
+  if not exists (select 1 from pg_constraint where conname = 'taille_arbres') then
+    alter table public.arbres add constraint taille_arbres check (public.cmg_taille_ok(data, 50000)) not valid;
+  end if;
+end $$;
+drop trigger if exists limite_lignes on public.arbres;
+create trigger limite_lignes before insert on public.arbres for each row execute function public.cmg_limite_lignes();
+
 -- 2. Lecture sûre d'un nombre : une valeur mal formée donne « null » au lieu de casser le calcul.
 --    (Chacun peut écrire n'importe quoi dans ses propres lignes : il ne faut pas que cela bloque les résultats de tous.)
 create or replace function public.cmg_num(t text)
@@ -49,25 +60,31 @@ create or replace view public.cmg_contributeurs with (security_invoker = false) 
   where coalesce(p.reglages->>'partage', 'true') <> 'false';
 revoke all on public.cmg_contributeurs from public, anon, authenticated;
 
--- 4. Récoltes réelles / prévues, par légume (existait déjà ; reprise avec le refus de partage et au moins 3 agriculteurs différents).
+-- 4. Récoltes réelles / prévues, par légume : au moins 3 agriculteurs différents, refus de partage respecté.
+--    On prend la MÉDIANE (pas la moyenne) et on écarte les rapports absurdes : une personne qui écrirait n'importe quoi
+--    dans ses propres lignes ne peut pas faire bouger le résultat à elle seule.
 create or replace function public.resultats_anonymes()
 returns table (culture text, recoltes bigint, ratio_reel_prevu numeric)
 language sql security definer set search_path = public as $$
-  select x.data->>'culture',
-         count(*),
-         round(avg(public.cmg_num(x.data->>'recolteKg') / nullif(public.cmg_num(x.data->>'surface'), 0) / nullif(public.cmg_num(x.data->>'predRdt'), 0)), 3)
-  from public.plantations x
-  join public.cmg_contributeurs c on c.user_id = x.user_id
-  where public.cmg_num(x.data->>'recolteKg') > 0 and public.cmg_num(x.data->>'predRdt') > 0 and public.cmg_num(x.data->>'surface') > 0
-  group by 1
-  having count(distinct x.user_id) >= 3;
+  with r as (
+    select x.user_id, x.data->>'culture' as culture,
+           public.cmg_num(x.data->>'recolteKg') / nullif(public.cmg_num(x.data->>'surface'), 0) / nullif(public.cmg_num(x.data->>'predRdt'), 0) as ratio
+    from public.plantations x
+    join public.cmg_contributeurs c on c.user_id = x.user_id
+    where public.cmg_num(x.data->>'recolteKg') > 0 and public.cmg_num(x.data->>'predRdt') > 0 and public.cmg_num(x.data->>'surface') > 0
+  )
+  select culture, count(*), round((percentile_cont(0.5) within group (order by ratio::double precision))::numeric, 3)
+  from r
+  where ratio between 0.02 and 20
+  group by culture
+  having count(distinct user_id) >= 3;
 $$;
 revoke all on function public.resultats_anonymes() from public;
 grant execute on function public.resultats_anonymes() to anon, authenticated;
 
 -- 5. Prix : ce que les agriculteurs ont réellement obtenu, comparé au prix que l'appli annonçait à la même date.
 --    Un rapport de 0,90 veut dire : vendu 10 % moins cher que ce que l'appli annonçait.
---    Pondéré par les quantités vendues. Au moins 3 agriculteurs différents par ligne.
+--    Pondéré par les quantités vendues (plafonnées). Au moins 3 agriculteurs différents par ligne.
 create or replace function public.resultats_prix()
 returns table (territoire text, culture text, agriculteurs bigint, ventes bigint, ratio_reel_prevu numeric)
 language sql security definer set search_path = public as $$
@@ -85,14 +102,14 @@ language sql security definer set search_path = public as $$
   select terr, culture, count(distinct user_id), count(*),
          round(sum(kg * prix) / nullif(sum(kg * prev), 0), 3)
   from v
-  where kg > 0 and prix > 0 and prev > 0
+  where kg > 0 and kg <= 20000 and prix > 0 and prev > 0 and prix / prev between 0.2 and 5   -- ventes absurdes écartées
   group by terr, culture
   having count(distinct user_id) >= 3;
 $$;
 revoke all on function public.resultats_prix() from public;
 grant execute on function public.resultats_prix() to anon, authenticated;
 
--- 6. Arbres : récolte moyenne par arbre selon l'âge (tranches de 3 ans), par espèce et par territoire.
+-- 6. Arbres : récolte médiane par arbre selon l'âge (tranches de 3 ans), par espèce et par territoire.
 --    Aucune position, aucun nom, aucun identifiant. Au moins 3 agriculteurs différents par ligne.
 create or replace function public.resultats_arbres()
 returns table (territoire text, espece text, age_de int, age_a int, agriculteurs bigint, mesures bigint, kg_par_arbre numeric)
@@ -110,16 +127,16 @@ language sql security definer set search_path = public as $$
   )
   select terr, espece,
          (floor(age / 3) * 3)::int, (floor(age / 3) * 3 + 2)::int,
-         count(distinct user_id), count(*), round(avg(kg), 1)
+         count(distinct user_id), count(*), round((percentile_cont(0.5) within group (order by kg::double precision))::numeric, 1)
   from r
-  where age between 0 and 120 and kg >= 0 and kg < 100000
+  where age between 0 and 120 and kg >= 0 and kg < 5000
   group by terr, espece, floor(age / 3)
   having count(distinct user_id) >= 3;
 $$;
 revoke all on function public.resultats_arbres() from public;
 grant execute on function public.resultats_arbres() to anon, authenticated;
 
--- 7. Arbres : taille moyenne selon l'âge (hauteur, tronc, ramure), mêmes garanties que ci-dessus.
+-- 7. Arbres : taille médiane selon l'âge (hauteur, tronc, ramure), mêmes garanties que ci-dessus.
 create or replace function public.mesures_arbres()
 returns table (territoire text, espece text, age_de int, age_a int, agriculteurs bigint, arbres bigint,
                hauteur_m numeric, tronc_cm numeric, ramure_m numeric)
@@ -139,9 +156,9 @@ language sql security definer set search_path = public as $$
   select terr, espece,
          (floor(age / 3) * 3)::int, (floor(age / 3) * 3 + 2)::int,
          count(distinct user_id), count(*),
-         round(avg(h) filter (where h > 0 and h < 80), 1),
-         round(avg(t) filter (where t > 0 and t < 500), 0),
-         round(avg(ra) filter (where ra > 0 and ra < 60), 1)
+         round((percentile_cont(0.5) within group (order by h::double precision) filter (where h > 0 and h < 80))::numeric, 1),
+         round((percentile_cont(0.5) within group (order by t::double precision) filter (where t > 0 and t < 500))::numeric, 0),
+         round((percentile_cont(0.5) within group (order by ra::double precision) filter (where ra > 0 and ra < 60))::numeric, 1)
   from r
   where age between 0 and 120
   group by terr, espece, floor(age / 3)

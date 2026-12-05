@@ -24,14 +24,14 @@ def visite(t):
         if not s: break
         suite.append(s); pg.locator('#tourSuiv').click(); pg.wait_for_timeout(450)
     ok(len(suite) == 4 and suite[0]['n'] == '1 sur 4' and suite[-1]['n'] == '4 sur 4', 'la visite compte 4 étapes (%d : %s)' % (len(suite), [s['titre'] for s in suite]))
-    ok([s['titre'] for s in suite] == ['Quoi planter cette semaine', 'Les quatre rubriques', 'Vos réponses', 'Vos premiers pas'], 'la visite montre dans l’ordre : les conseils, les rubriques, les réponses, les premiers pas')
+    ok([s['titre'] for s in suite] == ['Un fruit ou un légume', 'Les deux rubriques', 'Vos réponses', 'Vos premiers pas'], 'la visite du niveau « Je démarre » montre dans l’ordre : la fiche, les rubriques, les réponses, les premiers pas')
     mal = [s['titre'] for s in suite if s['carte'][1] > s['H'] or s['carte'][0] < 0 or (s['anneau'] and (s['anneau'][1] < 0 or s['anneau'][0] < 0))]
     ok(not mal, 'chaque étape tient dans l’écran du téléphone, carte et anneau %s' % mal)
     cache = [s['titre'] for s in suite if s['anneau'] and not (s['anneau'][1] + s['anneau'][3] <= s['carte'][0] + 4 or s['anneau'][1] >= s['carte'][1])]
     ok(not cache, 'la carte d’explication ne cache pas l’élément montré %s' % cache)
     ok(pg.evaluate(ETAT_TOUR) is None and pg.evaluate("() => localStorage.getItem('cmg-tour-v1')") == '1', 'visite terminée : fermée et mémorisée')
     pg.wait_for_timeout(600)
-    ok(pg.evaluate("() => { const r = document.getElementById('now').getBoundingClientRect(); return r.top > -40 && r.top < 260; }"), 'à la fin de la visite on arrive dans « Quoi planter » (profil « Je démarre »)')
+    ok(pg.evaluate("() => { const r = document.getElementById('fiches').getBoundingClientRect(); return r.top > -40 && r.top < 260; }"), 'à la fin de la visite on arrive dans « Fruits et légumes » (profil « Je démarre »)')
     pg.reload(); pg.wait_for_timeout(3200)
     ok(pg.evaluate(ETAT_TOUR) is None and pg.locator('.tour-invite').count() == 0, 'après rechargement : ni visite ni invitation')
     ok(errs == [], 'aucune erreur %s' % errs[:2]); ctx.close()
@@ -58,7 +58,7 @@ def visite(t):
 
 
 # ---------------------------------------------------------------- Pro
-CFG_ON = "window.CMG_CONFIG={supabaseUrl:'https://faux.supabase.co',supabaseAnonKey:'faux',pro:{actif:true,prix:{mois:'5,99 €',an:'49 €'},essaiJours:14,graceJours:14,gratuit:%s,achatDansTWA:false}};"
+CFG_ON = "window.CMG_CONFIG={supabaseUrl:'https://faux.supabase.co',supabaseAnonKey:'faux',pro:{actif:true,prix:{vendeur:{mois:'2,99 €',an:'29 €'},pro:{mois:'5,99 €',an:'49 €'}},essaiJours:30,graceJours:14,gratuit:%s,payant:%s,achatDansTWA:false}};"
 FAUX = """
 window.__calls = [];
 window.supabase = {createClient: () => { const SC = window.__SC || {}, calls = window.__calls;
@@ -70,13 +70,14 @@ window.supabase = {createClient: () => { const SC = window.__SC || {}, calls = w
   return {auth: {onAuthStateChange(cb){ setTimeout(() => cb('INITIAL_SESSION', SC.user ? {user: SC.user} : null), 0); return {data: {subscription: {}}}; },
                  getSession: async () => ({data: {session: SC.user ? {access_token: 't'} : null}}), signOut: async () => {}},
           from: chain, rpc: async () => ({error: null}),
-          functions: {invoke: async (nom, o) => { calls.push(['fn', nom, o && o.body && o.body.plan]); return {data: {url: '#stripe-' + nom}, error: null}; }}}; }};
+          functions: {invoke: async (nom, o) => { calls.push(['fn', nom, o && o.body && o.body.plan, o && o.body && o.body.offre]); return {data: {url: '#stripe-' + nom}, error: null}; }}}; }};
 """
 LECTURE = """() => ({
   cartes: document.querySelectorAll('#recoList .rcard').length, btnPlus: (document.querySelector('#recoMoreBtn') || {}).textContent, btnVisible: !document.querySelector('#recoMoreBtn').hidden,
   verrous: [...document.querySelectorAll('.pro-lock')].map(e => e.id).sort(), gates: document.querySelectorAll('.pro-gate').length,
   estPro: window.PRO && PRO.estPro(), actif: window.PRO && PRO.actif, compteBloc: !document.querySelector('#proCompte').hidden, statut: document.querySelector('#proStatut').textContent })"""
 MODALE = "() => { const m = document.querySelector('.pro-modal'); return !!m && !m.hidden; }"
+ANCIEN_PAYANT = "['liste_complete','tri_concurrence','alertes','marches','calendrier_annee','detail_culture']"   # par défaut ces fonctions sont gratuites ; les premiers tests les remettent en Pro pour vérifier tous les verrous
 FONCTIONS = {'accAnnee', 'accFerme', 'accPlan', 'detail', 'vendre'}   # « detail » : la fiche détaillée d'une culture (les chiffres de référence restent gratuits)
 
 
@@ -87,12 +88,12 @@ def iso(s): import time; return time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(
 def pro(t):
     ok = t.ok
 
-    def scen(sc, gratuit='[]', cache=None):
+    def scen(sc, gratuit='[]', cache=None, payant=ANCIEN_PAYANT):
         init = ["localStorage.setItem('cmg-tour-v1','1');", PARCOURS_VU,
                 "localStorage.setItem('%s', JSON.stringify(%s)); window.__SC = %s;" % (KEY, json.dumps({'onboarded': True, 'defautSec': 1, 'conduite': 'irrigue', 'surface': 1000}), json.dumps(sc))]
         if cache: init.append("localStorage.setItem('cmg-pro-v1', JSON.stringify(%s));" % json.dumps(cache))
         init.append(FAUX)
-        ctx = t.contexte(w=1100, h=1000, init=init, routes={'**/js/config.js': lambda r: r.fulfill(body=CFG_ON % gratuit, content_type='application/javascript'),
+        ctx = t.contexte(w=1100, h=1000, init=init, routes={'**/js/config.js': lambda r: r.fulfill(body=CFG_ON % (gratuit, payant), content_type='application/javascript'),
                                                            '**/cdn.jsdelivr.net/**': lambda r: r.fulfill(body='', content_type='application/javascript')})
         pg, errs = t.page(ctx); pg.goto(t.BASE); pg.wait_for_timeout(2500)
         r = pg.evaluate(LECTURE); r['erreurs'] = errs
@@ -101,15 +102,16 @@ def pro(t):
     U = {'id': 'u1', 'email': 'ag@exemple.fr'}
     # ---- 1. déconnecté, facturation active
     ctx, pg, r = scen({'user': None})
-    ok(r['cartes'] == 3 and r['btnVisible'] and (r['btnPlus'] or '').startswith('Voir les ') and (r['btnPlus'] or '').endswith(' autres légumes avec Pro'), 'déconnecté : 3 cartes et bouton « Voir les N autres légumes avec Pro » (%s)' % r['btnPlus'])
+    ok(r['cartes'] == 3 and r['btnVisible'] and (r['btnPlus'] or '').startswith('Voir les ') and (r['btnPlus'] or '').endswith(' autres légumes avec Je vends'), 'déconnecté : 3 cartes et bouton « Voir les N autres légumes avec Je vends » (%s)' % r['btnPlus'])
     ok(FONCTIONS <= set(r['verrous']) and r['gates'] >= 6 and not r['estPro'] and r['actif'], 'déconnecté : les fonctions Pro sont verrouillées (%s)' % [v for v in r['verrous'] if v])
     ok(not r['compteBloc'], 'déconnecté : pas de bloc abonnement')
+    ok(pg.evaluate("() => !document.getElementById('cAvantages').hidden && document.querySelectorAll('#cAvantages span').length === 3"), 'facturation ouverte : le panneau de compte résume les avantages en trois pastilles (premier mois offert, sans carte, suppression à tout moment)')
     t.fiche(pg, 'tomate'); pg.wait_for_timeout(200)
     ref = pg.evaluate("() => ({identite: document.querySelectorAll('#dIdent > dl.refs > .rf').length, visible: document.getElementById('dIdent').offsetParent !== null, chiffresCaches: document.getElementById('dRef').offsetParent === null, verrou: document.getElementById('detail').classList.contains('pro-lock'), porte: !!document.querySelector('#detail > .pro-gate'), calendrierCache: getComputedStyle(document.getElementById('dAnn')).display === 'none'})")
     ok(ref['identite'] == 3 and ref['visible'] and ref['verrou'] and ref['porte'] and ref['calendrierCache'] and ref['chiffresCaches'], 'déconnecté : la fiche d’identité de la tomate est visible ; « quand planter » et « Tous les chiffres » (dont les chiffres de référence) sont derrière la porte Pro (%s)' % ref)
     pg.locator('#recoMoreBtn').click(); pg.wait_for_timeout(300)
     m = pg.evaluate("() => ({ouvert: !document.querySelector('.pro-modal').hidden, bouton: document.querySelector('#proGo').textContent, essai: document.querySelector('#proEssai').textContent, liste: document.querySelectorAll('#proList li').length})")
-    ok(m['ouvert'] and m['bouton'] == 'Créer un compte gratuit' and '14 jours' in m['essai'] and m['liste'] >= 5, 'fenêtre Pro : « Créer un compte gratuit », 14 jours offerts, %d avantages' % m['liste'])
+    ok(m['ouvert'] and m['bouton'] == 'Créer un compte gratuit' and 'premier mois' in m['essai'] and m['liste'] >= 5, 'fenêtre des formules : « Créer un compte gratuit », premier mois offert, %d avantages' % m['liste'])
     pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
     ok(not pg.evaluate(MODALE), 'Échap ferme la fenêtre Pro')
     pg.locator('#tri button[data-v=prix]').click(); pg.wait_for_timeout(200)
@@ -120,10 +122,15 @@ def pro(t):
     ctx, pg, r = scen({'user': U, 'abo': None})
     ok(r['compteBloc'] and r['statut'] == 'Vous utilisez la version gratuite.' and not r['estPro'] and FONCTIONS <= set(r['verrous']), 'connecté sans abonnement : version gratuite, fonctions verrouillées')
     pg.locator('#recoMoreBtn').click(); pg.wait_for_timeout(300)
-    ok(pg.locator('#proGo').text_content() == 'Passer à Pro', 'la fenêtre propose « Passer à Pro »')
+    ok(pg.locator('#proGo').text_content() == 'Choisir Je vends' and pg.locator('#proOffres [aria-checked=true]').get_attribute('data-offre') == 'vendeur', 'la liste complète ouvre la formule « Je vends » : « Choisir Je vends »')
     pg.locator('#proGo').click(); pg.wait_for_timeout(400)
     appels = pg.evaluate("() => window.__calls")
-    ok(appels == [['fn', 'create-checkout', 'an']], '« Passer à Pro » appelle le paiement (create-checkout, formule annuelle) : %s' % appels); ctx.close()
+    ok(appels == [['fn', 'create-checkout', 'an', 'vendeur']], '« Choisir Je vends » appelle le paiement (create-checkout, formule annuelle, offre vendeur) : %s' % appels)
+    pg.evaluate("() => { window.__calls.length = 0; }"); pg.locator('#proOffres [data-offre=pro]').click(); pg.wait_for_timeout(200)
+    ok(pg.locator('#proGo').text_content() == 'Passer à Pro' and 'Tout ce qui est dans « Je vends »' in pg.locator('#proList').inner_text() and '49 €' in pg.locator('#proPlans').inner_text(), 'choisir « Ma ferme (Pro) » : bouton « Passer à Pro », liste du Pro, prix du Pro')
+    pg.locator('#proPlans [data-plan=mois]').click(); pg.locator('#proGo').click(); pg.wait_for_timeout(400)
+    ok(pg.evaluate("() => window.__calls") == [['fn', 'create-checkout', 'mois', 'pro']], 'Pro mensuel appelle create-checkout avec l’offre pro : %s' % pg.evaluate("() => window.__calls"))
+    ok('carte bancaire' in pg.locator('#proPaie').inner_text() and 'Apple Pay' in pg.locator('#proPaie').inner_text() and 'Google Pay' in pg.locator('#proPaie').inner_text() and 'PayPal' in pg.locator('#proPaie').inner_text(), 'la fenêtre dit quels moyens de paiement sont proposés (carte, Apple Pay, Google Pay, PayPal)'); ctx.close()
 
     # ---- 3. Pro actif (carte bancaire)
     ab = {'statut': 'active', 'plan': 'mois', 'periode_fin': iso(futur(20)), 'annule_en_fin_de_periode': False, 'source': 'stripe'}
@@ -153,9 +160,44 @@ def pro(t):
     t.fiche(pg, 'tomate'); ok(verrou(), 'config « gratuit: [verger] » : la fiche détaillée d’un légume reste verrouillée')
     ctx.close()
 
-    # ---- 9. essai gratuit
+    # ---- 9. essais et formules
     ctx, pg, r = scen({'user': U, 'abo': dict(ab, source='essai', plan=None)})
-    ok(r['estPro'] and r['statut'].startswith('Essai gratuit de SmartGarden Pro'), 'essai gratuit : Pro actif (%s)' % r['statut'][:60]); ctx.close()
+    ok(r['estPro'] and r['statut'].startswith('Essai gratuit de SmartGarden Pro'), 'ancien essai Pro (sans mention de formule) : Pro actif (%s)' % r['statut'][:60]); ctx.close()
+    vend = {'statut': 'trialing', 'plan': None, 'offre': 'vendeur', 'periode_fin': iso(futur(20)), 'annule_en_fin_de_periode': False, 'source': 'essai'}
+    ctx, pg, r = scen({'user': U, 'abo': vend})
+    ok(not r['estPro'] and r['statut'].startswith('Premier mois offert, formule Je vends') and {'accFerme', 'accPlan'} <= set(r['verrous']) and not ({'accAnnee', 'vendre'} & set(r['verrous'])), 'premier mois offert (« Je vends ») : « Où vendre » et le calendrier ouverts, Ma ferme et le plan de l’année restent Pro (%s)' % r['verrous'])
+    pg.locator('#recoMoreBtn').click(); pg.wait_for_timeout(300)
+    ok(pg.locator('.pro-modal').is_hidden() and pg.locator('#recoList .rcard').count() == 6, 'premier mois offert : « Voir plus » montre 6 cartes sans fenêtre')
+    pg.evaluate("() => PRO.ouvrir('ferme')"); pg.wait_for_timeout(300)
+    ok(pg.locator('#proOffres [aria-checked=true]').get_attribute('data-offre') == 'pro' and pg.locator('#proGo').text_content() == 'Passer à Pro' and 'premier mois' in pg.locator('#proEssai').inner_text() + pg.locator('#proOv').inner_text(), 'Ma ferme ouvre la formule Pro, « Passer à Pro » ; la formule « Je vends » rappelle le premier mois offert'); ctx.close()
+    ctx, pg, r = scen({'user': U, 'abo': dict(vend, periode_fin=iso(futur(-10)))})
+    ok(not r['estPro'] and 'premier mois offert est terminé' in r['statut'] and r['cartes'] == 3 and FONCTIONS <= set(r['verrous']), 'premier mois terminé : retour au gratuit, avec un message clair (%s)' % r['statut'][:70]); ctx.close()
+    abv = {'statut': 'active', 'plan': 'an', 'offre': 'vendeur', 'periode_fin': iso(futur(100)), 'annule_en_fin_de_periode': False, 'source': 'stripe'}
+    ctx, pg, r = scen({'user': U, 'abo': abv})
+    ok('La formule Je vends annuelle. Renouvelée le' in r['statut'] and {'accFerme', 'accPlan'} <= set(r['verrous']) and 'vendre' not in r['verrous'], 'abonné « Je vends » : formule annuelle, Pro toujours verrouillé (%s)' % r['statut'])
+    pg.evaluate("() => PRO.ouvrir('ferme')"); pg.wait_for_timeout(300)
+    ok(pg.locator('#proGo').text_content() == 'Gérer mon abonnement' and pg.locator('#proPlans').is_hidden() and 'changer de formule' in pg.locator('#proEssai').inner_text(), 'abonné « Je vends » devant Pro : on l’envoie vers « Gérer mon abonnement » (changement de formule dans le portail)')
+    pg.locator('#proGo').click(); pg.wait_for_timeout(400)
+    ok(pg.evaluate("() => window.__calls")[-1][:2] == ['fn', 'billing-portal'], 'le portail de facturation s’ouvre')
+    pg.evaluate("() => { window.__calls.length = 0; }"); pg.locator('.pro-x').click(); pg.wait_for_timeout(200)
+    pg.locator('#ftSuppr').scroll_into_view_if_needed(); pg.locator('#ftSuppr').click(); pg.wait_for_timeout(500)
+    pg.locator('#cSupprBtn').click(); pg.wait_for_timeout(200)
+    ok('résilié en même temps' in pg.locator('#cMsg3').inner_text() and 'sans nouveau prélèvement' in pg.locator('#cMsg3').inner_text(), 'supprimer son compte avec un abonnement : l’appli prévient qu’il est résilié en même temps, sans nouveau prélèvement')
+    pg.locator('#cSupprBtn').click(); pg.wait_for_timeout(600)
+    ok(['fn', 'delete-account'] in [c[:2] for c in pg.evaluate("() => window.__calls")] and 'supprimés' in pg.locator('#cMsg').inner_text(), 'confirmé : la fonction delete-account (résiliation puis suppression) est appelée, et le compte est supprimé')
+    ctx.close()
+
+    # ---- 10. réglage d'origine : « Je démarre » gratuit sans compte ; « Je vends » et Pro derrière un abonnement
+    ctx, pg, r = scen({'user': U, 'abo': None}, payant='[]')
+    ok({'accFerme', 'accPlan', 'vendre'} <= set(r['verrous']) and not ({'accAnnee', 'detail'} & set(r['verrous'])), 'gratuit d’origine : le calendrier annuel et la fiche d’un légume restent ouverts ; « Où vendre », Ma ferme et le plan de l’année demandent une formule (%s)' % r['verrous'])
+    ok((r['btnPlus'] or '').endswith('avec Je vends'), 'gratuit d’origine : la liste complète est dans « Je vends »')
+    t.fiche(pg, 'ananas'); pg.wait_for_timeout(200)
+    ok(pg.evaluate("() => document.getElementById('detail').classList.contains('pro-lock')"), 'gratuit d’origine : le détail d’un arbre fruitier reste Pro')
+    ctx.close()
+    ctx, pg, r = scen({'user': U, 'abo': None}, payant="['calendrier_annee']")
+    ok('accAnnee' in r['verrous'], 'config « payant: [calendrier_annee] » : le calendrier annuel passe dans « Je vends »'); ctx.close()
+    ctx, pg, r = scen({'user': U, 'abo': vend}, payant='[]', gratuit="['marches']")
+    ok('vendre' not in r['verrous'], 'config « gratuit: [marches] » : « Où vendre » est ouvert à tous'); ctx.close()
 
 
 def tester(t):
