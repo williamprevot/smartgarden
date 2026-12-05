@@ -29,7 +29,7 @@ jobs:
           node-version: 22
       - name: Installer esbuild (lit le TypeScript du webhook Stripe)
         run: npm i -g esbuild
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
           cache: pip
