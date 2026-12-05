@@ -323,7 +323,7 @@ const joursPluie = p => 27*(1 - Math.exp(-p/170));
 const zone = () => ZONE[state.zone];
 /* Façon de travailler la terre. Le référentiel de la Guyane (RTE 2019) compte le motoculteur : 100 %. Les deux autres chiffres sont des repères de départ, pas des mesures : l'agriculteur les corrige avec ses propres heures. */
 const MECA = {main:{nom:'À la main', pct:125}, moto:{nom:'Motoculteur', pct:100}, tracteur:{nom:'Tracteur', pct:75}};
-/* Trois niveaux selon ce qui amène la personne : 1 = base (« Je démarre »), 2 = intermédiaire (« Je vends »), 3 = Pro (« Ma ferme »).
+/* Trois niveaux selon ce qui amène la personne : 1 = base (« Je démarre »), 2 = intermédiaire (« Je vends »), 3 = Pro (« J’organise »).
    Sans choix (« Passer »), tout est montré. Chaque rubrique porte data-niv : elle n'apparaît qu'à partir de ce niveau (css/styles.css). */
 const NIVEAU = {debut:1, vendeur:2, ferme:3};
 const niveau = () => NIVEAU[state.profil] || 3;
@@ -1931,7 +1931,7 @@ function obClose(apply){
   state.profil = OB.profil; state.lieu = OB.lieu;   // « Passer » garde aussi ce qui est coché : la page et les premiers pas disent la même chose ; il n'y a juste ni visite ni offre Pro
   state.onboarded = true; $('#onboard').hidden = true; document.body.classList.remove('premier'); update();
   const fin = () => window.dispatchEvent(new CustomEvent('cmg:onboarded', {detail:{applique:!!apply, profil:state.profil, etapes:OB_ETAPES}})); // js/tour.js et js/parcours.js prennent le relais
-  if (apply && NIVEAU[state.profil] >= 2 && window.PRO && window.PRO.proposer) window.PRO.proposer(fin, NIVEAU[state.profil]); else fin();   // « Ma ferme » : l'offre Pro d'abord
+  if (apply && NIVEAU[state.profil] >= 2 && window.PRO && window.PRO.proposer) window.PRO.proposer(fin, NIVEAU[state.profil]); else fin();   // « J’organise » : l'offre Pro d'abord
   if (!apply) (window.scrollTo && window.scrollTo(0, 0));
 }
 const obPos = (mode, la, lo) => { if (!inTerr(la, lo)){ $('#obLieuInfo').textContent = `Cette position est hors ${TERR.de} : choisissez votre commune dans la liste.`; return; } OB.lieu = {mode, lat:la, lon:lo}; obLieuMaj(); };

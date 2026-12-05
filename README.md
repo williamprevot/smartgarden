@@ -1,6 +1,6 @@
 # SmartGarden
 
-Web app gratuite d'aide à la décision pour les maraîchers et producteurs de fruits de Guyane :
+Web app d'aide à la décision pour les maraîchers et producteurs de fruits de Guyane (le niveau « Je démarre » est gratuit) :
 quoi planter, quand, avec quoi l'associer, et où vendre chaque légume ou fruit. Elle tient compte
 du climat réel des onze dernières saisons, de la saison El Niño / La Niña annoncée, du sol, de la
 rotation et des ennemis communs aux cultures, du travail, du prix du carburant fixé par la préfecture,
@@ -8,7 +8,7 @@ des distances routières jusqu'aux marchés et des prix DAAF. L'appli compte 37 
 des mercuriales DAAF, seuls les œufs, le couac, le radis et les petits avocats n'ont pas de prix suivi.
 
 Elle s'installe sur le téléphone comme une application et fonctionne hors connexion au champ.
-Les comptes (gratuits) sauvegardent les réglages et la ferme (parcelles, cultures, arbres) de chaque agriculteur.
+Un compte gratuit sauvegarde les réglages et la ferme (parcelles, cultures, arbres) de chaque agriculteur.
 
 ## Publier sur le Play Store
 

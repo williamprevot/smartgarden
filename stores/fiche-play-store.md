@@ -33,9 +33,9 @@ Pour ceux qui suivent la lune, l'appli donne aussi le bon jour pour planter.
 
 Les conseils tiennent compte de la pluie, de la chaleur et du soleil mesurés ces onze dernières années par Météo-France dans votre zone, de la saison annoncée (El Niño ou La Niña), de votre façon de cultiver (plein champ avec ou sans arrosage, ou sous abri), de votre terre, des animaux et insectes de votre coin, des prix relevés chaque semaine par la DAAF et du prix du carburant fixé par la préfecture.
 
-Dans Ma ferme, notez vos parcelles, vos plantations, vos arbres, vos récoltes et vos ventes, et voyez-les sur un plan. L'appli vous rappelle la date de récolte et s'adapte à votre ferme.
+Dans Ma ferme, notez vos parcelles, vos plantations, vos arbres, vos récoltes et vos ventes, et voyez-les sur un plan. L'appli vous rappelle la date de récolte et corrige ses prévisions avec vos propres récoltes.
 
-L'appli est gratuite et sans publicité. Elle marche aussi au champ, sans réseau. Sans compte, vos données restent sur votre téléphone. Avec un compte gratuit, vous les retrouvez sur tous vos appareils, et vous pouvez supprimer votre compte quand vous voulez depuis l'appli.
+L'appli ne contient aucune publicité. Le niveau « Je démarre » est gratuit et sans compte ; « Je vends » et « J’organise » sont des formules payantes (premier mois offert pour « Je vends »). Elle marche aussi au champ, sans réseau. Sans compte, vos données restent sur votre téléphone. Avec un compte gratuit, vous les retrouvez sur tous vos appareils, et vous pouvez supprimer votre compte quand vous voulez depuis l'appli.
 
 Les chiffres donnent un ordre d'idée pour comparer les dates et les marchés. Ils ne garantissent pas un revenu.
 ```

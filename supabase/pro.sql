@@ -8,7 +8,7 @@ create table if not exists public.abonnements (
   user_id uuid primary key references auth.users on delete cascade,
   statut text not null default 'aucun',        -- aucun, trialing, active, past_due, canceled, unpaid, incomplete
   plan text,                                   -- mois ou an
-  offre text not null default 'pro',           -- vendeur (« Je vends », intermédiaire) ou pro (« Ma ferme »)
+  offre text not null default 'pro',           -- vendeur (« Je vends », intermédiaire) ou pro (« J’organise »)
   periode_fin timestamptz,                     -- fin de la période payée (ou de l'essai)
   annule_en_fin_de_periode boolean not null default false,
   source text not null default 'stripe',       -- stripe, essai, manuel, play

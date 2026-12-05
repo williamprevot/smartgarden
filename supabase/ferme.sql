@@ -13,7 +13,7 @@ create table if not exists public.arbres (
 );
 alter table public.arbres enable row level security;
 
--- Lire et supprimer ses arbres reste toujours possible. Ajouter ou modifier demande la formule Pro (« Ma ferme ») :
+-- Lire et supprimer ses arbres reste toujours possible. Ajouter ou modifier demande la formule Pro (« J’organise ») :
 -- les arbres sont une fonction Pro, la base le fait respecter même si quelqu'un contourne l'appli.
 -- Si vous n'avez pas lancé pro.sql, la sauvegarde reste ouverte à tout compte connecté.
 drop policy if exists "arbres perso" on public.arbres;

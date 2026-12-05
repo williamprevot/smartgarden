@@ -48,7 +48,7 @@
     ferme: {nom: 'Ma ferme', sec: '#ferme', etapes: [
       {sel: '#fOnglets', titre: 'Cinq rubriques', texte: () => 'Commencez par une parcelle, puis notez ce que vous plantez, récoltez et vendez.' + pro('ferme'), puces: ['Parcelles', 'Cultures', 'Arbres', 'Plan', 'Bilan']}]},
     reglages: {nom: 'Mes réglages', sec: '#settings', garder: true, etapes: [
-      {sel: '#gProfil > summary', titre: 'Mon profil', texte: () => 'Ce qui vous intéresse le plus. Cela choisit les rubriques de l’accueil. Changez-le quand vous voulez.', puces: ['Je démarre', 'Je vends', 'Ma ferme']},
+      {sel: '#gProfil > summary', titre: 'Mon profil', texte: () => 'Ce qui vous intéresse le plus. Cela choisit les rubriques de l’accueil. Changez-le quand vous voulez.', puces: ['Je démarre', 'Je vends', 'J’organise']},
       {sel: '#gExpl > summary', titre: 'Mon exploitation', texte: () => 'Votre commune, la façon de cultiver et la surface. La pluie, le sol et les conseils en dépendent.', puces: ['Commune', 'Cultiver', 'Surface']},
       {sel: '#gTrav > summary', titre: 'Mon travail', texte: () => 'À la main, au motoculteur ou au tracteur : l’appli compte le temps de travail qu’il faut.', puces: ['À la main', 'Motoculteur', 'Tracteur']},
       {sel: '#gVente > summary', titre: 'Mes ventes et mon véhicule', texte: () => 'La part que vous vendez et la consommation de votre véhicule servent à compter le coût de la route.', puces: ['Part vendue', 'Consommation', 'Carburant']}]},

@@ -12,11 +12,11 @@ L'ordre des opérations, les prix, la marge et le lancement : voir `MONETISATION
 |---|---|---|
 | « Je démarre » | Fiche d'un fruit ou d'un légume, calendrier annuel des plantations, climat de sa zone | **Gratuit, sans limite** |
 | « Je vends » | Le niveau précédent, plus « Quoi planter » au bon moment (liste complète, tri « moins de concurrence », alertes), « Où vendre » (marchés, transport compris) et la sauvegarde en ligne | **Premier mois offert** (sans carte, à la création du compte), puis abonnement intermédiaire |
-| « Ma ferme » | Tout ce qui précède, plus Ma ferme (parcelles de légumes ou d'arbres fruitiers, plantations, arbres sur un plan, résultats), le plan de l'année, la fiche détaillée des plantations et des arbres fruitiers | Abonnement Pro (comprend tout « Je vends ») |
+| « J’organise » | Tout ce qui précède, plus Ma ferme (parcelles de légumes ou d'arbres fruitiers, plantations, arbres sur un plan, résultats), le plan de l'année, la fiche détaillée des plantations et des arbres fruitiers | Abonnement Pro (comprend tout « Je vends ») |
 
 « Mes arbres » et « Ma ferme » sont réunis : dans Ma ferme, chaque parcelle porte soit des légumes, soit des arbres fruitiers, soit les deux (choix à la création, modifiable ensuite). Les anciens choix « Mes arbres » sont repris comme « Ma ferme » sans rien demander.
 
-Choisir « Je vends » ou « Ma ferme » ouvre la fenêtre des formules (si la personne n'y a pas encore droit). Tant que `pro.actif` est à `false`, seul « Ma ferme » montre un aperçu (« pendant le lancement, tout est offert »), et rien n'est vendu.
+Choisir « Je vends » ou « J’organise » ouvre la fenêtre des formules (si la personne n'y a pas encore droit). Tant que `pro.actif` est à `false`, seul « J’organise » montre un aperçu (« pendant le lancement, tout est offert »), et rien n'est vendu.
 
 Les usages communs restent gratuits pour tous : prix, météo, carburant, méthode de calcul, sources, usage hors ligne, réglages, compte.
 

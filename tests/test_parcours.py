@@ -75,7 +75,7 @@ def tester(t):
     ok(pg.locator('#obSteps span').count() == 2 and 'Suivant' in pg.locator('#obNext').inner_text() and pg.locator('#obProfilInfo').inner_text().startswith('Pro :'), 'profil « Ma ferme » : toujours deux écrans, niveau Pro expliqué, parcelles de légumes ou d’arbres fruitiers')
     pg.locator('#obNext').click(); pg.wait_for_timeout(300)
     pg.locator('#obNext').click(); pg.wait_for_timeout(600)
-    ok(pg.locator('.pro-modal').is_visible() and 'Ma ferme fait partie de la formule Pro' in pg.locator('#proSub').inner_text(), '« Ma ferme » : l’offre Pro s’ouvre avant les conseils')
+    ok(pg.locator('.pro-modal').is_visible() and 'J’organise fait partie de la formule Pro' in pg.locator('#proSub').inner_text(), '« J’organise » : l’offre Pro s’ouvre avant les conseils')
     pg.locator('#proNon').click(); pg.wait_for_timeout(1200)
     ok(t.etat(pg)['profil'] == 'ferme' and pg.evaluate("() => { const r = document.getElementById('premiers').getBoundingClientRect(); return r.top > -40 && r.top < 260; }"), 'puis arrivée sur les premiers pas')
     ctx.close()

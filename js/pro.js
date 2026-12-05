@@ -1,7 +1,7 @@
 /* SmartGarden : ce qui est gratuit, ce qui demande un abonnement. Trois niveaux :
    - « Je démarre » : gratuit sans limite (fiches, calendrier des plantations, climat) ;
    - « Je vends » : le premier mois est offert à la création du compte, ensuite abonnement intermédiaire ;
-   - « Ma ferme » : abonnement Pro, qui comprend aussi tout « Je vends ».
+   - « J’organise » : abonnement Pro, qui comprend aussi tout « Je vends ».
    - Tant que « pro.actif » n'est pas à true dans js/config.js (et que Supabase n'est pas configuré),
      tout est ouvert : rien ne change pour les utilisateurs.
    - Les droits viennent de la table « abonnements » (remplie par Stripe via la fonction stripe-webhook).
@@ -17,7 +17,7 @@
 
   /* Fonctions réservées au Pro. Pour en rendre une gratuite, ajoutez son nom à « gratuit » dans js/config.js. */
   const FONCTIONS = {
-    liste_complete:   {titre:'Tous les légumes de la semaine', texte:'Voyez tous les légumes rentables, pas seulement les trois premiers.'},
+    liste_complete:   {titre:'Tous les légumes de la semaine', texte:'La liste complète des légumes rentables, au lieu des trois premiers.'},
     tri_concurrence:  {titre:'Classer par moins de concurrence', texte:'Repérez les légumes qui se vendent mieux parce qu’il y en a moins sur le marché.'},
     alertes:          {titre:'Alertes marché saturé', texte:'Sachez quels légumes éviter cette semaine et quoi planter à la place.'},
     marches:          {titre:'Où vendre, transport compris', texte:'Comparez les marchés avec le carburant, l’usure et la place payés.'},
@@ -32,7 +32,7 @@
   /* Qui a droit à quoi :
      - libre : « Je démarre », gratuit sans limite (calendrier annuel, fiche d'un légume) ;
      - vendeur : « Je vends » (premier mois offert, puis abonnement intermédiaire) : liste complète, tri, alertes, marchés, sauvegarde en ligne ;
-     - pro : « Ma ferme » : plan de l'année, verger, fiche de plantation, parcelles. Pro comprend tout ce que comprend « Je vends ». */
+     - pro : « J’organise » : plan de l'année, verger, fiche de plantation, parcelles. Pro comprend tout ce que comprend « Je vends ». */
   const LIBRES = ['calendrier_annee', 'detail_culture'];
   Object.keys(FONCTIONS).forEach(f => { FONCTIONS[f].offre = ['liste_complete', 'tri_concurrence', 'alertes', 'marches', 'sync'].includes(f) ? 'vendeur' : 'pro'; });
   LIBRES.concat(P.gratuit || []).forEach(f => { if (FONCTIONS[f]) FONCTIONS[f].libre = true; });
@@ -156,7 +156,7 @@
       <p class="pro-sub" id="proSub"></p>
       <div class="pro-offres" id="proOffres" role="radiogroup" aria-label="Formule">
         <button type="button" role="radio" data-offre="vendeur"><b>Je vends</b><span class="pro-o-s" id="proOv"></span></button>
-        <button type="button" role="radio" data-offre="pro"><b>Ma ferme (Pro)</b><span class="pro-o-s" id="proOp"></span></button>
+        <button type="button" role="radio" data-offre="pro"><b>J’organise (Pro)</b><span class="pro-o-s" id="proOp"></span></button>
       </div>
       <ul class="pro-list" id="proList"></ul>
       <div class="pro-plans" id="proPlans" role="radiogroup" aria-label="Durée">
@@ -204,7 +204,7 @@
     const lis = Object.keys(FONCTIONS).filter(k => !FONCTIONS[k].libre && (o === 'pro' ? FONCTIONS[k].offre === 'pro' : FONCTIONS[k].offre === 'vendeur'));
     $('#proList').innerHTML = (o === 'pro' ? '<li class="inclus">Tout ce qui est dans « Je vends »</li>' : '') + lis.map(k => `<li${k === focus ? ' class="on"' : ''}>${FONCTIONS[k].titre}</li>`).join('');
     $('#proBadge').textContent = NOM_OFFRE[o];
-    $('#proTitre').textContent = o === 'pro' ? 'Ma ferme (SmartGarden Pro)' : 'Je vends';
+    $('#proTitre').textContent = o === 'pro' ? 'J’organise (SmartGarden Pro)' : 'Je vends';
     const go = $('#proGo');
     modal.querySelector('#proPlans').hidden = !actif || !user || !achatPossible() || stripe || complet;
     const statut = user && ab && (pr || ab.source === 'essai') ? texteAbonnement() : '';
@@ -297,12 +297,12 @@
     /* À appeler avant une action réservée : renvoie true si c'est permis, sinon ouvre la fenêtre Pro et renvoie false */
     exiger(f){ if (a(f)) return true; ouvrir(f); return false; },
     ouvrir,
-    /* Choisir un profil qui demande une formule (niveau 2 : « Je vends », niveau 3 : « Ma ferme »). Si la personne y a droit, on continue tout de suite.
-       Avant l'ouverture de la facturation, seul « Ma ferme » montre un aperçu de l'offre ; « Je vends » passe sans rien afficher. */
+    /* Choisir un profil qui demande une formule (niveau 2 : « Je vends », niveau 3 : « J’organise »). Si la personne y a droit, on continue tout de suite.
+       Avant l'ouverture de la facturation, seul « J’organise » montre un aperçu de l'offre ; « Je vends » passe sans rien afficher. */
     proposer(apres, niveau){
       const pro = (niveau || 3) >= 3, requis = pro ? RANG.pro : RANG.vendeur;
       if ((actif && rang() >= requis) || (!actif && !pro)) { if (apres) apres(); return false; }
-      ouvrir(pro ? 'ferme' : 'marches', {apres, apercu: !actif, offre: pro ? 'pro' : 'vendeur', sub: pro ? 'Ma ferme fait partie de la formule Pro.' : (ESSAI ? `Je vends : ${DUREE_ESSAI} est offert, puis un abonnement à petit prix.` : 'Je vends est une formule payante.')});
+      ouvrir(pro ? 'ferme' : 'marches', {apres, apercu: !actif, offre: pro ? 'pro' : 'vendeur', sub: pro ? 'J’organise fait partie de la formule Pro.' : (ESSAI ? `Je vends : ${DUREE_ESSAI} est offert, puis un abonnement à petit prix.` : 'Je vends est une formule payante.')});
       return true;
     },
     abonnementPayantEnCours(){ return !!(actif && ab && ab.source === 'stripe' && ['active', 'past_due', 'trialing'].includes(ab.statut)); },

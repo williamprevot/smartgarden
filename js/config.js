@@ -21,7 +21,7 @@ window.CMG_CONFIG = {
   /* Trois niveaux (voir supabase/PRO.md) :
        « Je démarre » : gratuit sans limite.
        « Je vends »   : le premier mois est offert à la création du compte, puis abonnement intermédiaire.
-       « Ma ferme »   : abonnement Pro (comprend tout « Je vends »).
+       « J’organise »   : abonnement Pro (comprend tout « Je vends »).
      Tant que « actif » est à false, TOUT reste ouvert, comme avant. Passez-le à true seulement quand
      Supabase et Stripe sont prêts (guide pas à pas dans supabase/PRO.md). */
   pro: {
