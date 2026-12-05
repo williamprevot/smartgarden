@@ -23,7 +23,7 @@ def tester(t):
     ok(set(vis) == {'top', 'onboard', 'foot'} or set(vis) == {'top', 'onboard', 'ft'} or ('onboard' in vis and 'nav' not in vis and 'settings' not in vis and 'now' not in vis), 'première arrivée : seulement le logo, l’écran de bienvenue et le pied de page (%s)' % vis)
     ok(pg.locator('h1 .logo').is_visible() and pg.locator('footer.foot').is_visible(), 'le logo et le pied de page restent')
     noms = [x.strip() for x in pg.locator('#obProfil button').all_text_contents()]
-    ok(pg.locator('#obSkip').is_visible() and noms == ['Je démarre', 'Je vends', 'Ma ferme'] and noms == [x.strip() for x in pg.locator('#profilSel button').all_text_contents()], 'premier écran : « Passer » et le même choix que dans les réglages (%s)' % noms)
+    ok(pg.locator('#obSkip').is_visible() and noms == ['Je démarre', 'Je vends', 'J’organise'] and noms == [x.strip() for x in pg.locator('#profilSel button').all_text_contents()], 'premier écran : « Passer » et le même choix que dans les réglages (%s)' % noms)
     ok('Ce qui m’intéresse le plus' in pg.locator('#obTitle').inner_text() and 'Étape 1 sur 2' in pg.locator('#obEyebrow').text_content() and pg.locator('#obSteps span').count() == 2, 'premier écran : « Ce qui m’intéresse le plus », étape 1 sur 2')
     ok(pg.locator('#obProfil button[aria-pressed=true]').get_attribute('data-v') == 'debut' and pg.locator('#obProfilInfo').inner_text().startswith('Base :') and pg.locator('#obNext').is_visible() and 'Suivant' in pg.locator('#obNext').inner_text(), 'un choix est déjà coché (Je démarre), sa phrase est lue, « Suivant » est là')
     pg.locator('#obProfil button[data-v=vendeur]').click(); pg.wait_for_timeout(200)
@@ -264,7 +264,7 @@ def tester(t):
     lst = pg.locator('#proList li').all_text_contents()
     ok(any('Ma ferme' in x for x in lst) and any('plan de l’année' in x.lower() for x in lst) and not any('Où vendre' in x or 'Calendrier annuel' in x for x in lst), 'l’offre ne liste que le Pro (Ma ferme, plan de l’année) : « Où vendre » et le calendrier sont gratuits (%s)' % lst)
     pg.locator('#proNon').click(); pg.wait_for_timeout(300)
-    ok(pg.locator('#profilSel button').count() == 3 and pg.locator('#profilSel button[data-v=fruits]').count() == 0, 'les réglages proposent trois profils : Je démarre, Je vends, Ma ferme')
+    ok(pg.locator('#profilSel button').count() == 3 and pg.locator('#profilSel button[data-v=fruits]').count() == 0, 'les réglages proposent trois profils : Je démarre, Je vends, J’organise')
     pg.locator('#profilSel button[data-v=debut]').click(); pg.wait_for_timeout(300)
     pg.locator('#profilSel button[data-v=ferme]').click(); pg.wait_for_timeout(300)
     ok(pg.locator('.pro-modal').is_visible(), 'redescendre puis remonter vers « Ma ferme » : l’offre revient')

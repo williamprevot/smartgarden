@@ -93,6 +93,8 @@ begin
   return new;
 end;
 $$;
+-- Fonction de déclencheur : seul le serveur la lance, personne ne doit pouvoir l'appeler depuis l'appli.
+revoke all on function public.donner_essai() from public, anon, authenticated;
 drop trigger if exists essai_a_la_creation on auth.users;
 create trigger essai_a_la_creation after insert on auth.users
   for each row execute function public.donner_essai();

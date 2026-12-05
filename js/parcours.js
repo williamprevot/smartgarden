@@ -99,7 +99,7 @@
   // Une parcelle de légumes n'a pas besoin du plan des arbres, et inversement. Sans parcelle encore (ou parcelle ancienne sans type), on propose tout.
   const genre = g => { const P = S().parcelles || []; return !P.length || P.some(p => (p.type || 'mixte') === g || (p.type || 'mixte') === 'mixte'); };
   const ouvrirAcc = sel => () => { const d = $(sel); if (d) d.open = true; aller(sel); };
-  const NOMS = {debut: 'Je démarre', vendeur: 'Je vends', ferme: 'Ma ferme'};   // les mêmes noms que dans l’assistant et les réglages
+  const NOMS = {debut: 'Je démarre', vendeur: 'Je vends', ferme: 'J’organise'};   // les mêmes noms que dans l’assistant et les réglages
   const ITEMS = {
     debut: [
       {t: 'Choisir un fruit ou un légume', s: 'Sa fiche dit quand le planter et ce qu’il rapporte', ok: () => M.faits.fiche, va: () => aller('#fiches')},
